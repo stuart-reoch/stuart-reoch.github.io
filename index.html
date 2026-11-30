@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stuart Reoch | Soccer Scouting &amp; Analytics</title>
+  <meta name="description" content="Scouting and soccer data science: league style clustering, context-adjusted player metrics and data-driven recruitment shortlists.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Stuart Reoch</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="eyebrow">Scouting &amp; soccer data science</div>
+    <h1>Finding players the numbers alone would miss.</h1>
+    <p class="lead">I build recruitment models and scouting workflows that put players in the context of how their team and league actually play, so a shortlist is something a scout can act on, not just a ranking.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See the work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>16</b><span>leagues profiled on one common scale</span></div>
+      <div class="stat"><b>7</b><span>position groups modelled</span></div>
+      <div class="stat"><b>Event data</b><span>passes, carries, runs, shots, pressing</span></div>
+      <div class="stat"><b>Python</b><span>reproducible pipeline, ~4,000 lines</span></div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">Each project starts with a recruitment question and ends with something a scouting department can use. Data: <a href="https://www.impect.com" rel="noopener">Impect</a> event data.</p>
+
+      <article class="project">
+        <div class="body">
+          <h3>1. League &amp; team playing-style clustering</h3>
+          <ul class="tags"><li>K-means</li><li>Silhouette selection</li><li>Event data</li><li>pandas / scikit-learn</li></ul>
+          <p>Raw stats mislead when a striker in a pressing, high-tempo league is compared with one in a slow, long-ball league. I measured how 16 leagues and every team in them actually play, then grouped them into peer groups.</p>
+          <dl>
+            <dt>Question</dt><dd>Which leagues and teams play alike, and who is a fair comparison for a given player?</dd>
+            <dt>Method</dt><dd>Team-level PPDA, passes per game, long-ball share, forward progression, speed of attack and a combined directness index, plus a squad-strength rating. Standardised and clustered with K-means, with the cluster count picked by silhouette score under a minimum-cluster-size rule. Current season is blended with the previous one, weighted by games played.</dd>
+            <dt>Outcome</dt><dd>League and team peer groups that every later percentile in my work is calculated against, plus a "teams that play like ours" finder.</dd>
+          </dl>
+        </div>
+        <figure>
+          <a href="img/league-style.png"><img src="img/league-style.png" alt="Dot plots of league styles: PPDA, passes per game, long-ball share, forward progression, speed of attack, directness and strength across 16 leagues, with each team shown as a dot" loading="lazy"></a>
+          <figcaption>Style profile of each league. Dots are teams, bars are league averages.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>2. Striker output adjusted for team context</h3>
+          <ul class="tags"><li>Possession adjustment</li><li>xG / xT</li><li>Percentiles by cluster</li></ul>
+          <p>A forward on a dominant side gets more chances than one on a weak side. Two adjustments separate the player from the team around him.</p>
+          <dl>
+            <dt>Question</dt><dd>How much of a striker's output is him, and how much is his team?</dd>
+            <dt>Method</dt><dd>Possession-adjusted per-90 values (what would he produce at 50% possession?) and share of team output (what fraction of his side's npxG and xT does he account for?). Percentiles are taken within the league-style cluster, not the whole world. Applied to 482 center forwards, it surfaces strikers held back by weaker teams.</dd>
+            <dt>Care taken</dt><dd>Non-penalty xG, minutes thresholds and the known limits of small samples (shares can exceed 100% for low-minute players) are handled and flagged rather than hidden.</dd>
+          </dl>
+        </div>
+        <figure>
+          <a href="img/cf-context-adjusted.png"><img src="img/cf-context-adjusted.png" alt="Scatter plots of possession-adjusted npxG per 90 against xT per 90 and share of team npxG against share of team xT, for center forwards in three style clusters" loading="lazy"></a>
+          <figcaption>Center forwards in each style cluster: possession-adjusted output (top) and share of team output (bottom).</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>3. Young center-forward shortlist across 16 leagues</h3>
+          <ul class="tags"><li>Link-up play</li><li>Positioning</li><li>Shot maps</li><li>Player cards</li></ul>
+          <p>Strikers who link play and get into good positions, not just goalscorers. Built so any league can be added and any player can be pulled up as a one-page card.</p>
+          <dl>
+            <dt>Question</dt><dd>Which young forwards combine threat creation (xT) with shot quality (xG) and strong link-up numbers?</dd>
+            <dt>Method</dt><dd>xG/90 against xT/90 for every qualifying forward, with each link-up and positioning metric shown as its own percentile. No opaque composite score, so a scout can see exactly why a player is flagged. Age filter is applied after ranking so young players are still measured against everyone.</dd>
+            <dt>Outcome</dt><dd>Per-league shortlists, player cards and a match-ready scouting-report template with shot map, touch map, reception profile and caveats.</dd>
+          </dl>
+        </div>
+        <figure>
+          <a href="img/cf-u27-leagues.png"><img src="img/cf-u27-leagues.png" alt="Grid of xG per 90 against xT per 90 scatter plots for under-27 center forwards in sixteen leagues" loading="lazy"></a>
+          <figcaption>Under-27 center forwards by league. Blue = U27, grey = older, dashed lines = league medians.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>4. Under-25 midfielder shortlist: carry, run, progress, tackle</h3>
+          <ul class="tags"><li>Custom event-data metrics</li><li>Heatmaps</li><li>Cluster percentiles</li></ul>
+          <p>A shortlist built from metrics I defined from raw events rather than taken off the shelf, and a player must clear a high percentile on all four to qualify.</p>
+          <dl>
+            <dt>Metrics</dt><dd>Progressive passes, progressive carries, forward runs received and tackles won, all per 90 in midfield, for 804 midfielders. Players had to reach the 60th cluster percentile on all four: 14 under-25s made the shortlist, with 39 near misses. Progression is defined as 10m+ toward goal or into the box, not starting in the team's own defensive 40%.</dd>
+            <dt>Judgement</dt><dd>Runs in behind were too sparse for midfielders (over half had none all season), so the shortlist uses forward runs received instead and shows runs in behind only for reference. Near misses are listed alongside the shortlist.</dd>
+          </dl>
+        </div>
+        <figure>
+          <a href="img/cm-u25-shortlist.png"><img src="img/cm-u25-shortlist.png" alt="Scatter plots of progressive passes against tackles won and progressive carries against forward runs received for midfielders in three clusters, with shortlisted players highlighted" loading="lazy"></a>
+          <figcaption>Shortlisted midfielders (orange) against all midfielders in their cluster.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>5. Under-23 shortlists by position</h3>
+          <ul class="tags"><li>7 positions</li><li>Position-specific metrics</li><li>Excel exports</li></ul>
+          <p>One framework applied to RB, CB, LB, DM, AM, LW and RW, each judged on two metrics that fit the role (for example progressive passing and aerial duels for centre-backs, dribbles won and npxG for wingers).</p>
+          <dl>
+            <dt>Method</dt><dd>Same peer-group logic as above. Players must reach the threshold percentile on both metrics, and the list is sorted by the weaker metric so balanced profiles rise to the top.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <h2>How I work</h2>
+      <p class="sub">The principles behind every project above.</p>
+      <div class="grid">
+        <div class="card"><h3>Context before ranking</h3><p>Compare players with peers from similar leagues and teams, and separate player from team through possession and share-of-output adjustments.</p></div>
+        <div class="card"><h3>Transparent metrics</h3><p>Every metric has a plain-English definition and stands on its own as a percentile. No black-box scores a scout cannot question.</p></div>
+        <div class="card"><h3>Honest about samples</h3><p>Minute thresholds, caveats and "what to check on video" sit next to every finding. Data narrows the list; the eye makes the call.</p></div>
+      </div>
+
+      <h3 style="margin-top:36px">Pipeline</h3>
+      <div class="pipeline">
+        <span>Download &amp; cache events</span><i>→</i>
+        <span>Team &amp; player metrics</span><i>→</i>
+        <span>Style clusters</span><i>→</i>
+        <span>Cluster percentiles</span><i>→</i>
+        <span>Shortlists &amp; cards</span><i>→</i>
+        <span>HTML / Excel reports</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About</h2>
+        <p>I'm a First Team Scout at Phoenix Rising FC, where I write around 18 player assessment reports a week from Wyscout video and build Python recruitment models on Impect event data to shortlist targets.</p>
+        <p>Before and alongside that, I spent 4+ years in data science and engineering: as a Business Intelligence Engineer at Amazon (forecasting with XGBoost and LightGBM on AWS) and now as AI Solutions Lead at LCS. I'm FA Level 1 Talent Identification certified and eligible to work in the UK.</p>
+        <p>My work sits between scouting and data science: I write the code, but I build it around the questions recruitment staff actually ask.</p>
+      </div>
+      <ul class="skills">
+        <li><b>Scouting</b> Video scouting, assessment reports, game model fit</li>
+        <li><b>Soccer data</b> Impect, Wyscout, xG, xT, xA, PPDA</li>
+        <li><b>Data science</b> Python, SQL, clustering, XGBoost, LightGBM</li>
+        <li><b>Tools</b> Streamlit, Excel, Snowflake, Redshift, AWS</li>
+        <li><b>Certified</b> FA Talent Identification Level 1</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">Open to scouting, recruitment analyst and data science roles.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:stuart.reoch34@gmail.com">stuart.reoch34@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/stuartreoch">LinkedIn</a>
+        <a class="btn" href="https://github.com/stuart-reoch">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Charts are built from event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. The underlying raw data is not published.
+  </div>
+</footer>
+
+</body>
+</html>
