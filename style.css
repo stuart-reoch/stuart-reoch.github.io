@@ -121,6 +121,14 @@ section > .wrap > p.sub { color: var(--muted); margin: 0 0 32px; max-width: 680p
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
 .card h3 { margin: 0 0 6px; font-size: 17px; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .grid.two { grid-template-columns: 1fr; } }
+.card h3 + p { color: var(--ink); }
+.card p.proof { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; }
+.card p.proof b { color: var(--accent); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; }
+.asks { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.asks-label { font-size: 14px; font-weight: 600; color: var(--muted); }
+.asks .tags { margin: 6px 0; }
 
 
 .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
