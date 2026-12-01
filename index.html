@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stuart Reoch | Soccer Scouting &amp; Analytics</title>
-  <meta name="description" content="Scouting and soccer data science: league style clustering, context-adjusted player metrics and data-driven recruitment shortlists.">
+  <meta name="description" content="Scouting and soccer data science: interactive recruitment shortlists, StatsBomb 360 freeze-frame analysis and SkillCorner tracking analysis of pressing.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://stuart-reoch.github.io/">
   <meta property="og:title" content="Stuart Reoch | Scouting &amp; Recruitment Analytics">
-  <meta property="og:description" content="First Team Scout at Phoenix Rising FC. Video scouting plus style-adjusted recruitment models on event data across 16 leagues.">
-  <meta property="og:image" content="https://stuart-reoch.github.io/img/cm-u25-shortlist.png">
+  <meta property="og:description" content="First Team Scout at Phoenix Rising FC. Interactive recruitment and tactical analysis on event, 360 and tracking data.">
+  <meta property="og:image" content="https://stuart-reoch.github.io/img/p4-press-zones.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -41,90 +41,29 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="sub">Each project starts with a recruitment question and ends with something a scouting department can use. Data: <a href="https://www.impect.com" rel="noopener">Impect</a> event data (projects 1–5) and StatsBomb 360 open data (projects 6–7). Projects 5–7 are interactive.</p>
+      <p class="sub">Each project starts with a recruitment or tactical question and ends with something a scouting department can use. All four are interactive: filter, hover, search and replay. Data: <a href="https://www.impect.com" rel="noopener">Impect</a> event data, StatsBomb 360 open data and SkillCorner tracking open data.</p>
 
       <article class="project">
         <div class="body">
-          <h3>1. League &amp; team playing-style clustering</h3>
-          <ul class="tags"><li>K-means</li><li>Silhouette selection</li><li>Event data</li><li>pandas / scikit-learn</li></ul>
-          <p>Raw stats mislead when a striker in a pressing, high-tempo league is compared with one in a slow, long-ball league. I measured how 16 leagues and every team in them actually play, then grouped them into peer groups.</p>
+          <h3>1. Under-23 shortlists by position</h3>
+          <ul class="tags"><li>Impect event data</li><li>16 leagues</li><li>League-style clusters</li><li>Interactive</li></ul>
+          <p>One framework applied to RB, CB, LB, DM, AM, LW and RW, each judged on the two metrics that matter most for the role, for example progressive passing and aerial duels for centre backs, or dribbles won and npxG for wingers.</p>
           <dl>
-            <dt>Question</dt><dd>Which leagues and teams play alike, and who is a fair comparison for a given player?</dd>
-            <dt>Method</dt><dd>Team-level PPDA, passes per game, long-ball share, forward progression, speed of attack and a combined directness index, plus a squad-strength rating. Standardised and clustered with K-means, with the cluster count picked by silhouette score under a minimum-cluster-size rule. Current season is blended with the previous one, weighted by games played.</dd>
-            <dt>Outcome</dt><dd>League and team peer groups that every later percentile in my work is calculated against, plus a "teams that play like ours" finder.</dd>
+            <dt>Context</dt><dd>Raw numbers mislead when a player in a pressing, high-tempo league is compared with one in a slow, direct league. I cluster the 16 leagues by how they play and how strong they are (PPDA, directness, passing volume, squad strength; K-means with silhouette selection), and every percentile is taken within the player's cluster.</dd>
+            <dt>Method</dt><dd>Players qualify with 40% of their team's minutes in the position. Percentiles use all ages, then under-23s must reach the 70th on both metrics, sorted by the weaker one so balanced profiles rise to the top.</dd>
+            <dt>Finding</dt><dd>78 under-23s across seven positions clear both bars this season.</dd>
           </dl>
+          <p class="more"><a class="btn primary" href="projects/u23-by-position.html">Explore the shortlists →</a></p>
         </div>
         <figure>
-          <a href="img/league-style.png"><img src="img/league-style.png" alt="Dot plots of league styles: PPDA, passes per game, long-ball share, forward progression, speed of attack, directness and strength across 16 leagues, with each team shown as a dot" loading="lazy"></a>
-          <figcaption>Style profile of each league. Dots are teams, bars are league averages.</figcaption>
+          <a href="projects/u23-by-position.html"><img src="img/p1-u23-shortlists.png" alt="Scatter of xT per 90 against tackles won per 90 for right backs in one league cluster, with shortlisted under-23s highlighted in the zone where both metrics are at or above the 70th percentile" loading="lazy"></a>
+          <figcaption>Right backs in cluster 1: shortlisted under-23s sit in the shaded corner. The live version covers all seven positions and three clusters.</figcaption>
         </figure>
       </article>
 
       <article class="project">
         <div class="body">
-          <h3>2. Striker output adjusted for team context</h3>
-          <ul class="tags"><li>Possession adjustment</li><li>xG / xT</li><li>Percentiles by cluster</li></ul>
-          <p>A forward on a dominant side gets more chances than one on a weak side. Two adjustments separate the player from the team around him.</p>
-          <dl>
-            <dt>Question</dt><dd>How much of a striker's output is him, and how much is his team?</dd>
-            <dt>Method</dt><dd>Possession-adjusted per-90 values (what would he produce at 50% possession?) and share of team output (what fraction of his side's npxG and xT does he account for?). Percentiles are taken within the league-style cluster, not the whole world. Applied to 482 center forwards, it surfaces strikers held back by weaker teams.</dd>
-            <dt>Care taken</dt><dd>Non-penalty xG, minutes thresholds and the known limits of small samples (shares can exceed 100% for low-minute players) are handled and flagged rather than hidden.</dd>
-          </dl>
-        </div>
-        <figure>
-          <a href="img/cf-context-adjusted.png"><img src="img/cf-context-adjusted.png" alt="Scatter plots of possession-adjusted npxG per 90 against xT per 90 and share of team npxG against share of team xT, for center forwards in three style clusters" loading="lazy"></a>
-          <figcaption>Center forwards in each style cluster: possession-adjusted output (top) and share of team output (bottom).</figcaption>
-        </figure>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>3. Young center-forward shortlist across 16 leagues</h3>
-          <ul class="tags"><li>Link-up play</li><li>Positioning</li><li>Shot maps</li><li>Player cards</li></ul>
-          <p>Strikers who link play and get into good positions, not just goalscorers. Built so any league can be added and any player can be pulled up as a one-page card.</p>
-          <dl>
-            <dt>Question</dt><dd>Which young forwards combine threat creation (xT) with shot quality (xG) and strong link-up numbers?</dd>
-            <dt>Method</dt><dd>xG/90 against xT/90 for every qualifying forward, with each link-up and positioning metric shown as its own percentile. No opaque composite score, so a scout can see exactly why a player is flagged. Age filter is applied after ranking so young players are still measured against everyone.</dd>
-            <dt>Outcome</dt><dd>Per-league shortlists, player cards and a match-ready scouting-report template with shot map, touch map, reception profile and caveats.</dd>
-          </dl>
-        </div>
-        <figure>
-          <a href="img/cf-u27-leagues.png"><img src="img/cf-u27-leagues.png" alt="Grid of xG per 90 against xT per 90 scatter plots for under-27 center forwards in sixteen leagues" loading="lazy"></a>
-          <figcaption>Under-27 center forwards by league. Blue = U27, grey = older, dashed lines = league medians.</figcaption>
-        </figure>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>4. Under-25 midfielder shortlist: carry, run, progress, tackle</h3>
-          <ul class="tags"><li>Custom event-data metrics</li><li>Heatmaps</li><li>Cluster percentiles</li></ul>
-          <p>A shortlist built from metrics I defined from raw events rather than taken off the shelf, and a player must clear a high percentile on all four to qualify.</p>
-          <dl>
-            <dt>Metrics</dt><dd>Progressive passes, progressive carries, forward runs received and tackles won, all per 90 in midfield, for 804 midfielders. Players had to reach the 60th cluster percentile on all four: 14 under-25s made the shortlist, with 39 near misses. Progression is defined as 10m+ toward goal or into the box, not starting in the team's own defensive 40%.</dd>
-            <dt>Judgement</dt><dd>Runs in behind were too sparse for midfielders (over half had none all season), so the shortlist uses forward runs received instead and shows runs in behind only for reference. Near misses are listed alongside the shortlist.</dd>
-          </dl>
-        </div>
-        <figure>
-          <a href="img/cm-u25-shortlist.png"><img src="img/cm-u25-shortlist.png" alt="Scatter plots of progressive passes against tackles won and progressive carries against forward runs received for midfielders in three clusters, with shortlisted players highlighted" loading="lazy"></a>
-          <figcaption>Shortlisted midfielders (orange) against all midfielders in their cluster.</figcaption>
-        </figure>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>5. Under-23 shortlists by position</h3>
-          <ul class="tags"><li>7 positions</li><li>Position-specific metrics</li><li>Excel exports</li></ul>
-          <p>One framework applied to RB, CB, LB, DM, AM, LW and RW, each judged on two metrics that fit the role (for example progressive passing and aerial duels for centre-backs, dribbles won and npxG for wingers).</p>
-          <dl>
-            <dt>Method</dt><dd>Same peer-group logic as above. Players must reach the 70th cluster percentile on both metrics, and the list is sorted by the weaker metric so balanced profiles rise to the top.</dd>
-          </dl>
-          <p class="more"><a class="btn primary" href="projects/u23-by-position.html">Explore the interactive shortlists →</a></p>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="body">
-          <h3>6. Who finds space between the lines?</h3>
+          <h3>2. Who finds space between the lines?</h3>
           <ul class="tags"><li>StatsBomb 360</li><li>Freeze frames</li><li>Euro 2024 + World Cup 2022</li><li>Interactive</li></ul>
           <p>Event data says a player received the ball; 360 freeze frames show where every visible opponent was when he did. I used them to classify 101,658 receptions from 115 matches.</p>
           <dl>
@@ -134,11 +73,15 @@
           </dl>
           <p class="more"><a class="btn primary" href="projects/space-between-the-lines.html">Explore the analysis →</a></p>
         </div>
+        <figure>
+          <a href="projects/space-between-the-lines.html"><img src="img/p2-space-between-lines.png" alt="Scatter of receptions between the lines per 90 against share received in space for midfielders and forwards at Euro 2024 and the 2022 World Cup" loading="lazy"></a>
+          <figcaption>Receptions between the lines per 90 against the share received with 5m+ of space, coloured by role.</figcaption>
+        </figure>
       </article>
 
       <article class="project">
         <div class="body">
-          <h3>7. Leverkusen 2023/24: passing through the press</h3>
+          <h3>3. Leverkusen 2023/24: passing through the press</h3>
           <ul class="tags"><li>StatsBomb 360</li><li>Packing-style metric</li><li>Pass networks</li><li>Interactive</li></ul>
           <p>How the unbeaten Bundesliga champions moved the ball through opponents, measured by the number of opponents each pass took out of the game.</p>
           <dl>
@@ -148,6 +91,28 @@
           </dl>
           <p class="more"><a class="btn primary" href="projects/leverkusen-build-up.html">Explore the analysis →</a></p>
         </div>
+        <figure>
+          <a href="projects/leverkusen-build-up.html"><img src="img/p3-leverkusen-network.png" alt="Leverkusen 2023/24 pass network by position on a pitch, lines coloured by opponents bypassed per pass" loading="lazy"></a>
+          <figcaption>Leverkusen's 3-4-2-1 pass network. Darker lines took more opponents out of the game per pass.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>4. Anatomy of a press</h3>
+          <ul class="tags"><li>SkillCorner tracking</li><li>Pressing chains</li><li>A-League 2024/25</li><li>Animated replay</li></ul>
+          <p>Broadcast tracking and SkillCorner's dynamic events for 20 A-League matches: every pressing chain, where it started, who joined in and whether it won the ball back, with a press replayed frame by frame.</p>
+          <dl>
+            <dt>Question</dt><dd>What makes a press win the ball: how often a team presses, how many players it commits, or where it presses?</dd>
+            <dt>Method</dt><dd>1,567 pressing chains (two or more opposition possessions pressed within four seconds), with regain rates by starting zone, players involved and defensive block, and team volume normalised by the opponent's build-up phases.</dd>
+            <dt>Finding</dt><dd>Location matters most: 37% of presses starting in the final third win the ball back against 26% from the team's own half, while extra players barely change the odds. Across 13 teams, press height tracks regain rate (r = 0.76) far more than press volume.</dd>
+          </dl>
+          <p class="more"><a class="btn primary" href="projects/anatomy-of-a-press.html">Explore the analysis →</a></p>
+        </div>
+        <figure>
+          <a href="projects/anatomy-of-a-press.html"><img src="img/p4-press-zones.png" alt="Pitch split into four zones showing the share of pressing chains that won the ball back, from 14% in a team's own third to 37% in the final third, with every chain's starting point as a dot" loading="lazy"></a>
+          <figcaption>Regain rate by where the press started: 14% in a team's own third rising to 37% in the final third.</figcaption>
+        </figure>
       </article>
     </div>
   </section>
@@ -207,8 +172,8 @@
 
 <footer>
   <div class="wrap">
-    Projects 1–5 are built from event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>; the underlying raw data is not published.
-    Projects 6–7 use StatsBomb open data.
+    Project 1 uses event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>; the underlying raw data is not published.
+    Projects 2–3 use StatsBomb open data; project 4 uses <a href="https://github.com/SkillCorner/opendata" rel="noopener">SkillCorner open data</a>.
     <div class="credit"><img src="img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22"></div>
   </div>
 </footer>

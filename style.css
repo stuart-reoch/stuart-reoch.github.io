@@ -222,7 +222,8 @@ details.table-view { margin-top: 14px; }
 details.table-view summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
 
 .two-col { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+.two-col.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 820px) { .two-col, .two-col.even { grid-template-columns: 1fr; } }
 .facts { list-style: none; padding: 0; margin: 0; }
 .facts li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .facts li b { display: block; font-size: 20px; letter-spacing: -.01em; }

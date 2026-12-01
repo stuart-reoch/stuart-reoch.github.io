@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anatomy of a Press | Stuart Reoch</title>
+  <meta name="description" content="SkillCorner tracking and dynamic events for 20 A-League 2024/25 matches: which pressing chains win the ball back, and why press height matters more than volume.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Anatomy of a press: A-League 2024/25">
+  <meta property="og:description" content="1,567 pressing chains from SkillCorner broadcast tracking: where you press matters more than how often.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#approach">Approach</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Anatomy of a press</div>
+    <div class="page-hero">
+      <div class="eyebrow">Project 4 · SkillCorner tracking and dynamic events · A-League 2024/25</div>
+      <h1>Where a team presses matters more than how often, or how many players join in</h1>
+      <p class="lead">SkillCorner's broadcast tracking tags every pressing chain: two or more opposition possessions pressed within
+        four seconds of each other. Across 20 A-League matches, presses that start in the final third win the ball back far more
+        often than presses from deeper, while throwing more players at the ball barely changes the odds.</p>
+      <div class="stats">
+        <div class="stat"><b id="s-chains">1,567</b><span>pressing chains in <span id="s-matches">20</span> matches</span></div>
+        <div class="stat"><b id="s-regain">32%</b><span>end with the ball won back (another <span id="s-disrupt">8%</span> knock it loose)</span></div>
+        <div class="stat"><b id="s-zone">37% vs 26%</b><span>regain rate starting in the final third vs in their own half</span></div>
+        <div class="stat"><b id="s-corr">r = 0.76</b><span>team press height vs regain rate, 13 teams</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>What a press looks like</h2>
+      <p class="sub" id="replay-sub">A real pressing chain, replayed from SkillCorner's tracking at 10 frames per second.</p>
+      <div class="chart-card two-col">
+        <div>
+          <div class="controls">
+            <button type="button" class="btn primary" id="play" aria-label="Play">▶ Play</button>
+            <span class="seg" id="speed-seg"></span>
+            <input type="range" id="scrub" min="0" max="100" value="0" step="0.1" aria-label="Replay position" style="flex:1;min-width:140px">
+            <span class="control-label" id="clock">0.0s</span>
+          </div>
+          <div class="viz" id="replay"></div>
+          <ul class="legend">
+            <li><span class="dot" style="background:var(--s2)"></span><span id="lg-press">Pressing team</span></li>
+            <li><span class="dot" style="background:var(--s1)"></span><span id="lg-poss">Team in possession</span></li>
+            <li><span class="dot" style="background:var(--ink)"></span>Ball</li>
+            <li><span class="ring"></span>Engaging the ball carrier now</li>
+          </ul>
+        </div>
+        <div>
+          <h3 id="steps-title">The chain, step by step</h3>
+          <ol class="facts" id="steps" style="list-style:none"></ol>
+          <p class="note">Positions are SkillCorner's broadcast tracking; players off camera are estimated by their model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Where the press starts</h2>
+      <p class="sub">Share of pressing chains that won the ball back, by where the first engagement happened. The pressing team attacks left to right; each dot is where a chain started.</p>
+      <div class="chart-card">
+        <div class="viz" id="zones"></div>
+        <ul class="legend">
+          <li><span class="ramp"></span>Regain rate, low to high</li>
+          <li><span class="dot" style="background:var(--s2)"></span>Chain ended in a regain</li>
+          <li><span class="dot" style="background:var(--muted);opacity:.6"></span>Chain didn't win the ball</li>
+        </ul>
+      </div>
+
+      <div class="two-col even">
+        <div class="chart-card">
+          <h3>More players, no better odds</h3>
+          <p class="sub">Regain rate by how many different players engaged in the chain. The line marks all chains (32%).</p>
+          <div class="viz" id="by-players"></div>
+        </div>
+        <div class="chart-card">
+          <h3>High block vs medium block</h3>
+          <p class="sub">Regain rate by the pressing team's defensive phase when the chain began. The line marks all chains (32%).</p>
+          <div class="viz" id="by-phase"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Teams: height beats volume</h2>
+      <p class="sub">Each team's median press starting point against its regain rate. Volume (chains per 100 opposition build-up,
+        create and direct phases) varies far less between teams, and tracks regain rate much more weakly (r = <span id="vol-corr">0.35</span>).</p>
+      <div class="chart-card">
+        <div class="viz" id="teams"></div>
+        <p class="note">Dot size = number of pressing chains. Teams appear in 1 to 7 of the 20 open-data matches, so treat
+          individual teams as indicative; the league-wide pattern rests on all 1,567 chains.</p>
+        <details class="table-view">
+          <summary>Table view</summary>
+          <div id="team-table"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
+      <h2>Method and caveats</h2>
+      <h3>Definitions (SkillCorner)</h3>
+      <ul>
+        <li><b>On-ball engagement:</b> a defender moving towards the player in possession to pressure him. A counter press is any
+          engagement within 3 seconds of losing the ball; a recovery press is a defender running back towards the ball carrier.</li>
+        <li><b>Pressing chain:</b> at least two opposition player possessions, within 4 seconds of each other, that each receive a
+          pressing, counter-press or recovery-press engagement, while the opponent is building up, creating or playing direct.
+          A fast break (a 15m+ carry leaving fewer than 8 defenders ahead) breaks the chain.</li>
+        <li><b>Outcome:</b> a regain (the pressing team wins possession), a disruption (the ball is knocked loose) or neither.</li>
+      </ul>
+      <h3>My measures</h3>
+      <ul>
+        <li><b>Where it starts:</b> the position of the first engagement, in metres from the halfway line in the pressing team's
+          direction of play, so positive means in the opponent's half.</li>
+        <li><b>Team volume:</b> chains per 100 opposition build-up, create and direct phases (from SkillCorner's phases of play), so
+          teams that face more possession aren't flattered.</li>
+      </ul>
+      <h3>What to keep in mind</h3>
+      <ul>
+        <li>20 matches is a sample: enough for league-wide patterns, thin for individual teams (1 to 7 matches each).</li>
+        <li>Press height and regain rate are related, but this doesn't show cause: teams that press high may also be the better sides.</li>
+        <li>Broadcast tracking estimates players who are off camera; about 58% of player positions in the replayed match are directly detected.</li>
+      </ul>
+      <p class="muted">Code: Python (pandas) for the analysis, D3 for the charts and the replay.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Data: <a href="https://github.com/SkillCorner/opendata" rel="noopener">SkillCorner open data</a> (MIT licence), A-League 2024/25.
+    <div class="credit"><a href="../index.html">Back to all projects</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="../assets/press.js"></script>
+</body>
+</html>

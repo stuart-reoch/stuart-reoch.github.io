@@ -128,6 +128,29 @@
     return { sx, sy, k, height: 80 * k + 2 * pad };
   }
 
+  // ---------- metric pitch (SkillCorner: metres from the centre spot, y up), equal x/y scale ----------
+  function pitchScalesM(width, L = 105, W = 68, pad = 6) {
+    const k = (width - 2 * pad) / L;
+    return { sx: (x) => pad + (x + L / 2) * k, sy: (y) => pad + (W / 2 - y) * k, k, height: W * k + 2 * pad };
+  }
+  function pitchM(g, sx, sy, L = 105, W = 68) {
+    const p = g.append("g").attr("class", "pitch");
+    const hx = L / 2, hy = W / 2, k = sx(1) - sx(0);
+    p.append("rect").attr("class", "pitch-bg").attr("x", sx(-hx)).attr("y", sy(hy)).attr("width", L * k).attr("height", W * k);
+    const P = (pts) => "M" + pts.map(([x, y]) => `${sx(x)},${sy(y)}`).join("L");
+    const box = (d, w, s) => [[s * hx, w / 2], [s * (hx - d), w / 2], [s * (hx - d), -w / 2], [s * hx, -w / 2]];
+    [[[-hx, hy], [hx, hy], [hx, -hy], [-hx, -hy], [-hx, hy]], [[0, hy], [0, -hy]],
+     box(16.5, 40.32, 1), box(16.5, 40.32, -1), box(5.5, 18.32, 1), box(5.5, 18.32, -1),
+     [[hx, 3.66], [hx + 1.5, 3.66], [hx + 1.5, -3.66], [hx, -3.66]], [[-hx, 3.66], [-hx - 1.5, 3.66], [-hx - 1.5, -3.66], [-hx, -3.66]]]
+      .forEach((pts) => p.append("path").attr("d", P(pts)));
+    p.append("circle").attr("class", "line").attr("cx", sx(0)).attr("cy", sy(0)).attr("r", 9.15 * k);
+    const a = Math.sqrt(9.15 * 9.15 - 5.5 * 5.5);   // arc meets the box edge 5.5m beyond the spot
+    p.append("path").attr("d", `M${sx(hx - 16.5)},${sy(a)} A${9.15 * k},${9.15 * k} 0 0 0 ${sx(hx - 16.5)},${sy(-a)}`);
+    p.append("path").attr("d", `M${sx(-hx + 16.5)},${sy(a)} A${9.15 * k},${9.15 * k} 0 0 1 ${sx(-hx + 16.5)},${sy(-a)}`);
+    [[hx - 11, 0], [-hx + 11, 0], [0, 0]].forEach(([x, y]) => p.append("circle").attr("class", "spot").attr("cx", sx(x)).attr("cy", sy(y)).attr("r", 1.6));
+    return p;
+  }
+
   // ---------- formatting ----------
   const fmt = {
     n0: (v) => (v == null ? "–" : Math.round(v).toLocaleString("en-GB")),
@@ -168,5 +191,5 @@
     container.replaceChildren(wrap);
   }
 
-  window.Viz = { showTip, hideTip, token, segmented, responsive, placeLabels, pitch, pitchScales, fmt, table, el };
+  window.Viz = { showTip, hideTip, token, segmented, responsive, placeLabels, pitch, pitchScales, pitchM, pitchScalesM, fmt, table, el };
 })();
