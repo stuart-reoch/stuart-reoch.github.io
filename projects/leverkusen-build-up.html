@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leverkusen Through the Press | Stuart Reoch</title>
+  <meta name="description" content="How Bayer Leverkusen's unbeaten 2023/24 side passed through opponents, measured with StatsBomb 360 freeze frames: opponents taken out by every pass, the 3-4-2-1 passing structure and who broke the lines.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Leverkusen 2023/24: passing through the press">
+  <meta property="og:description" content="Opponents taken out of the game by every Leverkusen pass in their unbeaten Bundesliga season, from StatsBomb 360 data.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#approach">Approach</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Leverkusen through the press</div>
+    <div class="page-hero">
+      <div class="eyebrow">Project 7 · StatsBomb 360 open data · Bundesliga 2023/24</div>
+      <h1>Unbeaten Leverkusen took <span id="h-lev">711</span> opponents out of the game per match with their passes, almost twice as many as the teams they faced</h1>
+      <p class="lead">Per pass they were no more incisive than their opponents. The difference was how much of the ball they had,
+        and that they kept playing forward through the opposition with it. Xhaka, from midfield, and the back three were the engine.</p>
+      <div class="stats">
+        <div class="stat"><b id="s-byp">711 vs 378</b><span>opponents bypassed per match, Leverkusen vs opponents</span></div>
+        <div class="stat"><b id="s-three">121 vs 65</b><span>passes per match that took out 3+ opponents</span></div>
+        <div class="stat"><b id="s-out">27 of 31</b><span>matches where they bypassed more opponents</span></div>
+        <div class="stat"><b id="s-per">1.37 vs 1.35</b><span>opponents bypassed per completed pass</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Match by match</h2>
+      <p class="sub">Opponents bypassed by completed passes in each match with 360 data, Leverkusen against the team they played.</p>
+      <div class="chart-card">
+        <div class="viz" id="matches"></div>
+        <ul class="legend">
+          <li><span class="dot" style="background:var(--s1)"></span>Leverkusen</li>
+          <li><span class="dot" style="background:var(--muted)"></span>Opponent</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>The passing structure</h2>
+      <p class="sub">Season pass network by position in their 3-4-2-1. Nodes sit at the median location of each position's passes; lines
+        join positions that passed to each other at least <span id="min-edge">6</span> times per match. Hover a position to isolate its links.</p>
+      <div class="chart-card">
+        <div class="viz" id="network"></div>
+        <ul class="legend">
+          <li><span class="line" style="background:var(--s1);height:6px"></span>Thicker = more passes per match</li>
+          <li><span class="ramp"></span>Opponents bypassed per pass, low to high</li>
+          <li><span class="ring"></span>Circle size = passes per match by that position</li>
+        </ul>
+        <p class="note">The wing-backs' links are the most incisive: passes between the right centre back and right wing-back took
+          out <span id="n-rwb">2.5</span> opponents each, against about 0.6 for the circulation between the centre backs and the double pivot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Who broke the lines</h2>
+      <p class="sub">Opponents bypassed per 90 by each player's completed passes, split by where the pass started. Players with 900+ minutes.</p>
+      <div class="chart-card">
+        <div class="viz" id="players"></div>
+        <ul class="legend">
+          <li><span class="bar" style="background:var(--s1)"></span>From their own half</li>
+          <li><span class="bar" style="background:var(--s2)"></span>From the opponent's half</li>
+        </ul>
+      </div>
+
+      <div class="chart-card">
+        <div class="controls">
+          <label class="control-label" for="who">Passer</label>
+          <select id="who"></select>
+        </div>
+        <h3 id="map-title">Line-breaking passes from their own half</h3>
+        <p class="sub" id="map-sub"></p>
+        <div class="viz" id="passmap"></div>
+        <ul class="legend">
+          <li><span class="ramp"></span>Opponents bypassed: 3 to 7+</li>
+          <li><span class="dot" style="background:var(--ink)"></span>Where the pass ended</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
+      <h2>Method and caveats</h2>
+      <h3>Opponents bypassed</h3>
+      <p>For every completed open-play pass with a 360 freeze frame, I count the visible outfield opponents standing between the passer
+        and the pass's end point in the direction of attack. It is a freeze-frame version of the "packing" idea: a pass that takes
+        five players out of the game is worth more than a square pass, whatever its length. Kick-offs, throw-ins, corners, free kicks
+        and goal kicks are left out.</p>
+      <h3>Data</h3>
+      <ul>
+        <li>All 34 Leverkusen Bundesliga matches are in StatsBomb's open data, but <span id="m-framed">31</span> have 360 frames, and
+          about one pass in eight within those has no frame. Per-match numbers use the 31 matches and count the same way for both teams.</li>
+        <li>Freeze frames only include players the broadcast camera could see, so opponents far off screen are missed. That
+          undercounts both teams equally rather than favouring either.</li>
+        <li>About 6% of freeze frames are stored mirrored relative to their event. I detect them from the position of the player on
+          the ball and flip them back first.</li>
+        <li>The pass network uses StatsBomb's recorded positions, so a slot such as "left centre back" covers whoever played there.</li>
+      </ul>
+      <h3>What I tried and dropped</h3>
+      <p>My first version mapped Leverkusen's team shape in build-up, middle-third and final-third possession from the freeze
+        frames. Because the camera follows the ball, areas far from it are rarely visible, and even after correcting for how often
+        each area was on screen, the maps overstated how crowded those areas were. Rather than publish a misleading chart, I replaced
+        it with the pass-based views above, which don't depend on what the camera happened to show.</p>
+      <p class="muted">Code: Python (pandas, NumPy, Matplotlib for checks) for the analysis, D3 for the charts.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Data: StatsBomb open data. Free for research and analysis under the StatsBomb open-data licence.
+    <div class="credit"><img src="../img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22"><a href="../index.html">Back to all projects</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="../assets/leverkusen.js"></script>
+</body>
+</html>

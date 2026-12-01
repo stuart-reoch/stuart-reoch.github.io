@@ -1,0 +1,175 @@
+/* Under-23 shortlists by position: scatter per position x cluster, search, shortlist tables. */
+(async function () {
+  "use strict";
+  const { fmt } = Viz;
+  const data = await (await fetch("../data/u23.json")).json();
+  const byKey = Object.fromEntries(data.positions.map((p) => [p.key, p]));
+  const clusters = Object.keys(data.clusters).map(Number);
+
+  // ---- state, kept in the URL hash so a view can be shared (#pos=CB&cluster=3)
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const state = {
+    pos: byKey[hash.get("pos")] ? hash.get("pos") : "RB",
+    cluster: clusters.includes(+hash.get("cluster")) ? +hash.get("cluster") : clusters[0],
+    selected: null,
+  };
+
+  // ---- headline numbers from the data, so they stay right after each refresh
+  const total = (k) => data.positions.reduce((s, p) => s + p[k], 0);
+  const leagues = Object.values(data.clusters).flat().length;
+  document.getElementById("h-short").textContent = total("shortlisted");
+  document.getElementById("s-short").textContent = total("shortlisted");
+  document.getElementById("s-qual").textContent = fmt.n0(total("qualifying"));
+  document.getElementById("s-leagues").textContent = leagues;
+  document.getElementById("s-clusters").textContent = clusters.length;
+  document.getElementById("updated").textContent =
+    "updated " + new Date(data.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+  // ---- metric formatting
+  const isPct = (m) => m.includes("%");
+  const decimals = (m) => (m.startsWith("xT") ? 3 : m.startsWith("Passes completed") ? 1 : 2);
+  const fmtVal = (m, v) => (v == null ? "–" : isPct(m) ? Math.round(v) + "%" : v.toFixed(decimals(m)));
+  const short = (m) => m.replace("/90", " per 90").replace("Prog.", "Progressive");
+
+  // ---- controls
+  const posSeg = Viz.segmented(document.getElementById("pos-seg"), data.positions.map((p) => [p.key, p.key]), state.pos,
+    (v) => { state.pos = v; state.selected = null; update(); }, "Position");
+  const clSeg = Viz.segmented(document.getElementById("cl-seg"), clusters.map((c) => [String(c), String(c)]), String(state.cluster),
+    (v) => { state.cluster = +v; update(); }, "League cluster");
+  const search = document.getElementById("search");
+  const list = document.getElementById("names");
+  const label = (d) => `${d.n} (${d.c})`;
+  search.addEventListener("change", () => {
+    const d = byKey[state.pos].players.find((p) => label(p) === search.value || p.n === search.value);
+    if (d) select(d);
+  });
+
+  function select(d) {
+    state.selected = d;
+    state.cluster = d.k;
+    update();
+    document.getElementById("scatter").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // ---- chart
+  const node = document.getElementById("scatter");
+  const redraw = Viz.responsive(node, draw);
+
+  function draw(W) {
+    const P = byKey[state.pos], c = state.cluster;
+    const named = P.players.filter((d) => d.k === c);
+    const ctx = P.context.filter((d) => d[0] === c);
+    const [lx, ly] = P.lines[c];
+    const H = Math.round(Math.max(340, Math.min(560, W * 0.62)));
+    const m = { t: 16, r: 16, b: 50, l: 58 };
+
+    const xs = named.map((d) => d.x).concat(ctx.map((d) => d[1]));
+    const ys = named.map((d) => d.y).concat(ctx.map((d) => d[2]));
+    const x = d3.scaleLinear().domain(d3.extent(xs)).nice().range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain(d3.extent(ys)).nice().range([H - m.b, m.t]);
+
+    node.replaceChildren();
+    const svg = d3.select(node).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H)
+      .attr("role", "img").attr("aria-label", `${P.name}, cluster ${c}: ${P.x} against ${P.y}`);
+
+    const yFmt = isPct(P.y) ? (v) => v + "%" : null;
+    svg.append("g").attr("class", "grid").attr("transform", `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat(""));
+    svg.append("g").attr("class", "grid").attr("transform", `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(W < 500 ? 4 : 7).tickSize(-(H - m.t - m.b)).tickFormat(""));
+
+    // shortlist zone: both metrics at or above the cluster's 70th percentile
+    svg.append("rect").attr("class", "zone").attr("x", x(lx)).attr("y", m.t)
+      .attr("width", Math.max(0, W - m.r - x(lx))).attr("height", Math.max(0, y(ly) - m.t));
+    svg.append("line").attr("class", "ref").attr("x1", x(lx)).attr("x2", x(lx)).attr("y1", m.t).attr("y2", H - m.b);
+    svg.append("line").attr("class", "ref").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(ly)).attr("y2", y(ly));
+    svg.append("text").attr("class", "zone-label").attr("x", W - m.r - 6).attr("y", m.t + 14).attr("text-anchor", "end")
+      .text(`both ≥ ${data.threshold}th percentile`);
+
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 500 ? 4 : 7).tickSizeOuter(0));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(yFmt).tickSizeOuter(0));
+    svg.append("text").attr("class", "axis-title").attr("x", W - m.r).attr("y", H - 10).attr("text-anchor", "end").text(short(P.x) + " →");
+    svg.append("text").attr("class", "axis-title").attr("transform", `translate(14,${m.t}) rotate(-90)`).attr("text-anchor", "end").text(short(P.y) + " →");
+
+    const surface = "var(--surface)";
+    svg.append("g").selectAll("circle").data(ctx).join("circle")
+      .attr("cx", (d) => x(d[1])).attr("cy", (d) => y(d[2])).attr("r", 2.8).attr("fill", "var(--ctx)");
+    const order = named.slice().sort((a, b) => a.s - b.s);   // shortlisted drawn on top
+    svg.append("g").selectAll("circle").data(order).join("circle")
+      .attr("cx", (d) => x(d.x)).attr("cy", (d) => y(d.y)).attr("r", (d) => (d.s ? 6 : 4.5))
+      .attr("fill", (d) => (d.s ? "var(--s2)" : "var(--s1)")).attr("stroke", surface).attr("stroke-width", 2);
+
+    // selected player ring + labels: the selected player first, then the best-balanced shortlisted players
+    const sel = state.selected && named.find((d) => d.n === state.selected.n && d.c === state.selected.c);
+    if (sel) svg.append("circle").attr("cx", x(sel.x)).attr("cy", y(sel.y)).attr("r", 11).attr("fill", "none")
+      .attr("stroke", "var(--ink)").attr("stroke-width", 2);
+    const top = named.filter((d) => d.s).sort((a, b) => Math.min(b.px, b.py) - Math.min(a.px, a.py)).slice(0, W < 500 ? 3 : 6);
+    const items = (sel ? [sel] : []).concat(top.filter((d) => d !== sel))
+      .map((d) => ({ x: x(d.x), y: y(d.y), r: d === sel ? 11 : 6, text: d.n }));
+    Viz.placeLabels(svg.append("g"), items, { x0: m.l, x1: W - m.r, y0: m.t, y1: H - m.b });
+
+    // hover: nearest named player within 28px (Delaunay), with a ring that follows
+    const pts = named.map((d) => [x(d.x), y(d.y)]);
+    const delaunay = pts.length ? d3.Delaunay.from(pts) : null;
+    const ring = svg.append("circle").attr("r", 9).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.5).style("display", "none");
+    const nearest = (e) => {
+      if (!delaunay) return null;
+      const [mx, my] = d3.pointer(e);
+      const i = delaunay.find(mx, my);
+      return Math.hypot(pts[i][0] - mx, pts[i][1] - my) <= 28 ? i : null;
+    };
+    svg.on("pointermove", (e) => {
+      const i = nearest(e);
+      if (i == null) { ring.style("display", "none"); Viz.hideTip(); return; }
+      const d = named[i];
+      ring.style("display", null).attr("cx", pts[i][0]).attr("cy", pts[i][1]);
+      Viz.showTip(e.clientX, e.clientY, d.n, `${d.c} · ${d.l}`, [
+        { value: fmtVal(P.x, d.x), label: `${short(P.x)} · ${fmt.ord(d.px)} pct` },
+        { value: fmtVal(P.y, d.y), label: `${short(P.y)} · ${fmt.ord(d.py)} pct` },
+        { value: d.a.toFixed(1), label: `years old · ${fmt.n0(d.m)} minutes` },
+        { value: d.s ? "Shortlisted" : `Weaker metric: ${fmt.ord(Math.min(d.px, d.py))} pct`, label: "" },
+      ]);
+    }).on("pointerleave", () => { ring.style("display", "none"); Viz.hideTip(); })
+      .on("click", (e) => { const i = nearest(e); if (i != null) { state.selected = named[i]; update(false); } });
+  }
+
+  // ---- text, tables, search list
+  function update(scroll) {
+    const P = byKey[state.pos], c = state.cluster;
+    posSeg.set(state.pos);
+    clSeg.set(String(c));
+    history.replaceState(null, "", `#pos=${state.pos}&cluster=${c}`);
+    const named = P.players.filter((d) => d.k === c);
+    const nCtx = P.context.filter((d) => d[0] === c).length;
+    const lc = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);   // keeps "xT", "npxG"
+    document.getElementById("chart-title").textContent = `${P.name}: ${lc(short(P.x))} against ${lc(short(P.y))}`;
+    document.getElementById("chart-sub").textContent =
+      `Cluster ${c} (${data.clusters[c].join(", ")}). ${nCtx + named.length} qualifying players, ` +
+      `${named.length} under 23, ${named.filter((d) => d.s).length} shortlisted. Lines mark the cluster's ${data.threshold}th percentile on each metric.`;
+
+    list.replaceChildren(...P.players.slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) => {
+      const o = document.createElement("option"); o.value = label(d); return o;
+    }));
+    if (!state.selected) search.value = "";
+
+    const cols = [
+      { label: "Player", value: (d) => d.n },
+      { label: "Club", value: (d) => d.c },
+      { label: "League", value: (d) => d.l },
+      { label: "Cl.", num: true, value: (d) => String(d.k) },
+      { label: "Age", num: true, value: (d) => d.a.toFixed(1) },
+      { label: "Min", num: true, value: (d) => fmt.n0(d.m) },
+      { label: short(P.x), num: true, value: (d) => [fmtVal(P.x, d.x), `(${d.px})`] },
+      { label: short(P.y), num: true, value: (d) => [fmtVal(P.y, d.y), `(${d.py})`] },
+    ];
+    const isSel = (d) => state.selected && d.n === state.selected.n && d.c === state.selected.c;
+    const sl = P.players.filter((d) => d.s).sort((a, b) => Math.min(b.px, b.py) - Math.min(a.px, a.py));
+    document.getElementById("short-title").textContent = `${P.name}: ${sl.length} shortlisted under-23s`;
+    Viz.table(document.getElementById("short-table"), cols, sl, { onClick: select, selected: isSel });
+    const all = named.slice().sort((a, b) => Math.min(b.px, b.py) - Math.min(a.px, a.py));
+    document.getElementById("all-summary").textContent = `All ${all.length} under-23s in cluster ${c} (table view of the chart)`;
+    Viz.table(document.getElementById("all-table"), cols, all, { onClick: select, selected: isSel });
+    redraw();
+  }
+  update();
+})();

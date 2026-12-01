@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Between the Lines | Stuart Reoch</title>
+  <meta name="description" content="Using StatsBomb 360 freeze frames to measure who received the ball between the opposition's lines, and with how much space, at Euro 2024 and the 2022 World Cup.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Who finds space between the lines?">
+  <meta property="og:description" content="101,658 receptions from Euro 2024 and the 2022 World Cup, classified with StatsBomb 360 freeze frames.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#approach">Approach</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Space between the lines</div>
+    <div class="page-hero">
+      <div class="eyebrow">Project 6 · StatsBomb 360 open data · Euro 2024 and World Cup 2022</div>
+      <h1>Depay, Pedri and Musiala got on the ball between the lines most often. Mac Allister and De Bruyne found the most space there.</h1>
+      <p class="lead">Event data tells you a player received the ball. StatsBomb's 360 freeze frames also show where every visible
+        opponent stood at that moment, which separates a reception between the opposition's midfield and defence, with room to
+        turn, from one with a defender on his back. (Most often: players with 500+ minutes. Most space: players with 30+ receptions
+        between the lines.)</p>
+      <div class="stats">
+        <div class="stat"><b id="s-matches">115</b><span>matches</span></div>
+        <div class="stat"><b id="s-rec">101,658</b><span>completed receptions</span></div>
+        <div class="stat"><b id="s-bl">6,045</b><span>between the lines</span></div>
+        <div class="stat"><b id="s-players">187</b><span>players with 270+ minutes in midfield or attack</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>How a reception is classified</h2>
+      <p class="sub">One real freeze frame, drawn exactly as StatsBomb recorded it.</p>
+      <div class="chart-card two-col">
+        <div>
+          <h3 id="ex-title">Kevin De Bruyne receives between the lines</h3>
+          <p class="sub" id="ex-sub"></p>
+          <div class="viz" id="example"></div>
+          <ul class="legend">
+            <li><span class="dot" style="background:var(--s2)"></span>Receiver</li>
+            <li><span class="dot" style="background:var(--s1)"></span>Teammates</li>
+            <li><span class="dot" style="background:var(--ink)"></span>Opponents still goal-side</li>
+            <li><span class="hollow"></span>Opponents taken out of the game</li>
+            <li><span class="bar" style="background:var(--view);border:1px solid var(--s1)"></span>Broadcast camera view</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="facts" id="ex-facts"></ul>
+          <div class="callout">A reception counts as <b>between the lines</b> when, among the visible outfield opponents, at least
+            <b id="r-behind">4</b> are behind the receiver and <b id="r-ahead">3 to 6</b> are still goal-side, the receiver is inside
+            the width of those goal-side opponents, and the ball is received between his own third and the opponent's box.
+            It is <b>in space</b> when the nearest opponent is at least <b id="r-space">5</b> metres away.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Volume against space</h2>
+      <p class="sub">How often each player received between the lines, and how much room he had when he did. Select a player to see where his receptions were.</p>
+      <div class="chart-card">
+        <div class="controls">
+          <div><span class="control-label">Role</span><span id="role-seg"></span></div>
+          <div class="search">
+            <label class="control-label" for="search">Find a player</label>
+            <input id="search" list="names" placeholder="Type a name" autocomplete="off">
+            <datalist id="names"></datalist>
+          </div>
+        </div>
+        <div class="viz" id="scatter"></div>
+        <ul class="legend" id="scatter-legend"></ul>
+        <p class="note">Dot size = number of receptions between the lines. Players with fewer than 10 are left off the chart, because
+          their share in space is mostly noise, but they're in the table below; faded dots have 10 to 19. Lines mark the medians of
+          all 187 players.</p>
+      </div>
+
+      <div class="chart-card two-col">
+        <div>
+          <h3 id="map-title">Where he received it</h3>
+          <p class="sub">Every reception between the lines, his team attacking left to right.</p>
+          <div class="viz" id="map"></div>
+          <ul class="legend">
+            <li><span class="dot" style="background:var(--s2)"></span>In space (nearest opponent 5m+ away)</li>
+            <li><span class="dot" style="background:var(--s1)"></span>Tightly marked</li>
+            <li><span class="ring"></span>Then moved the ball 10m+ forward or shot</li>
+          </ul>
+        </div>
+        <ul class="facts" id="map-facts"></ul>
+      </div>
+
+      <div class="chart-card">
+        <h3>Table view</h3>
+        <p class="sub">Every player in the current role filter, sorted by receptions between the lines per 90. Select a row to show his map.</p>
+        <div id="table"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
+      <h2>Method and caveats</h2>
+      <h3>Data</h3>
+      <p>All 115 matches of Euro 2024 and the 2022 World Cup from StatsBomb's open data: events, lineups and 360 freeze frames.
+        Every completed ball receipt is matched with its freeze frame, which has a frame for about 91% of them. Distances are in
+        StatsBomb's 120 x 80 yard pitch units, converted to metres.</p>
+      <h3>Definitions</h3>
+      <ul>
+        <li><b>Behind and goal-side:</b> visible outfield opponents nearer the receiver's own goal, or nearer the goal he attacks.
+          Goalkeepers are left out of the line counts.</li>
+        <li><b>Between the lines:</b> at least four opponents taken out (the front line and some of the midfield) with three to six
+          still goal-side (the back line, perhaps a screening midfielder), inside the width of those goal-side opponents so wide
+          receptions on the touchline don't count, and between the receiver's own third and the opponent's box.</li>
+        <li><b>In space:</b> nearest visible opponent at least 5m away. <b>Moved forward:</b> in the same spell on the ball, a carry or
+          completed pass that gained 10m+ towards goal, or a shot.</li>
+        <li><b>Minutes</b> come from StatsBomb lineups, period by period, and only count time in midfield or attacking positions.</li>
+      </ul>
+      <h3>What to keep in mind</h3>
+      <ul>
+        <li><b>Freeze frames show what the broadcast camera saw.</b> Opponents off screen can't be counted, so frames with fewer than
+          eight visible outfield opponents are not judged at all.</li>
+        <li><b>About 6% of freeze frames are stored mirrored</b> relative to their event (the ball at one end, the players at the
+          other). I detect these from the position of the player on the ball and flip them back before measuring anything.</li>
+        <li><b>Tournament samples are small:</b> many players have three or four matches. This is a way of seeing a skill, not a
+          verdict on a player.</li>
+        <li><b>No possession adjustment.</b> Receptions between the lines barely track team possession (correlation
+          <span id="r-corr">0.17</span>), so scaling them by possession would over-reward players from low-possession sides.</li>
+      </ul>
+      <p class="muted">Code: Python (pandas, NumPy) for the analysis, D3 for the charts.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Data: StatsBomb open data. Free for research and analysis under the StatsBomb open-data licence.
+    <div class="credit"><img src="../img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22"><a href="../index.html">Back to all projects</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="../assets/space.js"></script>
+</body>
+</html>

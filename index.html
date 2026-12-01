@@ -41,7 +41,7 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="sub">Each project starts with a recruitment question and ends with something a scouting department can use. Data: <a href="https://www.impect.com" rel="noopener">Impect</a> event data.</p>
+      <p class="sub">Each project starts with a recruitment question and ends with something a scouting department can use. Data: <a href="https://www.impect.com" rel="noopener">Impect</a> event data (projects 1–5) and StatsBomb 360 open data (projects 6–7). Projects 5–7 are interactive.</p>
 
       <article class="project">
         <div class="body">
@@ -116,8 +116,37 @@
           <ul class="tags"><li>7 positions</li><li>Position-specific metrics</li><li>Excel exports</li></ul>
           <p>One framework applied to RB, CB, LB, DM, AM, LW and RW, each judged on two metrics that fit the role (for example progressive passing and aerial duels for centre-backs, dribbles won and npxG for wingers).</p>
           <dl>
-            <dt>Method</dt><dd>Same peer-group logic as above. Players must reach the threshold percentile on both metrics, and the list is sorted by the weaker metric so balanced profiles rise to the top.</dd>
+            <dt>Method</dt><dd>Same peer-group logic as above. Players must reach the 70th cluster percentile on both metrics, and the list is sorted by the weaker metric so balanced profiles rise to the top.</dd>
           </dl>
+          <p class="more"><a class="btn primary" href="projects/u23-by-position.html">Explore the interactive shortlists →</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>6. Who finds space between the lines?</h3>
+          <ul class="tags"><li>StatsBomb 360</li><li>Freeze frames</li><li>Euro 2024 + World Cup 2022</li><li>Interactive</li></ul>
+          <p>Event data says a player received the ball; 360 freeze frames show where every visible opponent was when he did. I used them to classify 101,658 receptions from 115 matches.</p>
+          <dl>
+            <dt>Question</dt><dd>Which midfielders and forwards get on the ball between the opposition's midfield and defence, and how much room do they have when they do?</dd>
+            <dt>Method</dt><dd>A reception counts as between the lines when at least four opponents are behind the receiver and three to six are still goal-side, inside the width of those defenders. "In space" means the nearest opponent is 5m+ away. Frames with too few visible opponents aren't judged, and mirrored frames are detected and corrected first.</dd>
+            <dt>Finding</dt><dd>Among regular starters, Depay, Pedri and Musiala received between the lines most often; Mac Allister and De Bruyne found the most space there.</dd>
+          </dl>
+          <p class="more"><a class="btn primary" href="projects/space-between-the-lines.html">Explore the analysis →</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="body">
+          <h3>7. Leverkusen 2023/24: passing through the press</h3>
+          <ul class="tags"><li>StatsBomb 360</li><li>Packing-style metric</li><li>Pass networks</li><li>Interactive</li></ul>
+          <p>How the unbeaten Bundesliga champions moved the ball through opponents, measured by the number of opponents each pass took out of the game.</p>
+          <dl>
+            <dt>Question</dt><dd>Was Leverkusen's build-up more incisive pass by pass, or did they simply have more of the ball and keep going forward with it?</dd>
+            <dt>Method</dt><dd>Opponents bypassed by every completed open-play pass, from the freeze frame at the moment of the pass, for both teams in 31 matches with 360 data. Plus a pass network by position and a map of every line-breaking pass from their own half.</dd>
+            <dt>Finding</dt><dd>711 opponents bypassed per match against 378 for their opponents, but almost the same per pass (1.37 vs 1.35): volume and persistence, led by Xhaka and the back three.</dd>
+          </dl>
+          <p class="more"><a class="btn primary" href="projects/leverkusen-build-up.html">Explore the analysis →</a></p>
         </div>
       </article>
     </div>
@@ -178,7 +207,9 @@
 
 <footer>
   <div class="wrap">
-    Charts are built from event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. The underlying raw data is not published.
+    Projects 1–5 are built from event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>; the underlying raw data is not published.
+    Projects 6–7 use StatsBomb open data.
+    <div class="credit"><img src="img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22"></div>
   </div>
 </footer>
 

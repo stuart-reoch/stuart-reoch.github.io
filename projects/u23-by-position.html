@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Under-23 Shortlists by Position | Stuart Reoch</title>
+  <meta name="description" content="Interactive under-23 shortlists for seven positions across 16 leagues, each judged on two role-specific metrics with percentiles inside league-style clusters.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Under-23 shortlists by position">
+  <meta property="og:description" content="Seven positions, two role-specific metrics each, percentiles within league-style clusters. Hover, filter and search every under-23 in 16 leagues.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#approach">Approach</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Under-23 shortlists by position</div>
+    <div class="page-hero">
+      <div class="eyebrow">Project 5 · Impect event data · <span id="updated">updated 30 Nov 2026</span></div>
+      <h1><span id="h-short">78</span> under-23s clear the 70th percentile on both key metrics for their position</h1>
+      <p class="lead">Seven positions, each judged on the two metrics that matter most for the role. Percentiles are taken inside
+        league-style clusters, so a USL League One full back is measured against full backs in leagues that play like his, not against MLS.
+        Pick a position and a cluster, hover any dot, or search for a player.</p>
+      <div class="stats">
+        <div class="stat"><b id="s-leagues">16</b><span>leagues, current season</span></div>
+        <div class="stat"><b id="s-clusters">3</b><span>league-style clusters</span></div>
+        <div class="stat"><b id="s-qual">3,098</b><span>qualifying players</span></div>
+        <div class="stat"><b id="s-short">78</b><span>shortlisted under-23s</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="chart-card">
+        <div class="controls" id="controls">
+          <div><span class="control-label">Position</span><span id="pos-seg"></span></div>
+          <div><span class="control-label">Cluster</span><span id="cl-seg"></span></div>
+          <div class="search">
+            <label class="control-label" for="search">Find a player</label>
+            <input id="search" list="names" placeholder="Type an under-23's name" autocomplete="off">
+            <datalist id="names"></datalist>
+          </div>
+        </div>
+        <h3 id="chart-title">Right backs</h3>
+        <p class="sub" id="chart-sub"></p>
+        <div class="viz" id="scatter" aria-describedby="chart-sub"></div>
+        <ul class="legend">
+          <li><span class="dot" style="background:var(--s2)"></span>Shortlisted under-23 (both metrics at or above the 70th percentile)</li>
+          <li><span class="dot" style="background:var(--s1)"></span>Other under-23</li>
+          <li><span class="dot" style="background:var(--ctx)"></span>Older players (set the percentiles, not named)</li>
+          <li><span class="zone-key"></span>Both metrics at or above the cluster's 70th percentile</li>
+        </ul>
+        <noscript><p class="note">The interactive chart needs JavaScript. The method and definitions below still apply.</p></noscript>
+      </div>
+
+      <div class="chart-card">
+        <h3 id="short-title">Shortlist</h3>
+        <p class="sub">Every cluster, sorted by the weaker of the two percentiles, so balanced profiles rise to the top. Select a row to find the player on the chart.</p>
+        <div id="short-table"></div>
+        <details class="table-view">
+          <summary id="all-summary">All under-23s in this view</summary>
+          <div id="all-table"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
+      <h2>How it works</h2>
+      <h3>The metrics</h3>
+      <ul>
+        <li><b>Full backs (RB, LB):</b> xT per 90 (threat added by passes, carries and receptions, excluding shots) and tackles won per 90.</li>
+        <li><b>Centre backs:</b> successful progressive passes per 90 and aerial duel win rate (players with at least 10 aerial duels).</li>
+        <li><b>Defensive midfielders:</b> tackles won per 90 and passes completed per 90.</li>
+        <li><b>Attacking midfielders:</b> xT per 90 and progressive passes into the final third per 90.</li>
+        <li><b>Wingers (LW, RW):</b> one-v-one dribbles won per 90 and non-penalty xG per 90.</li>
+      </ul>
+      <p>A tackle won is a ground duel won while the opponent had the ball. A progressive pass is a completed pass that moves the
+        ball 10m or more towards goal (or into the box) and doesn't start in the team's own defensive 40%. Event-based counts only
+        include actions while the player was playing that position, divided by his minutes there.</p>
+      <h3>Who qualifies</h3>
+      <p>Players need at least 40% of their team's minutes, the position as their main one, and 270 minutes there this season.
+        Percentiles are calculated against <em>all</em> qualifying players in the cluster, of any age, and only then filtered to
+        under-23s, so young players are measured against the full league, not just each other.</p>
+      <h3>Why league clusters</h3>
+      <p>The 16 leagues are grouped by how they play and how strong they are (pressing, directness, passing volume and squad
+        strength), using K-means with the cluster count chosen by silhouette score. The clusters are recalculated with each data
+        refresh, so a league can move between them as its season develops.</p>
+      <h3>Reading it with care</h3>
+      <ul>
+        <li>This is the current season only. Early-season leagues (the European 26/27 seasons) rest on fewer matches.</li>
+        <li>Two metrics per position is a deliberately narrow first filter. It finds players worth watching; it doesn't rank them.</li>
+        <li>Older players appear as unlabelled grey dots: they shape the percentiles, but only under-23s are named.</li>
+      </ul>
+      <p class="muted">Data: event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. Only derived
+        per-90 values and percentiles appear here; the underlying data is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Stuart Reoch with Python (pandas, scikit-learn) and D3. <a href="../index.html">Back to all projects</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="../assets/u23.js"></script>
+</body>
+</html>
