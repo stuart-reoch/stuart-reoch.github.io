@@ -32,6 +32,7 @@
       <h1>Unbeaten Leverkusen took <span id="h-lev">711</span> opponents out of the game per match with their passes, almost twice as many as the teams they faced</h1>
       <p class="lead">Per pass they were no more incisive than their opponents. The difference was how much of the ball they had,
         and that they kept playing forward through the opposition with it. Xhaka, from midfield, and the back three were the engine.</p>
+      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">View the code on GitHub</a></p>
       <div class="stats">
         <div class="stat"><b id="s-byp">711 vs 378</b><span>opponents bypassed per match, Leverkusen vs opponents</span></div>
         <div class="stat"><b id="s-three">121 vs 65</b><span>passes per match that took out 3+ opponents</span></div>
@@ -67,8 +68,9 @@
           <li><span class="ramp"></span>Opponents bypassed per pass, low to high</li>
           <li><span class="ring"></span>Circle size = passes per match by that position</li>
         </ul>
-        <p class="note">The wing-backs' links are the most incisive: passes between the right centre back and right wing-back took
-          out <span id="n-rwb">2.5</span> opponents each, against about 0.6 for the circulation between the centre backs and the double pivot.</p>
+        <p class="note">Links to the right wing-back are among the most incisive: passes between the right centre back and right
+          wing-back, one of the team's busiest connections, took out <span id="n-rwb">2.5</span> opponents each, against about 0.6 for
+          the circulation between the centre backs and the double pivot.</p>
       </div>
     </div>
   </section>
@@ -103,6 +105,17 @@
 
   <section>
     <div class="wrap prose">
+      <h2>What I'd recommend</h2>
+      <div class="callout">Judge a possession side's build-up by how many opponents it takes out per match, not by how ambitious
+        individual passes look: Leverkusen were no more incisive per pass than their opponents, they just kept the ball and kept
+        breaking lines with it. For a club that wants to play this way, the recruitment priority is the first pass: centre backs and a
+        deep midfielder who can take players out from their own half. Tapsoba, Tah and Xhaka each bypassed 40+ opponents per 90 from
+        there, and passes out to the right wing-back were among the most incisive in the team.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
       <h2>Method and caveats</h2>
       <h3>Opponents bypassed</h3>
       <p>For every completed open-play pass with a 360 freeze frame, I count the visible outfield opponents standing between the passer
@@ -124,7 +137,13 @@
         frames. Because the camera follows the ball, areas far from it are rarely visible, and even after correcting for how often
         each area was on screen, the maps overstated how crowded those areas were. Rather than publish a misleading chart, I replaced
         it with the pass-based views above, which don't depend on what the camera happened to show.</p>
-      <p class="muted">Code: Python (pandas, NumPy, Matplotlib for checks) for the analysis, D3 for the charts.</p>
+      <h3>Code</h3>
+      <p>Everything here can be rebuilt from public data. Analysis in Python (pandas, NumPy):
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sb_leverkusen.py" rel="noopener">sb_leverkusen.py</a>,
+        including the dropped team-shape check, and the StatsBomb loader
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/statsbomb.py" rel="noopener">statsbomb.py</a>.
+        Charts in D3: <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/leverkusen.js" rel="noopener">leverkusen.js</a>.
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">How to run it</a>.</p>
     </div>
   </section>
 </main>

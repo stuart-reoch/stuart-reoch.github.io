@@ -33,6 +33,7 @@
       <p class="lead">SkillCorner's broadcast tracking tags every pressing chain: two or more opposition possessions pressed within
         four seconds of each other. Across 20 A-League matches, presses that start in the final third win the ball back far more
         often than presses from deeper, while throwing more players at the ball barely changes the odds.</p>
+      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">View the code on GitHub</a></p>
       <div class="stats">
         <div class="stat"><b id="s-chains">1,567</b><span>pressing chains in <span id="s-matches">20</span> matches</span></div>
         <div class="stat"><b id="s-regain">32%</b><span>end with the ball won back (another <span id="s-disrupt">8%</span> knock it loose)</span></div>
@@ -118,6 +119,17 @@
 
   <section>
     <div class="wrap prose">
+      <h2>What I'd recommend</h2>
+      <div class="callout">Press high or hold your shape. Set pressing triggers in the opponent's half, where more than a third of
+        presses win the ball back, and drop into a compact block rather than chasing in your own half, where only about one press in
+        four succeeds. Committing extra players doesn't change the odds, so coach the timing and distances of the first two or three
+        pressers instead. One caution: better teams may simply get to press higher, so test the idea against your own matches before
+        building a game model on it.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
       <h2>Method and caveats</h2>
       <h3>Definitions (SkillCorner)</h3>
       <ul>
@@ -141,7 +153,12 @@
         <li>Press height and regain rate are related, but this doesn't show cause: teams that press high may also be the better sides.</li>
         <li>Broadcast tracking estimates players who are off camera; about 58% of player positions in the replayed match are directly detected.</li>
       </ul>
-      <p class="muted">Code: Python (pandas) for the analysis, D3 for the charts and the replay.</p>
+      <h3>Code</h3>
+      <p>Everything here can be rebuilt from public data. Analysis in Python (pandas):
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sc_press.py" rel="noopener">sc_press.py</a>,
+        including the tracking replay. Charts and replay in D3:
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/press.js" rel="noopener">press.js</a>.
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">How to run it</a>.</p>
     </div>
   </section>
 </main>

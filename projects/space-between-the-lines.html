@@ -34,6 +34,7 @@
         opponent stood at that moment, which separates a reception between the opposition's midfield and defence, with room to
         turn, from one with a defender on his back. (Most often: players with 500+ minutes. Most space: players with 30+ receptions
         between the lines.)</p>
+      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">View the code on GitHub</a></p>
       <div class="stats">
         <div class="stat"><b id="s-matches">115</b><span>matches</span></div>
         <div class="stat"><b id="s-rec">101,658</b><span>completed receptions</span></div>
@@ -115,6 +116,17 @@
 
   <section>
     <div class="wrap prose">
+      <h2>What I'd recommend</h2>
+      <div class="callout">When recruiting a No. 10 or an interior midfielder, screen on both numbers, not just volume. Plenty of players
+        get on the ball between the lines; far fewer have time when they do. Depay received there more often than anyone but had 5m
+        of space only 9% of the time, while Mac Allister and De Bruyne found it 36% of the time. That second number points to
+        movement and timing, the rarer skill and the one worth paying for. For coaching staff, the same pair of numbers works as a
+        match KPI: count your receptions between the lines, and how many came with room to turn.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
       <h2>Method and caveats</h2>
       <h3>Data</h3>
       <p>All 115 matches of Euro 2024 and the 2022 World Cup from StatsBomb's open data: events, lineups and 360 freeze frames.
@@ -142,7 +154,13 @@
         <li><b>No possession adjustment.</b> Receptions between the lines barely track team possession (correlation
           <span id="r-corr">0.17</span>), so scaling them by possession would over-reward players from low-possession sides.</li>
       </ul>
-      <p class="muted">Code: Python (pandas, NumPy) for the analysis, D3 for the charts.</p>
+      <h3>Code</h3>
+      <p>Everything here can be rebuilt from public data. Analysis in Python (pandas, NumPy):
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sb_space.py" rel="noopener">sb_space.py</a>
+        and the StatsBomb loader
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/statsbomb.py" rel="noopener">statsbomb.py</a>.
+        Charts in D3: <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/space.js" rel="noopener">space.js</a>.
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">How to run it</a>.</p>
     </div>
   </section>
 </main>

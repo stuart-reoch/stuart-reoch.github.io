@@ -41,7 +41,7 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="sub">Each project starts with a recruitment or tactical question and ends with something a scouting department can use. All four are interactive: filter, hover, search and replay. Data: <a href="https://www.impect.com" rel="noopener">Impect</a> event data, StatsBomb 360 open data and SkillCorner tracking open data.</p>
+      <p class="sub">Each project starts with a recruitment or tactical question and ends with something a scouting department can use. All four are interactive: filter, hover, search and replay. Data: <a href="https://www.impect.com" rel="noopener">Impect</a> event data, StatsBomb 360 open data and SkillCorner tracking open data. The code for the open-data projects (2–4) is <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">on GitHub</a>, so every number can be rebuilt.</p>
 
       <article class="project">
         <div class="body">
@@ -52,6 +52,7 @@
             <dt>Context</dt><dd>Raw numbers mislead when a player in a pressing, high-tempo league is compared with one in a slow, direct league. I cluster the 16 leagues by how they play and how strong they are (PPDA, directness, passing volume, squad strength; K-means with silhouette selection), and every percentile is taken within the player's cluster.</dd>
             <dt>Method</dt><dd>Players qualify with 40% of their team's minutes in the position. Percentiles use all ages, then under-23s must reach the 70th on both metrics, sorted by the weaker one so balanced profiles rise to the top.</dd>
             <dt>Finding</dt><dd>78 under-23s across seven positions clear both bars this season.</dd>
+            <dt class="rec">Recommendation</dt><dd class="rec">Start video scouting with shortlisted players from your own league's cluster, whose numbers come against opposition like yours, and treat names from other clusters as live-scouting tasks. Check minutes first: several shortlisted players have fewer than 500 this season.</dd>
           </dl>
           <p class="more"><a class="btn primary" href="projects/u23-by-position.html">Explore the shortlists →</a></p>
         </div>
@@ -70,8 +71,9 @@
             <dt>Question</dt><dd>Which midfielders and forwards get on the ball between the opposition's midfield and defence, and how much room do they have when they do?</dd>
             <dt>Method</dt><dd>A reception counts as between the lines when at least four opponents are behind the receiver and three to six are still goal-side, inside the width of those defenders. "In space" means the nearest opponent is 5m+ away. Frames with too few visible opponents aren't judged, and mirrored frames are detected and corrected first.</dd>
             <dt>Finding</dt><dd>Among regular starters, Depay, Pedri and Musiala received between the lines most often; Mac Allister and De Bruyne found the most space there.</dd>
+            <dt class="rec">Recommendation</dt><dd class="rec">When recruiting a No. 10 or interior midfielder, screen on both numbers, not just volume. Depay received between the lines constantly but in space only 9% of the time; Mac Allister and De Bruyne found room 36% of the time, which is the rarer skill.</dd>
           </dl>
-          <p class="more"><a class="btn primary" href="projects/space-between-the-lines.html">Explore the analysis →</a></p>
+          <p class="more"><a class="btn primary" href="projects/space-between-the-lines.html">Explore the analysis →</a><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sb_space.py" rel="noopener">View the code</a></p>
         </div>
         <figure>
           <a href="projects/space-between-the-lines.html"><img src="img/p2-space-between-lines.png" alt="Scatter of receptions between the lines per 90 against share received in space for midfielders and forwards at Euro 2024 and the 2022 World Cup" loading="lazy"></a>
@@ -88,8 +90,9 @@
             <dt>Question</dt><dd>Was Leverkusen's build-up more incisive pass by pass, or did they simply have more of the ball and keep going forward with it?</dd>
             <dt>Method</dt><dd>Opponents bypassed by every completed open-play pass, from the freeze frame at the moment of the pass, for both teams in 31 matches with 360 data. Plus a pass network by position and a map of every line-breaking pass from their own half.</dd>
             <dt>Finding</dt><dd>711 opponents bypassed per match against 378 for their opponents, but almost the same per pass (1.37 vs 1.35): volume and persistence, led by Xhaka and the back three.</dd>
+            <dt class="rec">Recommendation</dt><dd class="rec">Judge a possession side's build-up by opponents bypassed per match, not by how ambitious individual passes look. For that game model, recruit centre backs and a deep midfielder who break lines from their own half: Tapsoba, Tah and Xhaka each took out 40+ opponents per 90 from there.</dd>
           </dl>
-          <p class="more"><a class="btn primary" href="projects/leverkusen-build-up.html">Explore the analysis →</a></p>
+          <p class="more"><a class="btn primary" href="projects/leverkusen-build-up.html">Explore the analysis →</a><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sb_leverkusen.py" rel="noopener">View the code</a></p>
         </div>
         <figure>
           <a href="projects/leverkusen-build-up.html"><img src="img/p3-leverkusen-network.png" alt="Leverkusen 2023/24 pass network by position on a pitch, lines coloured by opponents bypassed per pass" loading="lazy"></a>
@@ -106,8 +109,9 @@
             <dt>Question</dt><dd>What makes a press win the ball: how often a team presses, how many players it commits, or where it presses?</dd>
             <dt>Method</dt><dd>1,567 pressing chains (two or more opposition possessions pressed within four seconds), with regain rates by starting zone, players involved and defensive block, and team volume normalised by the opponent's build-up phases.</dd>
             <dt>Finding</dt><dd>Location matters most: 37% of presses starting in the final third win the ball back against 26% from the team's own half, while extra players barely change the odds. Across 13 teams, press height tracks regain rate (r = 0.76) far more than press volume.</dd>
+            <dt class="rec">Recommendation</dt><dd class="rec">Press high or hold your shape: set pressing triggers in the opponent's half, and drop into a compact block rather than chasing in your own half, where only one press in four wins the ball. Coach the timing and distances of the first two pressers; adding a fifth doesn't improve the odds.</dd>
           </dl>
-          <p class="more"><a class="btn primary" href="projects/anatomy-of-a-press.html">Explore the analysis →</a></p>
+          <p class="more"><a class="btn primary" href="projects/anatomy-of-a-press.html">Explore the analysis →</a><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sc_press.py" rel="noopener">View the code</a></p>
         </div>
         <figure>
           <a href="projects/anatomy-of-a-press.html"><img src="img/p4-press-zones.png" alt="Pitch split into four zones showing the share of pressing chains that won the ball back, from 14% in a team's own third to 37% in the final third, with every chain's starting point as a dot" loading="lazy"></a>
@@ -126,16 +130,6 @@
         <div class="card"><h3>Transparent metrics</h3><p>Every metric has a plain-English definition and stands on its own as a percentile. No black-box scores a scout cannot question.</p></div>
         <div class="card"><h3>Honest about samples</h3><p>Minute thresholds, caveats and "what to check on video" sit next to every finding. Data narrows the list; the eye makes the call.</p></div>
       </div>
-
-      <h3 style="margin-top:36px">Pipeline</h3>
-      <div class="pipeline">
-        <span>Download &amp; cache events</span><i>→</i>
-        <span>Team &amp; player metrics</span><i>→</i>
-        <span>Style clusters</span><i>→</i>
-        <span>Cluster percentiles</span><i>→</i>
-        <span>Shortlists &amp; cards</span><i>→</i>
-        <span>HTML / Excel reports</span>
-      </div>
     </div>
   </section>
 
@@ -143,13 +137,14 @@
     <div class="wrap about">
       <div>
         <h2>About</h2>
-        <p>I've been a First Team Scout at Phoenix Rising FC since April 2025. I scout players on video in Wyscout across global markets, assess how each one fits the team's game model and positional profiles, and write assessment reports with clear recommendations. On the data side, I built the club's recruitment analytics on Impect event data, so every player is judged in the context of the team style and team strength he plays in.</p>
+        <p>I've been a First Team Scout at Phoenix Rising FC since April 2025. I scout players on video in Wyscout across global markets, assess how each one fits the team's game model and positional profiles, and write assessment reports with clear recommendations. On the data side, I work with both event and tracking data. I built the club's recruitment analytics on Impect event data across 16 leagues, so every player is judged in the context of the team style and team strength he plays in. For the questions event data can't answer, I use StatsBomb 360 freeze frames and SkillCorner broadcast tracking: the space a player receives the ball in, how many opponents a pass takes out of the game, and where a press actually wins the ball back.</p>
         <p>My work sits between scouting and data science: I write the code, but I build it around the questions recruitment staff actually ask. I'm FA Level 1 Talent Identification certified and eligible to work in the UK.</p>
         <p>Away from football, I spent nearly four years as a Business Intelligence Engineer at Amazon, building XGBoost and LightGBM forecasting models (24% more accurate capacity predictions) and agentic AI systems that spotted trends in operational data and sent automated daily reports through Slack. That agentic LLM work won 1st place at a Global AI Hackathon. The same approach fits recruitment: automated watch-list updates and report drafting, so scouts spend their time on video rather than spreadsheets. I'm now AI Solutions Lead at LCS, where I built the company's AI function from scratch.</p>
       </div>
       <ul class="skills">
         <li><b>Scouting</b> Video scouting, assessment reports, game model fit</li>
-        <li><b>Soccer data</b> Impect, Wyscout, xG, xT, xA, PPDA</li>
+        <li><b>Event data</b> Impect, StatsBomb (incl. 360 freeze frames), Wyscout; xG, xT, xA, PPDA, packing</li>
+        <li><b>Tracking data</b> SkillCorner broadcast tracking and dynamic events: pressing chains, off-ball runs, passing options, physical output</li>
         <li><b>Data science</b> Python, SQL, clustering, XGBoost, LightGBM</li>
         <li><b>AI</b> Agentic LLM apps, RAG, document intelligence, Snowflake Cortex, Strands</li>
         <li><b>Tools</b> Streamlit, Excel, Snowflake, Redshift, AWS</li>

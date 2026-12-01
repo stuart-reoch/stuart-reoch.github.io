@@ -104,7 +104,9 @@ section > .wrap > p.sub { color: var(--muted); margin: 0 0 32px; max-width: 680p
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; padding: 0; list-style: none; }
 .tags li { background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
 .project p { margin: 0 0 12px; }
-.project dl { margin: 14px 0 0; display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; }
+.project dl { margin: 14px 0 0; display: grid; grid-template-columns: 132px 1fr; gap: 8px 16px; }
+.project dd.rec, .project dt.rec { color: var(--ink); }
+.project dt.rec { color: var(--accent); }
 .project dt { font-weight: 600; color: var(--muted); font-size: 14px; padding-top: 1px; }
 .project dd { margin: 0; }
 @media (max-width: 560px) { .project dl { grid-template-columns: 1fr; gap: 2px; } .project dd { margin-bottom: 8px; } }
@@ -120,9 +122,6 @@ section > .wrap > p.sub { color: var(--muted); margin: 0 0 32px; max-width: 680p
 .card h3 { margin: 0 0 6px; font-size: 17px; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
-.pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 0; }
-.pipeline span { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 600; }
-.pipeline i { color: var(--muted); font-style: normal; }
 
 .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
 @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
@@ -136,7 +135,8 @@ footer .credit { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
 footer .credit img { height: 22px; width: auto; border-radius: 3px; background: #fff; padding: 2px 4px; }
 
 /* links from project cards to interactive pages */
-.project .more { margin-top: 16px; }
+.project .more, .page-hero .more { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+.page-hero .more { margin: 18px 0 0; }
 
 /* ---------- project pages ---------- */
 .crumbs { font-size: 14px; color: var(--muted); padding-top: 28px; }
