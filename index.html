@@ -47,18 +47,18 @@
         <div class="body">
           <h3>1. Under-23 shortlists by position</h3>
           <ul class="tags"><li>Impect event data</li><li>16 leagues</li><li>League-style clusters</li><li>Interactive</li></ul>
-          <p>One framework applied to RB, CB, LB, DM, AM, LW and RW, each judged on the two metrics that matter most for the role, for example progressive passing and aerial duels for centre backs, or dribbles won and npxG for wingers.</p>
+          <p>One framework applied to RB, CB, LB, DM, AM, LW, RW and CF, each judged on the two metrics that matter most for the role, for example progressive passing and aerial duels for centre backs, dribbles won and npxG for wingers, or threat created (xT) and npxG for centre forwards.</p>
           <dl>
             <dt>Context</dt><dd>Raw numbers mislead when a player in a pressing, high-tempo league is compared with one in a slow, direct league. I cluster the 16 leagues by how they play and how strong they are (PPDA, directness, passing volume, squad strength; K-means with silhouette selection), and every percentile is taken within the player's cluster.</dd>
             <dt>Method</dt><dd>Players qualify with 40% of their team's minutes in the position. Percentiles use all ages, then under-23s must reach the 70th on both metrics, sorted by the weaker one so balanced profiles rise to the top.</dd>
-            <dt>Finding</dt><dd>78 under-23s across seven positions clear both bars this season.</dd>
+            <dt>Finding</dt><dd>94 under-23s across eight positions clear both bars this season, 16 of them centre forwards.</dd>
             <dt class="rec">Recommendation</dt><dd class="rec">Start video scouting with shortlisted players from your own league's cluster, whose numbers come against opposition like yours, and treat names from other clusters as live-scouting tasks. Check minutes first: several shortlisted players have fewer than 500 this season.</dd>
           </dl>
           <p class="more"><a class="btn primary" href="projects/u23-by-position.html">Explore the shortlists →</a></p>
         </div>
         <figure>
           <a href="projects/u23-by-position.html"><img src="img/p1-u23-shortlists.png" alt="Scatter of xT per 90 against tackles won per 90 for right backs in one league cluster, with shortlisted under-23s highlighted in the zone where both metrics are at or above the 70th percentile" loading="lazy"></a>
-          <figcaption>Right backs in cluster 1: shortlisted under-23s sit in the shaded corner. The live version covers all seven positions and three clusters.</figcaption>
+          <figcaption>Right backs in cluster 1: shortlisted under-23s sit in the shaded corner. The live version covers all eight positions and three clusters.</figcaption>
         </figure>
       </article>
 
@@ -129,7 +129,7 @@
         <div class="card">
           <h3>A scout who builds the models</h3>
           <p>I watch the players I flag. Data narrows thousands of players to a shortlist; video and fit with the game model make the call.</p>
-          <p class="proof"><b>Proof</b> First Team Scout at Phoenix Rising; <a href="projects/u23-by-position.html">project 1</a> filters 3,098 players down to 78.</p>
+          <p class="proof"><b>Proof</b> First Team Scout at Phoenix Rising; <a href="projects/u23-by-position.html">project 1</a> filters 3,566 players down to 94.</p>
         </div>
         <div class="card">
           <h3>Recommendations, not just charts</h3>
