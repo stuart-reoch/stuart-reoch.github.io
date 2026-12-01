@@ -4,15 +4,18 @@
   const { fmt } = Viz;
   const data = await (await fetch("../data/u23.json")).json();
   const byKey = Object.fromEntries(data.positions.map((p) => [p.key, p]));
+  const finKey = Object.fromEntries((data.finishing || []).map((p) => [p.key, p]));
   const clusters = Object.keys(data.clusters).map(Number);
 
-  // ---- state, kept in the URL hash so a view can be shared (#pos=CB&cluster=3)
+  // ---- state, kept in the URL hash so a view can be shared (#pos=CF&cluster=1&view=finishing)
   const hash = new URLSearchParams(location.hash.slice(1));
   const state = {
     pos: byKey[hash.get("pos")] ? hash.get("pos") : "RB",
     cluster: clusters.includes(+hash.get("cluster")) ? +hash.get("cluster") : clusters[0],
+    view: hash.get("view") === "finishing" ? "finishing" : "profile",
     selected: null,
   };
+  const current = () => (state.view === "finishing" && finKey[state.pos] ? finKey[state.pos] : byKey[state.pos]);
 
   // ---- headline numbers from the data, so they stay right after each refresh
   const total = (k) => data.positions.reduce((s, p) => s + p[k], 0);
@@ -22,25 +25,30 @@
   document.getElementById("s-qual").textContent = fmt.n0(total("qualifying"));
   document.getElementById("s-leagues").textContent = leagues;
   document.getElementById("s-clusters").textContent = clusters.length;
+  if (data.minShots) document.getElementById("min-shots").textContent = data.minShots;
   document.getElementById("updated").textContent =
     "updated " + new Date(data.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   // ---- metric formatting
   const isPct = (m) => m.includes("%");
-  const decimals = (m) => (m.startsWith("xT") ? 3 : m.startsWith("Passes completed") ? 1 : 2);
-  const fmtVal = (m, v) => (v == null ? "–" : isPct(m) ? Math.round(v) + "%" : v.toFixed(decimals(m)));
-  const short = (m) => m.replace("/90", " per 90").replace("Prog.", "Progressive");
+  const decimals = (m) => (m.startsWith("xT") || m.startsWith("Placement") ? 3 : m.startsWith("Passes completed") ? 1 : 2);
+  const fmtVal = (m, v) => (v == null ? "–" : isPct(m) ? Math.round(v) + "%"
+    : m.startsWith("Placement") ? (v > 0 ? "+" : "") + v.toFixed(3) : v.toFixed(decimals(m)));
+  const short = (m) => m === "Placement value" ? "Placement value per shot" : m.replace("/90", " per 90").replace("Prog.", "Progressive");
 
   // ---- controls
   const posSeg = Viz.segmented(document.getElementById("pos-seg"), data.positions.map((p) => [p.key, p.key]), state.pos,
     (v) => { state.pos = v; state.selected = null; update(); }, "Position");
+  const viewWrap = document.getElementById("view-wrap");
+  const viewSeg = Viz.segmented(document.getElementById("view-seg"), [["profile", "Profile"], ["finishing", "Finishing"]], state.view,
+    (v) => { state.view = v; state.selected = null; update(); }, "View");
   const clSeg = Viz.segmented(document.getElementById("cl-seg"), clusters.map((c) => [String(c), String(c)]), String(state.cluster),
     (v) => { state.cluster = +v; update(); }, "League cluster");
   const search = document.getElementById("search");
   const list = document.getElementById("names");
   const label = (d) => `${d.n} (${d.c})`;
   search.addEventListener("change", () => {
-    const d = byKey[state.pos].players.find((p) => label(p) === search.value || p.n === search.value);
+    const d = current().players.find((p) => label(p) === search.value || p.n === search.value);
     if (d) select(d);
   });
 
@@ -56,7 +64,7 @@
   const redraw = Viz.responsive(node, draw);
 
   function draw(W) {
-    const P = byKey[state.pos], c = state.cluster;
+    const P = current(), c = state.cluster;
     const named = P.players.filter((d) => d.k === c);
     const ctx = P.context.filter((d) => d[0] === c);
     const [lx, ly] = P.lines[c];
@@ -123,29 +131,37 @@
       if (i == null) { ring.style("display", "none"); Viz.hideTip(); return; }
       const d = named[i];
       ring.style("display", null).attr("cx", pts[i][0]).attr("cy", pts[i][1]);
-      Viz.showTip(e.clientX, e.clientY, d.n, `${d.c} · ${d.l}`, [
+      const rows = [
         { value: fmtVal(P.x, d.x), label: `${short(P.x)} · ${fmt.ord(d.px)} pct` },
         { value: fmtVal(P.y, d.y), label: `${short(P.y)} · ${fmt.ord(d.py)} pct` },
         { value: d.a.toFixed(1), label: `years old · ${fmt.n0(d.m)} minutes` },
-        { value: d.s ? "Shortlisted" : `Weaker metric: ${fmt.ord(Math.min(d.px, d.py))} pct`, label: "" },
-      ]);
+      ];
+      if (d.sh != null) rows.push({ value: String(d.sh), label: `non-penalty shots · ${Math.round(d.ot)}% on target` });
+      rows.push({ value: d.s ? "Shortlisted" : `Weaker metric: ${fmt.ord(Math.min(d.px, d.py))} pct`, label: "" });
+      Viz.showTip(e.clientX, e.clientY, d.n, `${d.c} · ${d.l}`, rows);
     }).on("pointerleave", () => { ring.style("display", "none"); Viz.hideTip(); })
       .on("click", (e) => { const i = nearest(e); if (i != null) { state.selected = named[i]; update(false); } });
   }
 
   // ---- text, tables, search list
   function update(scroll) {
-    const P = byKey[state.pos], c = state.cluster;
+    if (!finKey[state.pos]) state.view = "profile";
+    const P = current(), c = state.cluster, fin = P !== byKey[state.pos];
     posSeg.set(state.pos);
     clSeg.set(String(c));
-    history.replaceState(null, "", `#pos=${state.pos}&cluster=${c}`);
+    viewSeg.set(state.view);
+    viewWrap.hidden = !finKey[state.pos];
+    history.replaceState(null, "", `#pos=${state.pos}&cluster=${c}${fin ? "&view=finishing" : ""}`);
     const named = P.players.filter((d) => d.k === c);
     const nCtx = P.context.filter((d) => d[0] === c).length;
     const lc = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);   // keeps "xT", "npxG"
-    document.getElementById("chart-title").textContent = `${P.name}: ${lc(short(P.x))} against ${lc(short(P.y))}`;
+    document.getElementById("chart-title").textContent =
+      `${P.name}${fin ? " (finishing)" : ""}: ${lc(short(P.x))} against ${lc(short(P.y))}`;
     document.getElementById("chart-sub").textContent =
-      `Cluster ${c} (${data.clusters[c].join(", ")}). ${nCtx + named.length} qualifying players, ` +
-      `${named.length} under 23, ${named.filter((d) => d.s).length} shortlisted. Lines mark the cluster's ${data.threshold}th percentile on each metric.`;
+      `Cluster ${c} (${data.clusters[c].join(", ")}). ${nCtx + named.length} qualifying players` +
+      (fin ? ` with ${data.minShots}+ non-penalty shots` : "") +
+      `, ${named.length} under 23, ${named.filter((d) => d.s).length} shortlisted. Lines mark the cluster's ${data.threshold}th percentile on each metric.` +
+      (fin ? " Placement value = post-shot xG minus xG per shot: above zero, his shots end up more dangerous than the chances he started with." : "");
 
     list.replaceChildren(...P.players.slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) => {
       const o = document.createElement("option"); o.value = label(d); return o;
@@ -162,9 +178,11 @@
       { label: short(P.x), num: true, value: (d) => [fmtVal(P.x, d.x), `(${d.px})`] },
       { label: short(P.y), num: true, value: (d) => [fmtVal(P.y, d.y), `(${d.py})`] },
     ];
+    if (fin) cols.push({ label: "Shots", num: true, value: (d) => String(d.sh) },
+                       { label: "On target", num: true, value: (d) => Math.round(d.ot) + "%" });
     const isSel = (d) => state.selected && d.n === state.selected.n && d.c === state.selected.c;
     const sl = P.players.filter((d) => d.s).sort((a, b) => Math.min(b.px, b.py) - Math.min(a.px, a.py));
-    document.getElementById("short-title").textContent = `${P.name}: ${sl.length} shortlisted under-23s`;
+    document.getElementById("short-title").textContent = `${P.name}${fin ? " (finishing)" : ""}: ${sl.length} shortlisted under-23s`;
     Viz.table(document.getElementById("short-table"), cols, sl, { onClick: select, selected: isSel });
     const all = named.slice().sort((a, b) => Math.min(b.px, b.py) - Math.min(a.px, a.py));
     document.getElementById("all-summary").textContent = `All ${all.length} under-23s in cluster ${c} (table view of the chart)`;

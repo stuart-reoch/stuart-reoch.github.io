@@ -32,7 +32,8 @@
       <h1><span id="h-short">94</span> under-23s clear the 70th percentile on both key metrics for their position</h1>
       <p class="lead">Eight positions, from full backs to centre forwards, each judged on the two metrics that matter most for the role. Percentiles are taken inside
         league-style clusters, so a USL League One full back is measured against full backs in leagues that play like his, not against MLS.
-        Pick a position and a cluster, hover any dot, or search for a player.</p>
+        Pick a position and a cluster, hover any dot, or search for a player. For centre forwards and wingers, switch to the
+        finishing view to see who also places their shots well.</p>
       <div class="stats">
         <div class="stat"><b id="s-leagues">16</b><span>leagues, current season</span></div>
         <div class="stat"><b id="s-clusters">3</b><span>league-style clusters</span></div>
@@ -47,6 +48,7 @@
       <div class="chart-card">
         <div class="controls" id="controls">
           <div><span class="control-label">Position</span><span id="pos-seg"></span></div>
+          <div id="view-wrap" hidden><span class="control-label">View</span><span id="view-seg"></span></div>
           <div><span class="control-label">Cluster</span><span id="cl-seg"></span></div>
           <div class="search">
             <label class="control-label" for="search">Find a player</label>
@@ -102,6 +104,15 @@
         <li><b>Centre forwards:</b> xT per 90 (threat created through passes, carries and receptions, excluding shots) and
           non-penalty xG per 90 (his own goal threat), so a striker has to both link play and get on the end of chances.</li>
       </ul>
+      <h3>The finishing view (centre forwards and wingers)</h3>
+      <p>A second view for the shooting positions plots non-penalty xG per 90 (does he get chances?) against
+        <b>placement value</b> (does he make the most of them?). Placement value is post-shot xG minus xG, per non-penalty
+        shot. Post-shot xG is Impect's chance of scoring given where an on-target shot actually went, so a shot placed
+        into the corner is worth more than the chance it came from, a shot straight at the keeper less, and a shot that
+        misses the target or is blocked counts as zero. Above zero, his execution adds to his chances; below zero, it
+        wastes them. It's built from every individual shot, so penalties are left out, and it needs at least
+        <span id="min-shots">20</span> non-penalty shots in the position, because placement is noisy over a handful.
+        Unlike goals minus xG, it isn't affected by how well the goalkeeper played.</p>
       <p>A tackle won is a ground duel won while the opponent had the ball. A progressive pass is a completed pass that moves the
         ball 10m or more towards goal (or into the box) and doesn't start in the team's own defensive 40%. Event-based counts only
         include actions while the player was playing that position, divided by his minutes there.</p>
