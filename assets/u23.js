@@ -138,9 +138,44 @@
       ];
       if (d.sh != null) rows.push({ value: String(d.sh), label: `non-penalty shots · ${Math.round(d.ot)}% on target` });
       rows.push({ value: d.s ? "Shortlisted" : `Weaker metric: ${fmt.ord(Math.min(d.px, d.py))} pct`, label: "" });
-      Viz.showTip(e.clientX, e.clientY, d.n, `${d.c} · ${d.l}`, rows);
+      const map = data.shots && data.shots[state.pos] && data.shots[state.pos][d.id];
+      Viz.showTip(e.clientX, e.clientY, d.n, `${d.c} · ${d.l}`, rows, map ? goalMap(map) : null);
     }).on("pointerleave", () => { ring.style("display", "none"); Viz.hideTip(); })
       .on("click", (e) => { const i = nearest(e); if (i != null) { state.selected = named[i]; update(false); } });
+  }
+
+  // ---- goal-mouth map for the tooltip: where each non-penalty shot crossed the goal line, shooter's view
+  // (Impect y > 0 is the shooter's left, so it's drawn on the left). Goal 7.32m x 2.44m.
+  function goalMap(m) {
+    const k = 23, Y = 5, Z = 3.1, pad = 7;   // shows 5m either side of centre; wider misses sit at the edge
+    const W = 2 * Y * k + 2 * pad, H = Z * k + 2 * pad;
+    const sx = (y) => pad + (Y - Math.max(-Y, Math.min(Y, y))) * k;
+    const sy = (z) => pad + (Z - Math.max(0, Math.min(Z, z))) * k;
+    const wrap = Viz.el("div", "tt-goal");
+    wrap.appendChild(Viz.el("div", "tt-sub", "Where his shots crossed the goal line (shooter's view)"));
+    const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
+    svg.append("line").attr("x1", 0).attr("x2", W).attr("y1", sy(0)).attr("y2", sy(0)).attr("stroke", "var(--axis)").attr("stroke-width", 1.5);
+    svg.append("path").attr("d", `M${sx(3.66)},${sy(0)}V${sy(2.44)}H${sx(-3.66)}V${sy(0)}`)
+      .attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2.5);
+    const order = m.p.slice().sort((a, b) => b[2] - a[2]);   // goals drawn last, on top
+    svg.append("g").selectAll("circle").data(order).join("circle")
+      .attr("cx", (p) => sx(p[0])).attr("cy", (p) => sy(p[1])).attr("r", 3.4)
+      .attr("fill", (p) => (p[2] === 0 ? "var(--s2)" : p[2] === 1 ? "var(--s1)" : "none"))
+      .attr("stroke", (p) => (p[2] === 2 ? "var(--muted)" : "var(--surface)")).attr("stroke-width", (p) => (p[2] === 2 ? 1.3 : 1));
+    wrap.appendChild(svg.node());
+    const n = (o) => m.p.filter((p) => p[2] === o).length;
+    const legend = Viz.el("div", "tt-legend");
+    [["var(--s2)", true, `${n(0)} goal${n(0) === 1 ? "" : "s"}`], ["var(--s1)", true, `${n(1)} saved`], ["var(--muted)", false, `${n(2)} off target`]]
+      .forEach(([c, filled, text]) => {
+        const item = Viz.el("span");
+        const dot = Viz.el("i");
+        dot.style.cssText = filled ? `background:${c}` : `border:1.3px solid ${c}`;
+        item.append(dot, document.createTextNode(text));
+        legend.appendChild(item);
+      });
+    if (m.b) legend.appendChild(Viz.el("span", null, `${m.b} blocked (not shown)`));
+    wrap.appendChild(legend);
+    return wrap;
   }
 
   // ---- text, tables, search list

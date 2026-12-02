@@ -17,8 +17,9 @@
     return e;
   }
 
-  /** rows: [{value, label, key}] - value is bold, label muted, key an optional colour stroke */
-  function showTip(clientX, clientY, title, sub, rows) {
+  /** rows: [{value, label, key}] - value is bold, label muted, key an optional colour stroke.
+      extra: an optional DOM node (e.g. a small chart) shown under the rows. */
+  function showTip(clientX, clientY, title, sub, rows, extra) {
     tip.replaceChildren();
     tip.appendChild(el("div", "tt-title", title));
     if (sub) tip.appendChild(el("div", "tt-sub", sub));
@@ -29,6 +30,7 @@
       if (r.label) line.appendChild(el("span", null, r.label));
       tip.appendChild(line);
     }
+    if (extra) tip.appendChild(extra);
     tip.style.opacity = 1;
     const w = tip.offsetWidth, h = tip.offsetHeight;
     let x = clientX + 14, y = clientY + 14;
