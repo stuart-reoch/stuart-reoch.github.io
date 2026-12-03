@@ -33,7 +33,8 @@
       <p class="lead">Eight positions, from full backs to centre forwards, each judged on the two metrics that matter most for the role. Percentiles are taken inside
         league-style clusters, so a USL League One full back is measured against full backs in leagues that play like his, not against MLS.
         Pick a position and a cluster, hover any dot, or search for a player. For centre forwards and wingers, switch to the
-        finishing view to see who also places their shots well, and hover any of them for a goal-mouth map of where their shots went.</p>
+        finishing view to see who gets chances and is likely a genuinely good finisher once luck is stripped out, and hover any
+        of them for a goal-mouth map of where their shots went.</p>
       <div class="stats">
         <div class="stat"><b id="s-leagues">16</b><span>leagues, current season</span></div>
         <div class="stat"><b id="s-clusters">3</b><span>league-style clusters</span></div>
@@ -60,17 +61,17 @@
         <p class="sub" id="chart-sub"></p>
         <div class="viz" id="scatter" aria-describedby="chart-sub"></div>
         <ul class="legend">
-          <li><span class="dot" style="background:var(--s2)"></span>Shortlisted under-23 (both metrics at or above the 70th percentile)</li>
+          <li><span class="dot" style="background:var(--s2)"></span><span id="short-legend">Shortlisted under-23 (both metrics at or above the 70th percentile)</span></li>
           <li><span class="dot" style="background:var(--s1)"></span>Other under-23</li>
           <li><span class="dot" style="background:var(--ctx)"></span>Older players (set the percentiles, not named)</li>
-          <li><span class="zone-key"></span>Both metrics at or above the cluster's 70th percentile</li>
+          <li><span class="zone-key"></span><span id="zone-legend">Both metrics at or above the cluster's 70th percentile</span></li>
         </ul>
         <noscript><p class="note">The interactive chart needs JavaScript. The method and definitions below still apply.</p></noscript>
       </div>
 
       <div class="chart-card">
         <h3 id="short-title">Shortlist</h3>
-        <p class="sub">Every cluster, sorted by the weaker of the two percentiles, so balanced profiles rise to the top. Select a row to find the player on the chart.</p>
+        <p class="sub" id="short-sub">Every cluster, sorted by the weaker of the two percentiles, so balanced profiles rise to the top. Select a row to find the player on the chart.</p>
         <div id="short-table"></div>
         <details class="table-view">
           <summary id="all-summary">All under-23s in this view</summary>
@@ -105,29 +106,36 @@
           non-penalty xG per 90 (his own goal threat), so a striker has to both link play and get on the end of chances.</li>
       </ul>
       <h3>The finishing view (centre forwards and wingers)</h3>
-      <p>A second view for the shooting positions plots non-penalty xG per 90 (does he get chances?) against
-        <b>finishing skill</b> (does he make the most of them?). Everything here is built from every individual non-penalty
-        shot in the position, using Impect's post-shot xG: the chance of scoring given where an on-target shot actually
-        went. Shots that miss the target or are blocked count as zero.</p>
+      <p>A second view for the shooting positions plots non-penalty xG per 90 (does he get chances?) against the
+        <b>chance he's a genuinely above-average finisher</b> (does he make the most of them?), with as much luck taken out as
+        the data allows. Everything here is built from every individual non-penalty shot in the position, using Impect's
+        post-shot xG: the chance of scoring given where an on-target shot actually went. Shots that miss the target or are
+        blocked count as zero.</p>
       <ul>
-        <li><b>Shot value per 90:</b> post-shot xG per 90. The single number for how dangerous his shooting is, combining
-          how often he shoots, how good the chances are and how well he executes.</li>
-        <li><b>Goals from finishing:</b> post-shot xG minus xG over the season, the goals his execution added to (or cost)
-          the chances he had.</li>
         <li><b>Where goals were won or lost:</b> goals against an average shooter taking the same number of shots, split
           four ways that add up exactly. <i>Shot selection</i> (the quality of his chances), <i>accuracy</i> (hitting the
           target more or less often than expected for those chances, from a model fitted on all 112,000 shots),
           <i>placement</i> (where his on-target shots went) and <i>keeper &amp; luck</i> (goals minus post-shot xG).</li>
-        <li><b>Finishing skill:</b> goals from finishing per 100 shots, shrunk towards his league's average by how much his
-          sample can tell us, with an 80% range. Shown for players with at least <span id="min-shots">20</span> shots.</li>
+        <li><b>Finishing skill:</b> accuracy and placement only. Shot selection is already counted in npxG, and keeper
+          &amp; luck is dropped because it doesn't repeat. Each part is shrunk towards his league's average by how much his
+          shot count can tell us (accuracy and placement need very different samples), giving goals per 100 shots with an
+          80% range. Estimated for players with at least <span id="min-shots">20</span> shots.</li>
+        <li><b>Chance he's an above-average finisher:</b> the probability that his true finishing skill is above his
+          league's average, given that estimate and how uncertain it is. The shortlist needs npxG at the cluster's 70th
+          percentile <i>and</i> at least a 70% chance. That's a fixed bar, not a percentile, so a player can't qualify
+          because he outscored his xG on a hot run or because the keepers he faced had a bad year. About one in eight
+          forwards and wingers clears it.</li>
+        <li><b>Skill-adjusted shot value per 90:</b> his xG per 90 with his estimated finishing skill applied, i.e. what his
+          shooting should be worth from here, not what it happened to return. The finishing shortlist is sorted by it. The
+          tooltip also shows this season as it happened: shot value per 90 (post-shot xG) and the four-way split.</li>
       </ul>
       <p><b>How much to trust it.</b> Splitting each part into skill and shot-to-shot noise across every player gives a
         clear answer. Shot selection settles almost immediately (half of what you see is real after about
         <span id="k-sel">8</span> shots), but finishing needs around <span id="k-fin">350</span> shots before half of it is
         skill (placement on its own about <span id="k-plc">165</span>, accuracy about <span id="k-acc">350</span>). A striker
         takes 40 to 80 non-penalty shots a season, so one season of finishing is mostly noise: the skill estimates are
-        deliberately small, and their ranges wide. Use finishing to decide what to watch on video, not as a reason to pay a
-        fee.</p>
+        deliberately small, and their ranges wide. That's why the bar is a probability: only players whose sample genuinely
+        points to good finishing clear it. Use finishing to decide what to watch on video, not as a reason to pay a fee.</p>
       <p>A tackle won is a ground duel won while the opponent had the ball. A progressive pass is a completed pass that moves the
         ball 10m or more towards goal (or into the box) and doesn't start in the team's own defensive 40%. Event-based counts only
         include actions while the player was playing that position, divided by his minutes there.</p>
