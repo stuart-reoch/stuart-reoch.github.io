@@ -203,6 +203,7 @@ footer .credit img { height: 22px; width: auto; border-radius: 3px; background: 
 .legend .bar { width: 14px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
 .legend .line { width: 18px; height: 3px; border-radius: 2px; display: inline-block; flex: none; }
 .legend .zone-key { width: 14px; height: 10px; border-radius: 2px; display: inline-block; background: var(--accent-soft); border: 1px solid var(--accent); flex: none; }
+.legend .range-key { width: 3px; height: 14px; border-radius: 2px; display: inline-block; background: var(--s2); opacity: .6; flex: none; margin: 0 5px; }
 .legend .ramp { width: 90px; height: 8px; border-radius: 4px; display: inline-block; background: linear-gradient(90deg, var(--seq-lo), var(--seq-hi)); }
 
 .tooltip {

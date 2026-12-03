@@ -33,7 +33,7 @@
       <p class="lead">Eight positions, from full backs to centre forwards, each judged on the two metrics that matter most for the role. Percentiles are taken inside
         league-style clusters, so a USL League One full back is measured against full backs in leagues that play like his, not against MLS.
         Pick a position and a cluster, hover any dot, or search for a player. For centre forwards and wingers, switch to the
-        finishing view to see who gets chances and is likely a genuinely good finisher once luck is stripped out, and hover any
+        finishing views to see who gets chances and is likely a genuinely good finisher once luck is stripped out, and hover any
         of them for a goal-mouth map of where their shots went.</p>
       <div class="stats">
         <div class="stat"><b id="s-leagues">16</b><span>leagues, current season</span></div>
@@ -64,7 +64,7 @@
           <li><span class="dot" style="background:var(--s2)"></span><span id="short-legend">Shortlisted under-23 (both metrics at or above the 70th percentile)</span></li>
           <li><span class="dot" style="background:var(--s1)"></span>Other under-23</li>
           <li><span class="dot" style="background:var(--ctx)"></span>Older players (set the percentiles, not named)</li>
-          <li><span class="zone-key"></span><span id="zone-legend">Both metrics at or above the cluster's 70th percentile</span></li>
+          <li><span class="zone-key" id="zone-key"></span><span id="zone-legend">Both metrics at or above the cluster's 70th percentile</span></li>
         </ul>
         <noscript><p class="note">The interactive chart needs JavaScript. The method and definitions below still apply.</p></noscript>
       </div>
@@ -108,7 +108,9 @@
       <h3>The finishing view (centre forwards and wingers)</h3>
       <p>A second view for the shooting positions plots non-penalty xG per 90 (does he get chances?) against the
         <b>chance he's a genuinely above-average finisher</b> (does he make the most of them?), with as much luck taken out as
-        the data allows. Everything here is built from every individual non-penalty shot in the position, using Impect's
+        the data allows. A third view, <b>finishing skill</b>, plots the same players with the skill estimate itself on the
+        y axis and its 80% range drawn as a bar, so you can see why a big number on a small sample doesn't make the cut.
+        Everything here is built from every individual non-penalty shot in the position, using Impect's
         post-shot xG: the chance of scoring given where an on-target shot actually went. Shots that miss the target or are
         blocked count as zero.</p>
       <ul>
