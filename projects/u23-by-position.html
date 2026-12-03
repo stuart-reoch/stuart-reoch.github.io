@@ -106,13 +106,28 @@
       </ul>
       <h3>The finishing view (centre forwards and wingers)</h3>
       <p>A second view for the shooting positions plots non-penalty xG per 90 (does he get chances?) against
-        <b>placement value</b> (does he make the most of them?). Placement value is post-shot xG minus xG, per non-penalty
-        shot. Post-shot xG is Impect's chance of scoring given where an on-target shot actually went, so a shot placed
-        into the corner is worth more than the chance it came from, a shot straight at the keeper less, and a shot that
-        misses the target or is blocked counts as zero. Above zero, his execution adds to his chances; below zero, it
-        wastes them. It's built from every individual shot, so penalties are left out, and it needs at least
-        <span id="min-shots">20</span> non-penalty shots in the position, because placement is noisy over a handful.
-        Unlike goals minus xG, it isn't affected by how well the goalkeeper played.</p>
+        <b>finishing skill</b> (does he make the most of them?). Everything here is built from every individual non-penalty
+        shot in the position, using Impect's post-shot xG: the chance of scoring given where an on-target shot actually
+        went. Shots that miss the target or are blocked count as zero.</p>
+      <ul>
+        <li><b>Shot value per 90:</b> post-shot xG per 90. The single number for how dangerous his shooting is, combining
+          how often he shoots, how good the chances are and how well he executes.</li>
+        <li><b>Goals from finishing:</b> post-shot xG minus xG over the season, the goals his execution added to (or cost)
+          the chances he had.</li>
+        <li><b>Where goals were won or lost:</b> goals against an average shooter taking the same number of shots, split
+          four ways that add up exactly. <i>Shot selection</i> (the quality of his chances), <i>accuracy</i> (hitting the
+          target more or less often than expected for those chances, from a model fitted on all 112,000 shots),
+          <i>placement</i> (where his on-target shots went) and <i>keeper &amp; luck</i> (goals minus post-shot xG).</li>
+        <li><b>Finishing skill:</b> goals from finishing per 100 shots, shrunk towards his league's average by how much his
+          sample can tell us, with an 80% range. Shown for players with at least <span id="min-shots">20</span> shots.</li>
+      </ul>
+      <p><b>How much to trust it.</b> Splitting each part into skill and shot-to-shot noise across every player gives a
+        clear answer. Shot selection settles almost immediately (half of what you see is real after about
+        <span id="k-sel">8</span> shots), but finishing needs around <span id="k-fin">350</span> shots before half of it is
+        skill (placement on its own about <span id="k-plc">165</span>, accuracy about <span id="k-acc">350</span>). A striker
+        takes 40 to 80 non-penalty shots a season, so one season of finishing is mostly noise: the skill estimates are
+        deliberately small, and their ranges wide. Use finishing to decide what to watch on video, not as a reason to pay a
+        fee.</p>
       <p>A tackle won is a ground duel won while the opponent had the ball. A progressive pass is a completed pass that moves the
         ball 10m or more towards goal (or into the box) and doesn't start in the team's own defensive 40%. Event-based counts only
         include actions while the player was playing that position, divided by his minutes there.</p>

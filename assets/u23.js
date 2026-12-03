@@ -26,15 +26,22 @@
   document.getElementById("s-leagues").textContent = leagues;
   document.getElementById("s-clusters").textContent = clusters.length;
   if (data.minShots) document.getElementById("min-shots").textContent = data.minShots;
+  if (data.finishingModel) {
+    const kb = data.finishingModel.kByComponent;
+    [["k-sel", kb.selection], ["k-fin", Math.round(data.finishingModel.k / 10) * 10], ["k-plc", Math.round(kb.placement / 5) * 5],
+     ["k-acc", Math.round(kb.accuracy / 10) * 10]].forEach(([id, v]) => { const n = document.getElementById(id); if (n) n.textContent = v; });
+  }
   document.getElementById("updated").textContent =
     "updated " + new Date(data.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   // ---- metric formatting
   const isPct = (m) => m.includes("%");
-  const decimals = (m) => (m.startsWith("xT") || m.startsWith("Placement") ? 3 : m.startsWith("Passes completed") ? 1 : 2);
+  const decimals = (m) => (m.startsWith("xT") ? 3 : m.startsWith("Passes completed") ? 1 : 2);
+  const signed = (v, dp) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(dp);
   const fmtVal = (m, v) => (v == null ? "–" : isPct(m) ? Math.round(v) + "%"
-    : m.startsWith("Placement") ? (v > 0 ? "+" : "") + v.toFixed(3) : v.toFixed(decimals(m)));
-  const short = (m) => m === "Placement value" ? "Placement value per shot" : m.replace("/90", " per 90").replace("Prog.", "Progressive");
+    : m === "Finishing skill" ? signed(v, 2) : v.toFixed(decimals(m)));
+  const short = (m) => m === "Finishing skill" ? "Finishing skill (goals per 100 shots)" : m.replace("/90", " per 90").replace("Prog.", "Progressive");
+  const shotData = (d) => (data.shots && data.shots[state.pos] && data.shots[state.pos][d.id]) || null;
 
   // ---- controls
   const posSeg = Viz.segmented(document.getElementById("pos-seg"), data.positions.map((p) => [p.key, p.key]), state.pos,
@@ -138,10 +145,49 @@
       ];
       if (d.sh != null) rows.push({ value: String(d.sh), label: `non-penalty shots · ${Math.round(d.ot)}% on target` });
       rows.push({ value: d.s ? "Shortlisted" : `Weaker metric: ${fmt.ord(Math.min(d.px, d.py))} pct`, label: "" });
-      const map = data.shots && data.shots[state.pos] && data.shots[state.pos][d.id];
-      Viz.showTip(e.clientX, e.clientY, d.n, `${d.c} · ${d.l}`, rows, map ? goalMap(map) : null);
+      const sd = shotData(d);
+      let extra = null;
+      if (sd) {
+        extra = Viz.el("div");
+        if (sd.f) extra.appendChild(finishingCard(sd.f));
+        extra.appendChild(goalMap(sd));
+      }
+      Viz.showTip(e.clientX, e.clientY, d.n, `${d.c} · ${d.l}`, rows, extra);
     }).on("pointerleave", () => { ring.style("display", "none"); Viz.hideTip(); })
       .on("click", (e) => { const i = nearest(e); if (i != null) { state.selected = named[i]; update(false); } });
+  }
+
+  // ---- finishing card for the tooltip: shot value, finishing skill with its range, and where goals were won or lost
+  function finishingCard(f) {
+    const wrap = Viz.el("div", "tt-goal");
+    const row = (value, label) => {
+      const line = Viz.el("div", "tt-row");
+      line.append(Viz.el("b", null, value), Viz.el("span", null, label));
+      wrap.appendChild(line);
+    };
+    row(f.sv.toFixed(2), `shot value per 90 (post-shot xG) · ${fmt.ord(f.svp)} pct`);
+    row(signed(f.fga, 1), "goals from finishing vs his xG this season");
+    if (f.sk != null) row(signed(f.sk, 2), `finishing skill per 100 shots (80% range ${signed(f.lo, 1)} to ${signed(f.hi, 1)})`);
+    else row("–", `finishing skill: needs ${data.minShots}+ shots (${f.n} so far)`);
+    const parts = [["Shot selection", f.sel], ["Accuracy", f.acc], ["Placement", f.plc], ["Keeper & luck", f.luck]];
+    const total = parts.reduce((s, p) => s + p[1], 0);
+    wrap.appendChild(Viz.el("div", "tt-sub", `Goals vs an average shooter with his ${f.n} shots: ${signed(total, 1)}`));
+    const W = 240, rh = 15, lw = 92, H = parts.length * rh + 4;
+    const lim = Math.max(1, d3.max(parts, (p) => Math.abs(p[1])));
+    const x = d3.scaleLinear().domain([-lim, lim]).range([lw, W - 34]);
+    const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
+    svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", H).attr("stroke", "var(--axis)");
+    parts.forEach(([name, v], i) => {
+      const y = 2 + i * rh;
+      svg.append("text").attr("x", 0).attr("y", y + rh / 2).attr("dominant-baseline", "central").attr("font-size", 11)
+        .attr("fill", "var(--muted)").text(name);
+      svg.append("rect").attr("x", Math.min(x(0), x(v))).attr("y", y + 3).attr("width", Math.abs(x(v) - x(0)))
+        .attr("height", rh - 6).attr("rx", 2).attr("fill", "var(--s1)");
+      svg.append("text").attr("x", v >= 0 ? x(v) + 4 : x(0) + 4).attr("y", y + rh / 2).attr("dominant-baseline", "central")
+        .attr("font-size", 11).attr("font-weight", 600).attr("fill", "var(--ink)").text(signed(v, 1));
+    });
+    wrap.appendChild(svg.node());
+    return wrap;
   }
 
   // ---- goal-mouth map for the tooltip: where each non-penalty shot crossed the goal line, shooter's view
@@ -196,7 +242,8 @@
       `Cluster ${c} (${data.clusters[c].join(", ")}). ${nCtx + named.length} qualifying players` +
       (fin ? ` with ${data.minShots}+ non-penalty shots` : "") +
       `, ${named.length} under 23, ${named.filter((d) => d.s).length} shortlisted. Lines mark the cluster's ${data.threshold}th percentile on each metric.` +
-      (fin ? " Placement value = post-shot xG minus xG per shot: above zero, his shots end up more dangerous than the chances he started with." : "");
+      (fin ? ` Finishing skill = goals his execution adds per 100 shots (post-shot xG minus xG), shrunk towards average for` +
+             ` small samples: over one season it's mostly noise, so treat a high value as a lead to check on video, not proof.` : "");
 
     list.replaceChildren(...P.players.slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) => {
       const o = document.createElement("option"); o.value = label(d); return o;
@@ -213,8 +260,11 @@
       { label: short(P.x), num: true, value: (d) => [fmtVal(P.x, d.x), `(${d.px})`] },
       { label: short(P.y), num: true, value: (d) => [fmtVal(P.y, d.y), `(${d.py})`] },
     ];
+    const card = (d) => (shotData(d) && shotData(d).f) || {};
     if (fin) cols.push({ label: "Shots", num: true, value: (d) => String(d.sh) },
-                       { label: "On target", num: true, value: (d) => Math.round(d.ot) + "%" });
+                       { label: "On target", num: true, value: (d) => Math.round(d.ot) + "%" },
+                       { label: "Shot value /90", num: true, value: (d) => (card(d).sv != null ? card(d).sv.toFixed(2) : "–") },
+                       { label: "Finishing goals", num: true, value: (d) => (card(d).fga != null ? signed(card(d).fga, 1) : "–") });
     const isSel = (d) => state.selected && d.n === state.selected.n && d.c === state.selected.c;
     const sl = P.players.filter((d) => d.s).sort((a, b) => Math.min(b.px, b.py) - Math.min(a.px, a.py));
     document.getElementById("short-title").textContent = `${P.name}${fin ? " (finishing)" : ""}: ${sl.length} shortlisted under-23s`;
