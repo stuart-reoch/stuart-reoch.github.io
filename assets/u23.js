@@ -27,10 +27,28 @@
   document.getElementById("s-leagues").textContent = leagues;
   document.getElementById("s-clusters").textContent = clusters.length;
   if (data.minShots) document.getElementById("min-shots").textContent = data.minShots;
-  if (data.finishingModel) {
-    const kb = data.finishingModel.kByComponent;
-    [["k-sel", kb.selection], ["k-fin", Math.round(data.finishingModel.k / 10) * 10], ["k-plc", Math.round(kb.placement / 5) * 5],
-     ["k-acc", Math.round(kb.accuracy / 10) * 10]].forEach(([id, v]) => { const n = document.getElementById(id); if (n) n.textContent = v; });
+  const setText = (id, v) => { const n = document.getElementById(id); if (n && v != null) n.textContent = v; };
+  const sig2 = (v) => (v < 100 ? String(v) : fmt.n0(Number(v.toPrecision(2))));   // 1066 -> "1,100"
+  const kc = data.finishingModel && data.finishingModel.kCarryOver;
+  if (kc) [["k-sel", kc.selection], ["k-plc", kc.placement], ["k-acc", kc.accuracy]].forEach(([id, v]) => setText(id, v != null ? sig2(v) : null));
+
+  // ---- season-to-season test: table of carry-over per component, and the numbers quoted in the text
+  if (data.repeatability) {
+    const [r20, r40] = data.repeatability;
+    const f2 = (v) => { const r = +v.toFixed(2); return (r < 0 ? "−" : "") + Math.abs(r).toFixed(2); };
+    const cell = (r, c) => [f2(r.r[c].r), `(${f2(r.r[c].ci[0])} to ${f2(r.r[c].ci[1])})`];
+    const rows = [["sel", "Shot selection (xG per shot)"], ["plc", "Placement"], ["acc", "Accuracy"],
+                  ["finish", "Finishing (accuracy + placement)"], ["luck", "Keeper & luck"]].map(([c, name]) => ({ c, name }));
+    Viz.table(document.getElementById("repeat-table"), [
+      { label: "Part of shooting", value: (d) => d.name },
+      { label: `${r20.minShots}+ shots both seasons (${fmt.n0(r20.players)} players)`, num: true, value: (d) => cell(r20, d.c) },
+      { label: `${r40.minShots}+ shots both seasons (${fmt.n0(r40.players)} players)`, num: true, value: (d) => cell(r40, d.c) },
+    ], rows);
+    const cal = r20.calibration;
+    setText("rep-n", fmt.n0(r20.players)); setText("rep-min", r20.minShots); setText("rep-med", r20.medianShots[0]);
+    setText("rep-sel", f2(r20.r.sel.r)); setText("rep-fin", f2(r20.r.finish.r)); setText("rep-plc40", f2(r40.r.plc.r));
+    setText("rep-slope", cal.slope_shrunk.toFixed(2)); setText("rep-likely", cal.likely_above_n);
+    setText("rep-hit", Math.round(cal.likely_above_hit_rate * 100) + "%"); setText("rep-others", Math.round(cal.others_hit_rate * 100) + "%");
   }
   document.getElementById("updated").textContent =
     "updated " + new Date(data.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -38,7 +56,7 @@
   // ---- metric formatting
   const isPct = (m) => m.includes("%");
   const decimals = (m) => (m.startsWith("xT") ? 3 : m.startsWith("Passes completed") ? 1 : 2);
-  const signed = (v, dp) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(dp);
+  const signed = (v, dp) => { const r = +v.toFixed(dp); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(dp); };
   const fmtVal = (m, v) => (v == null ? "–" : isPct(m) ? Math.round(v) + "%"
     : m === "Finishing skill" ? signed(v, 1) : v.toFixed(decimals(m)));
   const short = (m) => m === "Above-average finisher %" ? "Chance he's an above-average finisher"
@@ -46,12 +64,11 @@
   const lcFirst = (s) => s[0].toLowerCase() + s.slice(1);
   const shotData = (d) => (data.shots && data.shots[state.pos] && data.shots[state.pos][d.id]) || null;
   const card = (d) => (shotData(d) && shotData(d).f) || {};
-  // Ranking: the weaker of the two percentiles; in the finishing view, skill-adjusted shot value (his chances
-  // valued at his estimated finishing skill, so neither a lucky nor an unlucky season moves it much)
-  const isFin = (P) => P.yAbs || P.ySkill;   // the finishing views: same shortlist, different y axis
-  const rank = (P) => (isFin(P) ? (d) => (card(d).adj != null ? card(d).adj : -1) : (d) => Math.min(d.px, d.py));
+  // The finishing views are context for forwards and wingers: they highlight the profile view's shortlist and
+  // keep its order (the weaker of the two profile percentiles, carried as d.w)
+  const isFin = (P) => P.yAbs || P.ySkill;
+  const rank = (P) => (isFin(P) ? (d) => d.w : (d) => Math.min(d.px, d.py));
   const range = (d) => `80% range ${signed(d.lo, 1)} to ${signed(d.hi, 1)}`;
-  const pBar = data.finishingModel ? data.finishingModel.pBar : 70;
 
   // ---- controls
   const posSeg = Viz.segmented(document.getElementById("pos-seg"), data.positions.map((p) => [p.key, p.key]), state.pos,
@@ -109,20 +126,16 @@
     // 70th percentile and a fixed bar on the chance he's an above-average finisher)
     // (skill view: no zone, because the 70% bar depends on each player's range; the lines are npxG's
     // 70th percentile and the league average)
-    if (!P.ySkill) svg.append("rect").attr("class", "zone").attr("x", x(lx)).attr("y", m.t)
+    if (!isFin(P)) svg.append("rect").attr("class", "zone").attr("x", x(lx)).attr("y", m.t)
       .attr("width", Math.max(0, W - m.r - x(lx))).attr("height", Math.max(0, y(ly) - m.t));
     svg.append("line").attr("class", "ref").attr("x1", x(lx)).attr("x2", x(lx)).attr("y1", m.t).attr("y2", H - m.b);
     svg.append("line").attr("class", "ref").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(ly)).attr("y2", y(ly));
-    if (P.ySkill) {
-      svg.append("text").attr("class", "zone-label").attr("x", W - m.r - 6).attr("y", y(ly) - 6).attr("text-anchor", "end")
-        .text("league average");
+    if (isFin(P)) {   // the horizontal line (league average / 50%) is explained in the legend, clear of the dots
       svg.append("text").attr("class", "zone-label").attr("x", x(lx) + 6).attr("y", m.t + 14)
         .text(`npxG ${data.threshold}th pct →`);
     } else {
       svg.append("text").attr("class", "zone-label").attr("x", W - m.r - 6).attr("y", m.t + 14).attr("text-anchor", "end")
-        .text(!P.yAbs ? `both ≥ ${data.threshold}th percentile`
-          : W < 560 ? `≥ ${data.threshold}th pct · ≥ ${pBar}% chance`
-          : `npxG ≥ ${data.threshold}th pct · ≥ ${pBar}% chance he's above average`);
+        .text(`both ≥ ${data.threshold}th percentile`);
     }
 
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 500 ? 4 : 7).tickSizeOuter(0));
@@ -177,7 +190,8 @@
       if (P.ySkill) rows.push({ value: d.py + "%", label: "chance he's an above-average finisher" });
       rows.push({ value: d.a.toFixed(1), label: `years old · ${fmt.n0(d.m)} minutes` });
       if (d.sh != null) rows.push({ value: String(d.sh), label: `non-penalty shots · ${Math.round(d.ot)}% on target` });
-      rows.push({ value: d.s ? "Shortlisted" : isFin(P) ? "Not shortlisted" : `Weaker metric: ${fmt.ord(Math.min(d.px, d.py))} pct`, label: "" });
+      rows.push(isFin(P) ? { value: d.s ? "Shortlisted" : "Not shortlisted", label: "(profile view)" }
+        : { value: d.s ? "Shortlisted" : `Weaker metric: ${fmt.ord(Math.min(d.px, d.py))} pct`, label: "" });
       const sd = shotData(d);
       let extra = null;
       if (sd) {
@@ -190,8 +204,8 @@
       .on("click", (e) => { const i = nearest(e); if (i != null) { state.selected = named[i]; update(false); } });
   }
 
-  // ---- finishing card for the tooltip. First his skill with luck stripped out (what the shortlist uses), then
-  // this season as it happened, with the goals won or lost split four ways
+  // ---- finishing card for the tooltip: his finishing skill estimate (shrunk by how much finishing carries over
+  // between seasons), then this season as it happened, with the goals won or lost split four ways
   function finishingCard(f, P) {
     // leave out what the rows above already show in the finishing views
     const showChance = !isFin(P), showSkill = !P.ySkill;
@@ -201,13 +215,13 @@
       line.append(Viz.el("b", null, value), Viz.el("span", null, label));
       wrap.appendChild(line);
     };
-    wrap.appendChild(Viz.el("div", "tt-sub", "Skill, with luck stripped out"));
-    if (f.sk != null) {
-      row(f.adj.toFixed(2), `skill-adjusted shot value per 90 · ${fmt.ord(f.adjp)} pct`);
+    if (f.sk == null) {
+      wrap.appendChild(Viz.el("div", "tt-sub", "Finishing skill"));
+      row("–", `needs ${data.minShots}+ shots to estimate (${f.n} so far)`);
+    } else if (showChance || showSkill) {
+      wrap.appendChild(Viz.el("div", "tt-sub", "Finishing skill (what carries over to next season)"));
       if (showChance) row(f.p + "%", "chance he's an above-average finisher");
       if (showSkill) row(signed(f.sk, 1), `finishing goals per 100 shots vs his league (${range(f)})`);
-    } else {
-      row("–", `needs ${data.minShots}+ shots to estimate (${f.n} so far)`);
     }
     wrap.appendChild(Viz.el("div", "tt-sub", "This season, luck included"));
     row(f.sv.toFixed(2), `shot value per 90 (post-shot xG) · ${fmt.ord(f.svp)} pct`);
@@ -285,26 +299,25 @@
     document.getElementById("chart-sub").textContent =
       `Cluster ${c} (${data.clusters[c].join(", ")}). ${nCtx + named.length} qualifying players` +
       (fin ? ` with ${data.minShots}+ non-penalty shots` : "") +
-      `, ${named.length} under 23, ${named.filter((d) => d.s).length} shortlisted. ` +
-      (P.ySkill
-        ? `Each dot is his finishing skill: goals his accuracy and placement add per 100 shots compared with his league's average,` +
-          ` shrunk by how much his shot count can tell us, with keeper saves and luck taken out. The bar is its 80% range: long bars` +
-          ` are small samples. The shortlist is the same as in the finishing-chance view: npxG at the cluster's ${data.threshold}th` +
-          ` percentile (vertical line) and at least a ${pBar}% chance he's above average, i.e. a dot far enough above 0 for its range.`
-        : !P.yAbs ? `Lines mark the cluster's ${data.threshold}th percentile on each metric.`
-        : `The vertical line is the cluster's ${data.threshold}th percentile for npxG; the horizontal line is a ${pBar}% chance` +
-          ` he finishes better than his league's average. That chance comes from accuracy and placement only, each shrunk by` +
-          ` how much his shot count can tell us, with keeper saves and luck taken out. A big season on few shots won't clear it.`);
-    document.getElementById("zone-key").className = P.ySkill ? "range-key" : "zone-key";
+      `, ${named.length} under 23, ${named.filter((d) => d.s).length} ${fin ? "on the shortlist" : "shortlisted"}. ` +
+      (!fin ? `Lines mark the cluster's ${data.threshold}th percentile on each metric.`
+        : (P.ySkill
+          ? `Each dot is his finishing skill: goals his accuracy and placement add per 100 shots compared with his league's` +
+            ` average, shrunk by how much of it carries over from one season to the next; the bar is its 80% range.`
+          : `The chance he finishes better than his league's average, from accuracy and placement shrunk by how much of` +
+            ` them carries over from one season to the next.`) +
+          ` Finishing barely carries over (see below), so these estimates stay close to average and nobody is shortlisted on` +
+          ` them: highlighted players are the shortlist from the profile view, shown here for context.`);
+    document.getElementById("zone-key").className = P.ySkill ? "range-key" : P.yAbs ? "line-key" : "zone-key";
     document.getElementById("zone-legend").textContent = P.ySkill
       ? "80% range of his finishing skill"
-      : P.yAbs ? `npxG at or above the cluster's ${data.threshold}th percentile and at least a ${pBar}% chance he's an above-average finisher`
+      : P.yAbs ? `Lines: the cluster's ${data.threshold}th percentile for npxG, and 50% (as likely below average as above)`
       : `Both metrics at or above the cluster's ${data.threshold}th percentile`;
-    document.getElementById("short-legend").textContent = isFin(P)
-      ? "Shortlisted under-23 (gets chances and is likely a genuinely good finisher)"
+    document.getElementById("short-legend").textContent = fin
+      ? "Shortlisted under-23 (from the profile view)"
       : `Shortlisted under-23 (both metrics at or above the ${data.threshold}th percentile)`;
-    document.getElementById("short-sub").textContent = isFin(P)
-      ? "Every cluster, sorted by skill-adjusted shot value per 90: his chances valued at his estimated finishing skill, so a lucky or unlucky season barely moves it. Select a row to find the player on the chart."
+    document.getElementById("short-sub").textContent = fin
+      ? `The profile-view shortlist (players with ${data.minShots}+ shots), with finishing context, in the same order. Select a row to find the player on the chart.`
       : "Every cluster, sorted by the weaker of the two percentiles, so balanced profiles rise to the top. Select a row to find the player on the chart.";
 
     list.replaceChildren(...P.players.slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) => {
@@ -323,15 +336,14 @@
       P.ySkill ? { label: "Skill /100 shots", num: true, value: (d) => [fmtVal(P.y, d.y), `(${signed(d.lo, 1)} to ${signed(d.hi, 1)})`] }
         : { label: P.yAbs ? "Chance above avg." : short(P.y), num: true, value: (d) => (P.yAbs ? fmtVal(P.y, d.y) : [fmtVal(P.y, d.y), `(${d.py})`]) },
     ];
-    const skillAdj = { label: "Skill-adj. value /90", num: true,
-                       value: (d) => (card(d).adj != null ? [card(d).adj.toFixed(2), `(${card(d).adjp})`] : "–") };
     const shotsCol = { label: "Shots", num: true, value: (d) => String(d.sh) };
-    if (P.yAbs) cols.push(skillAdj, { label: "Skill /100 shots", num: true, value: (d) => (card(d).sk != null ? signed(card(d).sk, 1) : "–") }, shotsCol);
-    if (P.ySkill) cols.push({ label: "Chance above avg.", num: true, value: (d) => d.py + "%" }, skillAdj, shotsCol);
+    const seasonCol = { label: "Shot value /90 (this season)", num: true, value: (d) => (card(d).sv != null ? card(d).sv.toFixed(2) : "–") };
+    if (P.yAbs) cols.push({ label: "Skill /100 shots", num: true, value: (d) => (card(d).sk != null ? signed(card(d).sk, 1) : "–") }, shotsCol, seasonCol);
+    if (P.ySkill) cols.push({ label: "Chance above avg.", num: true, value: (d) => d.py + "%" }, shotsCol, seasonCol);
     const isSel = (d) => state.selected && d.n === state.selected.n && d.c === state.selected.c;
     const key = rank(P);
     const sl = P.players.filter((d) => d.s).sort((a, b) => key(b) - key(a));
-    document.getElementById("short-title").textContent = `${P.name}${tag}: ${sl.length} shortlisted under-23${sl.length === 1 ? "" : "s"}`;
+    document.getElementById("short-title").textContent = `${P.name}${tag}: ${sl.length} shortlisted under-23${sl.length === 1 ? "" : "s"}${fin ? ` with ${data.minShots}+ shots` : ""}`;
     Viz.table(document.getElementById("short-table"), cols, sl, { onClick: select, selected: isSel });
     const all = named.slice().sort((a, b) => key(b) - key(a));
     document.getElementById("all-summary").textContent = `All ${all.length} under-23s in cluster ${c} (table view of the chart)`;
