@@ -40,6 +40,11 @@
     `${Math.round(D.origins.setPieceShareMedian * 100)}%). Open play produced ${D.origins.openPlay.toFixed(1)}, ${fmt.ord(D.origins.openPlayRank)} in MLS, ` +
     (midRank === D.teams ? "and balls won in the middle third led to fewer expected goals than for any other team."
       : `and balls won in the middle third ranked ${fmt.ord(midRank)}.`));
+  if (D.clusters) {
+    const all = Object.values(D.clusters).flat().map((l) => l.replace(/ (2026|26\/27)$/, "").replace("Major League Soccer", "MLS"))
+      .sort((x, y) => (x === "MLS" ? -1 : y === "MLS" ? 1 : x.localeCompare(y)));
+    setText("league-list", all.slice(0, -1).join(", ") + " and " + all[all.length - 1]);
+  }
   if (D.clusters) setText("cluster-peers", D.clusters[D.homeCluster].filter((l) => !l.startsWith("Major League Soccer"))
     .map((l) => l.replace(/ (2026|26\/27)$/, "")).join(", "));
 

@@ -451,3 +451,4 @@ details.table-view summary { cursor: pointer; color: var(--accent); font-weight:
 .prose > p:first-of-type { margin-top: 0; }
 .facts.steps li { padding: 6px 0; }
 .facts.steps li b { font-size: 15.5px; letter-spacing: 0; }
+.callout.data-note { max-width: 780px; margin: 22px 0 28px; font-size: 15.5px; line-height: 1.6; }
