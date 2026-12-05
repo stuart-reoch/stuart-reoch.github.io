@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Houston Dynamo 2026 | Stuart Reoch</title>
+  <meta name="description" content="A data review of Houston Dynamo's 2026 MLS season: results against expected points, playing style, xG chains, pass maps, production by position, and the players I'd look at to fix the weakest slots.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What do Houston Dynamo need to fix?">
+  <meta property="og:description" content="10th on points, 23rd on expected points: Houston Dynamo's 2026 season in event data, and who I'd look at to fix it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Stuart Reoch</a>
+    <ul>
+      <li><a href="../index.html#projects">Work</a></li>
+      <li class="hide-sm"><a href="../index.html#about">About</a></li>
+      <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
+    </ul>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Houston Dynamo 2026</div>
+    <div class="page-hero" data-reveal>
+      <div class="eyebrow">Project 5 · Impect event data · MLS 2026 · <span id="updated">updated 5 Dec 2026</span></div>
+      <p class="question"><span class="num">05</span>What do Houston Dynamo need to fix?</p>
+      <h1>Houston finished <span id="h-pos">10th</span>. <mark class="hl">Their chances said <span id="h-xpos">23rd</span>.</mark></h1>
+      <p class="lead">MLS's fourth-best defence and goalkeeping that saved more than the shots were worth carried a team whose attack
+        created less than almost anyone's. The striker slot produced the fewest expected goals in the league, open play ranked
+        28th, and with one of the most passive presses in MLS, almost nothing came from winning the ball in midfield. Here's the
+        season in data, and the players I'd look at to fix it.</p>
+      <div class="stats">
+        <div class="stat"><b id="s-pts">51</b><span id="s-pts-l">points, 10th of 30</span></div>
+        <div class="stat"><b id="s-xpts">41.9</b><span id="s-xpts-l">expected points, 23rd</span></div>
+        <div class="stat"><b id="s-open">22.7</b><span id="s-open-l">open-play npxG, 28th</span></div>
+        <div class="stat"><b id="s-cf">0.21</b><span id="s-cf-l">npxG per 90 from the striker slot, 30th</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Ahead of their chances</h2>
+      <p class="sub">Points against expected points for all 30 MLS teams in the regular season. Expected points come from the xG
+        of every shot in every match, so a team above the line won more than its chances deserved.
+        <span id="overperf"></span></p>
+      <div class="chart-card">
+        <div class="viz" id="results"></div>
+        <ul class="legend">
+          <li><span class="dot" style="background:var(--s2)"></span>Houston</li>
+          <li><span class="dot" style="background:var(--ctx)"></span>Other MLS teams</li>
+          <li><span class="line" style="background:var(--axis)"></span>Points = expected points</li>
+        </ul>
+      </div>
+      <div class="chart-card">
+        <h3>Match by match</h3>
+        <p class="sub">Houston's running total of points against expected points. Hover a match for the score and the xG.</p>
+        <div class="viz" id="timeline"></div>
+        <ul class="legend">
+          <li><span class="line" style="background:var(--s2)"></span>Points</li>
+          <li><span class="line" style="background:var(--s1)"></span>Expected points</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How they play</h2>
+      <p class="sub">Where Houston sit among the 30 MLS teams on each part of style. The teams that played most like them were
+        <span id="similar">Austin, LAFC and the LA Galaxy</span>.</p>
+      <div class="chart-card">
+        <div class="viz" id="style"></div>
+        <p class="note">PPDA is how many passes opponents make in their own 60% of the pitch for every defensive action against
+          them, so a high number means a team barely presses. Directness blends long-ball share, how much of each pass goes
+          forward and the speed of attack. Squad strength is Impect's squad rating.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Where the chances came from</h2>
+      <p class="sub">Every Houston possession that ended in a shot (an xG chain), grouped by how it started, against the median MLS
+        team. <span id="origin-note"></span></p>
+      <div class="chart-card">
+        <div class="viz" id="origins"></div>
+        <ul class="legend">
+          <li><span class="bar" style="background:var(--s2)"></span>Houston</li>
+          <li><span class="bar" style="background:var(--ctx)"></span>Median MLS team</li>
+        </ul>
+      </div>
+
+      <div class="chart-card two-col">
+        <div>
+          <h3>Every chain, drawn</h3>
+          <p class="sub">Solid lines are passes, dashed lines are carries, and the dot at the end of each chain is the shot, sized
+            by its xG (orange if it went in). Filter the chains, then hover a shot to follow the move that led to it.</p>
+          <div class="controls">
+            <div><span class="control-label">Started</span><span id="origin-seg"></span></div>
+            <div><label class="control-label" for="player-select">Involving</label><select id="player-select"></select></div>
+            <div><span class="control-label">Show</span><span id="show-seg"></span></div>
+          </div>
+          <div class="viz" id="chains"></div>
+          <p class="note" id="chain-count"></p>
+        </div>
+        <div>
+          <h3 id="steps-title">Hover a shot</h3>
+          <p class="sub" id="steps-sub">The move behind it will appear here, step by step.</p>
+          <ol class="facts steps" id="chain-steps" style="list-style:none"></ol>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Who's involved</h3>
+        <p class="sub">xG chain credits a possession's xG to everyone who touched the ball in it. xG build-up leaves out the shot and
+          the pass just before it, so it rewards the work further back. Percentiles are against MLS players in the same position
+          with 900+ minutes.</p>
+        <div id="chain-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How the ball moves</h2>
+      <p class="sub">Houston's season pass network by position. Each circle sits at the median spot of that position's passes, and
+        lines join positions that passed to each other at least 4 times a match. Hover a position to isolate its links.</p>
+      <div class="chart-card">
+        <div class="viz" id="network"></div>
+        <ul class="legend">
+          <li><span class="line" style="background:var(--s1);height:6px"></span>Thicker means more passes per match</li>
+          <li><span class="ramp"></span>Share of passes that were progressive, low to high</li>
+          <li><span class="ring"></span>Circle size is passes per match by that position</li>
+        </ul>
+        <p class="note" id="network-note"></p>
+      </div>
+
+      <div class="chart-card two-col">
+        <div>
+          <div class="controls">
+            <label class="control-label" for="pm-player">Player</label>
+            <select id="pm-player"></select>
+          </div>
+          <h3 id="pm-title">Progressive passes</h3>
+          <p class="sub">Every completed progressive pass this season, Houston attacking left to right. Passes that reached the box
+            are orange.</p>
+          <div class="viz" id="passmap"></div>
+        </div>
+        <ul class="facts" id="pm-facts"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Production by position</h2>
+      <p class="sub">Everything Houston got from each position, all players and minutes combined, per 90 minutes there, against
+        every MLS team that used it for 900+ minutes. The two numbers per position are the same pairs as my
+        <a href="u23-by-position.html">under-23 shortlists</a>.</p>
+      <div class="chart-card">
+        <div class="viz" id="slots"></div>
+        <ul class="legend">
+          <li><span class="dot" style="background:var(--s2)"></span>Houston</li>
+          <li><span class="dot" style="background:var(--ctx)"></span>Other MLS teams</li>
+          <li><span class="bar" style="background:var(--warn)"></span>Rank in MLS's bottom fifth</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Who I'd look at</h2>
+      <p class="sub">For every slot where Houston sit in MLS's bottom fifth on at least one number, the players who score best on
+        both, ranked inside their league cluster. MLS shares a cluster with <span id="cluster-peers"></span>, so "same level" means
+        leagues of similar strength and style. "Step up" players are excellent in a weaker cluster.</p>
+      <div class="chart-card">
+        <div class="controls"><div><span class="control-label">Position</span><span id="slot-seg"></span></div></div>
+        <h3 id="target-title">Centre forwards</h3>
+        <p class="sub" id="target-sub"></p>
+        <div class="viz" id="targets"></div>
+        <ul class="legend">
+          <li><span class="dot" style="background:var(--s2)"></span>Same-level target</li>
+          <li><span class="hollow" style="border-color:var(--s2)"></span>Step-up target (percentiles from a weaker cluster)</li>
+          <li><span class="dot" style="background:var(--s1)"></span>Houston's own players there</li>
+          <li><span class="dot" style="background:var(--ctx)"></span>Everyone else at the same level (not named)</li>
+        </ul>
+        <div id="target-table"></div>
+        <p class="note">The data can't see fees, contracts, wages or roster rules, so treat this as a list to watch on video before
+          anyone talks about money. Players need 900+ minutes this season and to be 29 or younger.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose" data-reveal>
+      <h2>So what?</h2>
+      <div class="tell">
+        <span class="label">What I'd tell Houston</span>
+        <p><b>Sign a striker who gets into scoring positions.</b> The striker slot produced the fewest expected goals per 90 in
+          MLS. Getting chances carries over from one season to the next and finishing on top of them doesn't (see my
+          <a href="u23-by-position.html">finishing test</a>), so pay for npxG. Sergi Solans and Sam Surridge are the MLS-proven
+          options. Jack Cooper-Love and Jean-Paul N'Djoli top the wider list.</p>
+        <p><b>Rebuild left back.</b> It ranked 23rd for threat and 29th for tackles won. Enzo-Noël Dodé, 19, scores at the top
+          of both and fits the U22 Initiative age bracket. Jamar Ricketts is the in-league option.</p>
+        <p><b>Plan for life after Héctor Herrera.</b> At 36 he's still one of MLS's best passing midfielders, but Houston's
+          midfield won the ball less often than almost anyone's. Yannick Bright and Rafael Bustamante win it and keep it.</p>
+        <p><b>Press in midfield.</b> Possessions won in the middle third produced fewer expected goals for Houston than for any
+          other MLS team. Across the league, teams that press more get more from midfield regains, even allowing for squad
+          strength. That one is for the coaching staff.</p>
+        <p><b>Plan for the table to tighten.</b> Houston took 9 more points than their chances were worth, one of the biggest
+          gaps in MLS. Results that far ahead of the chances rarely last, so I'd plan as if the team's real level was nearer 42
+          points than 51.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose" data-reveal>
+      <h2>How I did it</h2>
+      <h3>Results</h3>
+      <ul>
+        <li><b>Expected points:</b> in every regular-season match, each shot is treated as a separate chance of scoring at its
+          xG. That gives each team's chance of winning, drawing and losing, and expected points are 3 x win + 1 x draw.</li>
+        <li><b>Goalkeeping:</b> post-shot xG of the shots on target Houston faced, minus the goals those shots produced (own goals
+          left out).</li>
+      </ul>
+      <h3>xG chains</h3>
+      <p>A chain is a possession (Impect's sequence) that ended in a non-penalty shot. I label it by how it started: a set piece
+        (corner, free kick, throw-in, kick-off), from the keeper (a goal kick or a catch), or a ball won in the team's own, middle
+        or final third. xG chain gives the possession's xG to every player with an on-ball action in it, and xG build-up does the
+        same without the shot and the key pass.</p>
+      <h3>Passing</h3>
+      <p>The receiver of a completed pass is the player on the reception that follows it. A progressive pass moves the ball 10m
+        or more towards goal (or into the box) and doesn't start in the team's own defensive 40%.</p>
+      <h3>Production by position</h3>
+      <p>Every minute a team played in a position counts towards that slot, whoever played it, so a position that was patched
+        with three different players is judged on what it produced overall. Slots need 900+ minutes to be ranked.</p>
+      <h3>Targets</h3>
+      <p>Players from all 16 leagues in my data qualify with 40% of their team's minutes, the position as their main one and
+        900+ minutes there this season. Percentiles are taken inside league clusters (grouped by style and strength), as in the
+        under-23 project, and the list is sorted by the weaker of the two percentiles.</p>
+      <h3>Worth keeping in mind</h3>
+      <ul>
+        <li>The table and expected points use the regular season. Everything else includes the playoff matches in the data.</li>
+        <li>The European 26/27 seasons are still early, so targets from those leagues rest on fewer matches.</li>
+        <li>The press finding is a pattern across 30 teams, not proof that pressing more would add chances for Houston.</li>
+      </ul>
+      <p class="muted">Event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. Only derived values
+        (rates, ranks, percentiles and chain geometry) appear here, and the underlying data isn't published.</p>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <a class="next-card" href="u23-by-position.html" data-reveal>
+        <div>
+          <p class="kicker">Up next · Project 1</p>
+          <h2>Which under-23s are worth a scout's time?</h2>
+          <p class="big"><b>94</b><span>under-23s out of 3,566 qualifying players clear the bar for their position</span></p>
+          <span class="btn primary">Open the shortlist <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+        <img src="../img/p1-u23-shortlists.png" alt="" loading="lazy">
+      </a>
+      <p class="next-contact">Want to talk about Houston, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Stuart Reoch with Python (pandas) and D3. Event data provided by Impect. <a href="../index.html">Back to all projects</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="../assets/houston.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

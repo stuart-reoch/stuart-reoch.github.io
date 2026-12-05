@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://stuart-reoch.github.io/">
   <meta property="og:title" content="Stuart Reoch | Football scout and analyst">
-  <meta property="og:description" content="First Team Scout at Phoenix Rising FC. Four interactive projects on event, 360 and tracking data.">
+  <meta property="og:description" content="First Team Scout at Phoenix Rising FC. Five interactive projects on event, 360 and tracking data.">
   <meta property="og:image" content="https://stuart-reoch.github.io/img/p4-press-zones.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@
           <b>3,566 players</b> across 16 leagues and flagged <b>94 under&#8209;23s</b> worth an evening of video.</p>
         <div class="btns">
           <a class="btn primary" href="projects/u23-by-position.html">Open the shortlist <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="#projects">See all four projects</a>
+          <a class="btn ghost" href="#projects">See all five projects</a>
         </div>
       </div>
       <figure class="hero-pitch" data-reveal style="--d: .12s">
@@ -74,7 +74,7 @@
     <div class="wrap">
       <header class="section-head" data-reveal>
         <p class="kicker">Selected work</p>
-        <h2>Four football questions, answered with <mark class="hl">data you can play with</mark></h2>
+        <h2>Five football questions, answered with <mark class="hl">data you can play with</mark></h2>
         <p class="sub">Hover, filter, search and replay. The three open-data projects come with their code, so you can check my working.</p>
       </header>
 
@@ -170,6 +170,29 @@
             <a class="btn primary" href="projects/anatomy-of-a-press.html">Replay the press <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn ghost small" href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sc_press.py" rel="noopener">Code</a>
           </p>
+        </div>
+      </article>
+
+      <article class="project" data-reveal>
+        <a class="shot" href="projects/houston-dynamo-2026.html" tabindex="-1"><img src="img/p5-houston-chains.png" alt="Every move that led to a Houston Dynamo goal in 2026 drawn on a pitch: passes and carries in blue, the shots as orange dots sized by their xG" loading="lazy"></a>
+        <div class="body">
+          <p class="meta"><span class="num">05</span><span>Impect event data · MLS 2026 · a full season review</span></p>
+          <h3><a href="projects/houston-dynamo-2026.html">What do Houston Dynamo need to fix?</a></h3>
+          <p class="big"><b>10th<small>vs</small>23rd</b><span>Houston's place in the table, against their place on expected points</span></p>
+          <p>A whole season taken apart: results against the chances, how they play next to the other 29 MLS teams, every move
+            that ended in a shot, the pass network, and what each position produced compared with the rest of the league.</p>
+          <p class="spoiler"><b>The short version:</b> the striker slot produced the fewest expected goals in MLS, and with one of
+            the league's most passive presses, almost nothing came from winning the ball in midfield.</p>
+          <p class="advice"><span class="label">What I'd tell the club</span>Sign a striker who gets into scoring positions,
+            rebuild left back, plan for life after Héctor Herrera, and press more in midfield. The review names the players I'd
+            look at for each.</p>
+          <details class="how">
+            <summary>How it works</summary>
+            <p>Expected points come from the xG of every shot in every match. Production by position adds up everything a team got
+              from each position, per 90 minutes, and ranks it against the other 29 teams. xG chains follow every possession that
+              ended in a shot. Targets come from 16 leagues, ranked inside league clusters as in the under-23 project.</p>
+          </details>
+          <p class="actions"><a class="btn primary" href="projects/houston-dynamo-2026.html">Read the review <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </article>
     </div>

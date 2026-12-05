@@ -449,3 +449,5 @@ details.table-view summary { cursor: pointer; color: var(--accent); font-weight:
 @media (max-width: 820px) { .next-card { grid-template-columns: 1fr; gap: 24px; padding: 22px; } .next-card img { order: -1; } }
 .next-contact { margin: 22px 4px 0; color: var(--muted); font-size: 16px; }
 .prose > p:first-of-type { margin-top: 0; }
+.facts.steps li { padding: 6px 0; }
+.facts.steps li b { font-size: 15.5px; letter-spacing: 0; }
