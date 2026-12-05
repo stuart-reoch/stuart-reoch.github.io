@@ -131,6 +131,36 @@
     </div>
   </section>
 
+
+  <section>
+    <div class="wrap">
+      <h2>How Houston create</h2>
+      <p class="sub">Every Houston non-penalty shot, by the pass that set it up and where it was taken, against the median MLS
+        team. This is the system a new striker has to fit.</p>
+      <div class="two-col even">
+        <div class="chart-card">
+          <h3>How the shot was set up</h3>
+          <p class="sub">Non-penalty xG by the key pass: the pass or set-piece delivery the shooter received.</p>
+          <div class="viz" id="services"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Where the shot was taken</h3>
+          <p class="sub">Non-penalty xG by zone. The goalmouth is the six-yard box and the area just in front of it.</p>
+          <div class="viz" id="zones"></div>
+        </div>
+      </div>
+      <div class="chart-card two-col">
+        <div>
+          <h3>Every Houston shot</h3>
+          <p class="sub">Coloured by how it was set up, sized by xG, with goals ringed. Houston attack left to right.</p>
+          <div class="viz" id="shotmap"></div>
+          <ul class="legend" id="shotmap-legend"></ul>
+        </div>
+        <ul class="facts" id="system-facts"></ul>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <h2>How the ball moves</h2>
@@ -181,6 +211,46 @@
 
   <section>
     <div class="wrap">
+      <h2>A striker who fits</h2>
+      <p class="sub" id="fit-intro">Houston's best route is forward passes out of midfield. They lean on set pieces, run their
+        attack through the left winger and rarely cross, and almost nothing comes from the goalmouth. So I score every striker in
+        the 16 leagues on five things, as percentiles inside his league cluster: <span id="fit-weights"></span>. Crosses get no
+        weight, because Houston don't play that way. Only actions while playing centre forward count, and "proven" means he did
+        it last season too.</p>
+      <div class="chart-card">
+        <h3>The best fits</h3>
+        <p class="sub">Strikers aged 29 or under with 900+ minutes at centre forward this season, sorted by fit. Select a row to
+          see his map and fit card below.</p>
+        <div id="fit-table"></div>
+      </div>
+      <div class="chart-card two-col">
+        <div>
+          <div class="controls">
+            <label class="control-label" for="fit-player">Striker</label>
+            <select id="fit-player"></select>
+          </div>
+          <h3 id="fit-title">Fit map</h3>
+          <p class="sub">His shots at centre forward this season (orange, sized by xG) and his receptions in the box (blue rings),
+            over every Houston shot (grey). Both attack left to right.</p>
+          <div class="viz" id="fit-map"></div>
+        </div>
+        <div>
+          <h3>Fit card</h3>
+          <p class="sub">His percentile on each part of the fit score. The blue tick is Houston's striker slot this season, all
+            players combined.</p>
+          <div class="viz" id="fit-card"></div>
+          <ul class="facts" id="fit-add"></ul>
+        </div>
+      </div>
+      <p class="note">"What he'd add" is a rough estimate. For a striker outside MLS I take his percentile inside his own
+        league cluster and read off what an MLS striker at that percentile produced, then subtract what Houston's striker slot
+        produced, over the slot's minutes this season. It assumes Houston's service stays the same and ignores everything else
+        that would change, and for step-up players it's generous, so read it as a size, not a forecast.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <h2>Who I'd look at</h2>
       <p class="sub">For every slot where Houston sit in MLS's bottom fifth on at least one number, the players who score best on
         both, ranked inside their league cluster. MLS shares a cluster with <span id="cluster-peers"></span>, so "same level" means
@@ -215,10 +285,12 @@
       <h2>So what?</h2>
       <div class="tell">
         <span class="label">What I'd tell Houston</span>
-        <p><b>Sign a striker who gets into scoring positions.</b> The striker slot produced the fewest expected goals per 90 in
-          MLS. Getting chances carries over from one season to the next and finishing on top of them doesn't (see my
-          <a href="u23-by-position.html">finishing test</a>), so pay for npxG. Sergi Solans is the MLS-proven option, and Jack
-          Cooper-Love and Jean-Paul N'Djoli top the wider list.</p>
+        <p><b>Sign a striker who finishes Houston's moves.</b> The striker slot produced the fewest expected goals per 90 in
+          MLS, and almost nothing came from the goalmouth. Houston's best route is forward passes out of midfield, so the striker
+          should be someone who gets on the end of them, attacks set pieces and links with the left side, not a target man for
+          crosses Houston rarely play. Getting chances carries over from one season to the next and finishing on top of them
+          doesn't (see my <a href="u23-by-position.html">finishing test</a>), so pay for the chances. The fit shortlist above
+          names the strikers who do it, and which of them did it last season too.</p>
         <p><b>Rebuild left back.</b> It ranked 23rd for threat and 29th for tackles won. Enzo-Noël Dodé, 19, scores at the top
           of both and fits the U22 Initiative age bracket. Jamar Ricketts is the in-league option.</p>
         <p><b>Plan for life after Héctor Herrera.</b> At 36 he's still one of MLS's best passing midfielders, but Houston's

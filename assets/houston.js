@@ -407,4 +407,142 @@
     };
     drawTargets();
   });
+
+  // ---------------------------------------------------------------- 11. how Houston create: routes, zones, shot map
+  const CM = D.chanceMap;
+  const SVC_COLOR = ["var(--s1)", "var(--ctx)", "var(--s2)", "var(--s2)", "var(--s3)", "var(--muted)"];
+  const SVC_GROUPS = [["Forward / through pass", "var(--s1)", [0]], ["Set-piece delivery", "var(--s3)", [4]],
+                      ["Cross or cutback", "var(--s2)", [2, 3]], ["Short pass or unassisted", "var(--ctx)", [1, 5]]];
+  function routeBars(node, rows) {
+    if (!node || !rows) return;
+    Viz.responsive(node, (W) => {
+      const rowH = 46, m = { t: 6, r: 56, b: 6, l: Math.min(178, W * 0.42) }, H = m.t + m.b + rowH * rows.length;
+      const svg = frame(node, W, H);
+      const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.v, r.median))]).nice().range([m.l, W - m.r]);
+      rows.forEach((r, i) => {
+        const y0 = m.t + i * rowH;
+        svg.append("text").attr("x", m.l - 10).attr("y", y0 + 17).attr("text-anchor", "end").attr("font-size", 13).attr("fill", "var(--ink)").text(r.label);
+        svg.append("text").attr("x", m.l - 10).attr("y", y0 + 33).attr("text-anchor", "end").attr("class", "arrow-note")
+          .style("fill", r.rank > D.teams * 0.8 ? "var(--warn)" : null).text(`${fmt.ord(r.rank)} in MLS`);
+        [[r.v, "var(--s2)", 4], [r.median, "var(--ctx)", 22]].forEach(([v, c, dy]) => {
+          svg.append("rect").attr("x", m.l).attr("y", y0 + dy).attr("width", Math.max(1, x(v) - m.l)).attr("height", 15).attr("rx", 3).attr("fill", c);
+          svg.append("text").attr("x", x(v) + 6).attr("y", y0 + dy + 8).attr("dominant-baseline", "central").attr("font-size", 12.5)
+            .attr("font-weight", c === "var(--s2)" ? 700 : 500).attr("fill", c === "var(--s2)" ? "var(--ink)" : "var(--muted)").text(v.toFixed(1));
+        });
+      });
+    });
+  }
+  if (CM) {
+    routeBars(document.getElementById("services"), CM.services);
+    routeBars(document.getElementById("zones"), CM.zones);
+  }
+
+  // attacking-half pitch: draws the full pitch at twice the width and shows only the right half
+  function halfPitch(node, W) {
+    const full = Viz.pitchScalesM(W * 2 - 12);
+    const x0 = full.sx(-2), x1 = full.sx(54.5);
+    node.replaceChildren();
+    const svg = d3.select(node).append("svg").attr("viewBox", `${x0} 0 ${x1 - x0} ${full.height}`).attr("width", W)
+      .attr("height", Math.round(full.height * W / (x1 - x0))).style("overflow", "hidden");   // show only the attacking half
+    Viz.pitchM(svg, full.sx, full.sy);
+    return { svg, sx: full.sx, sy: full.sy, k: full.k };
+  }
+  const shotR = (xg, k) => Math.max(1.8, Math.sqrt(xg) * 6) * k / 5;
+
+  const smNode = document.getElementById("shotmap");
+  if (CM && smNode) {
+    document.getElementById("shotmap-legend").replaceChildren(...SVC_GROUPS.map(([lab, c]) => {
+      const li = Viz.el("li"); const dot = Viz.el("span", "dot"); dot.style.background = c; li.append(dot, document.createTextNode(lab)); return li; }));
+    Viz.responsive(smNode, (W) => {
+      const { svg, sx, sy, k } = halfPitch(smNode, W);
+      const groupOf = (i) => SVC_GROUPS.find((g) => g[2].includes(i));
+      const shots = CM.shots.slice().sort((a, b) => b[2] - a[2]);
+      hover(svg.append("g").selectAll("circle").data(shots).join("circle")
+        .attr("cx", (d) => sx(d[0])).attr("cy", (d) => sy(d[1])).attr("r", (d) => shotR(d[2], k))
+        .attr("fill", (d) => groupOf(d[3])[1]).attr("fill-opacity", 0.75)
+        .attr("stroke", (d) => (d[4] ? "var(--ink)" : "var(--surface)")).attr("stroke-width", (d) => (d[4] ? 2 : 0.8)),
+        (e, d) => Viz.showTip(e.clientX, e.clientY, d[4] ? "Goal" : "Shot", D.chanceMap.services[d[3]].label,
+          [{ value: d[2].toFixed(2), label: "xG" }, { value: d[5] ? "Centre forward" : "Another position", label: "taken by" }]));
+    });
+    const svc = Object.fromEntries(CM.services.map((r) => [r.label, r]));
+    const goalmouth = CM.zones.find((z) => z.label === "Goalmouth");
+    const facts = [
+      [`${CM.crosses.v.toFixed(1)}`, `crosses a match, ${fmt.ord(CM.crosses.rank)} in MLS (median ${CM.crosses.median.toFixed(1)}), and only ${Math.round(CM.crosses.completion * 100)}% find a team-mate`],
+      [`${Math.round(svc["Forward / through pass"].share * 100)}%`, `of Houston's xG came from forward and through passes (median ${Math.round(svc["Forward / through pass"].medianShare * 100)}%), ${fmt.ord(svc["Forward / through pass"].rank)} in MLS`],
+      [`${goalmouth.v.toFixed(1)}`, `xG from the goalmouth, ${fmt.ord(goalmouth.rank)} in MLS (median ${goalmouth.median.toFixed(1)})`],
+      [`${Math.round(CM.cfShare.v * 100)}%`, `of Houston's xG fell to a centre forward (median ${Math.round(CM.cfShare.median * 100)}%), ${fmt.ord(CM.cfShare.rank)} in MLS`],
+      [`${Math.round(CM.lwTouch.v * 100)}%`, `of Houston's shot-ending moves went through the left winger (median ${Math.round(CM.lwTouch.median * 100)}%)`]];
+    document.getElementById("system-facts").replaceChildren(...facts.map(([b, t]) => { const li = Viz.el("li"); li.append(Viz.el("b", null, b), Viz.el("span", null, t)); return li; }));
+  }
+
+  // ---------------------------------------------------------------- 12. striker fit
+  const SF = D.strikerFit;
+  if (SF && SF.list.length) {
+    const comps = Object.keys(SF.weights);
+    setText("fit-weights", comps.map((c) => `${SF.labels[c]} (${Math.round(SF.weights[c] * 100)}%)`).join(", ").replace(/, ([^,]*)$/, " and $1"));
+    const fitSel = document.getElementById("fit-player");
+    SF.list.forEach((d, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `${d.n} (${d.c})`; fitSel.appendChild(o); });
+    const signedN = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+    const pick = (d) => { fitSel.value = String(SF.list.indexOf(d)); drawFit(); document.getElementById("fit-map").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    Viz.table(document.getElementById("fit-table"), [
+      { label: "Player", value: (d) => d.n },
+      { label: "Club", value: (d) => d.c },
+      { label: "League", value: (d) => d.l.replace(/ (2026|26\/27)$/, "") },
+      { label: "Age", num: true, value: (d) => d.a.toFixed(1) },
+      { label: "Min at CF", num: true, value: (d) => fmt.n0(d.m) },
+      { label: "Fit", num: true, value: (d) => `${d.fit}` },
+      { label: "Fit last season", num: true, value: (d) => (d.prev ? [String(d.prev.fit), `(${d.prev.l.replace(/ (2025|25\/26)$/, "")})`] : "–") },
+      { label: "Would add", num: true, value: (d) => `${signedN(d.add.total)} xG` },
+      { label: "Notes", value: (d) => [d.tier, d.same ? "in MLS" : null, d.a < 23 ? "under 23" : null, d.prev && d.prev.fit >= 70 ? "proven" : null].filter(Boolean).join(" · ") },
+    ], SF.list, { onClick: pick });
+
+    const mapNode = document.getElementById("fit-map"), cardNode = document.getElementById("fit-card");
+    let mapW = 0, cardW = 0;
+    function drawFit() {
+      const d = SF.list[+fitSel.value || 0];
+      if (!d) return;
+      setText("fit-title", `${d.n}: ${d.shots.length} shots, ${d.recs.length} box receptions at centre forward`);
+      if (mapW) {
+        const { svg, sx, sy, k } = halfPitch(mapNode, mapW);
+        svg.append("g").selectAll("circle").data(CM.shots).join("circle").attr("cx", (s) => sx(s[0])).attr("cy", (s) => sy(s[1]))
+          .attr("r", (s) => shotR(s[2], k) * 0.8).attr("fill", "var(--ctx)").attr("fill-opacity", 0.55);
+        svg.append("g").selectAll("circle").data(d.recs).join("circle").attr("cx", (r) => sx(r[0])).attr("cy", (r) => sy(r[1]))
+          .attr("r", 1.6 * k / 5).attr("fill", "none").attr("stroke", "var(--s1)").attr("stroke-width", 1.2).attr("stroke-opacity", 0.7);
+        hover(svg.append("g").selectAll("circle").data(d.shots.slice().sort((a, b) => b[2] - a[2])).join("circle")
+          .attr("cx", (s) => sx(s[0])).attr("cy", (s) => sy(s[1])).attr("r", (s) => shotR(s[2], k))
+          .attr("fill", "var(--s2)").attr("fill-opacity", 0.85).attr("stroke", (s) => (s[4] ? "var(--ink)" : "var(--surface)")).attr("stroke-width", (s) => (s[4] ? 2 : 0.8)),
+          (e, s) => Viz.showTip(e.clientX, e.clientY, s[4] ? "Goal" : "Shot", CM.services[s[3]] ? CM.services[s[3]].label : "", [{ value: s[2].toFixed(2), label: "xG" }]));
+      }
+      if (cardW) {
+        const rows = comps.map((c) => ({ label: SF.labels[c], w: SF.weights[c], v: d.comps[c][1], raw: d.comps[c][0], slot: SF.slot.comps[c][1], slotRaw: SF.slot.comps[c][0] }))
+          .concat([{ label: "Fit score (percentile)", v: d.fit, slot: SF.slot.fit, total: true }]);
+        const W = cardW, rowH = 44, m = { l: 0, r: 40 }, H = rowH * rows.length + 6;
+        const svg = frame(cardNode, W, H);
+        const x = d3.scaleLinear().domain([0, 100]).range([m.l, W - m.r]);
+        rows.forEach((r, i) => {
+          const y0 = i * rowH + 4;
+          svg.append("text").attr("x", 0).attr("y", y0 + 12).attr("font-size", 12.5).attr("font-weight", r.total ? 700 : 500)
+            .attr("fill", "var(--ink)").text(r.label + (r.w ? ` · ${Math.round(r.w * 100)}%` : ""));
+          svg.append("rect").attr("x", m.l).attr("y", y0 + 20).attr("width", W - m.l - m.r).attr("height", 12).attr("rx", 6).attr("fill", "var(--grid)");
+          hover(svg.append("rect").datum(r).attr("x", m.l).attr("y", y0 + 20).attr("width", Math.max(2, x(r.v) - m.l)).attr("height", 12).attr("rx", 6)
+            .attr("fill", r.total ? "var(--accent)" : "var(--s2)"),
+            (e, q) => Viz.showTip(e.clientX, e.clientY, q.label, d.n, q.total ? [{ value: String(q.v), label: "fit percentile" }, { value: String(q.slot), label: "Houston's slot" }]
+              : [{ value: q.raw.toFixed(2), label: `per 90 · ${fmt.ord(q.v)} pct` }, { value: q.slotRaw.toFixed(2), label: `Houston's slot · ${fmt.ord(q.slot)} pct` }]));
+          svg.append("line").attr("x1", x(r.slot)).attr("x2", x(r.slot)).attr("y1", y0 + 16).attr("y2", y0 + 36).attr("stroke", "var(--s1)").attr("stroke-width", 3).attr("stroke-linecap", "round");
+          svg.append("text").attr("x", W).attr("y", y0 + 30).attr("text-anchor", "end").attr("font-size", 12.5).attr("font-weight", 700).attr("fill", "var(--ink)").text(r.v);
+        });
+      }
+      const a = d.add;
+      const factorNote = d.same ? "already in MLS" : "an MLS striker at his percentile";
+      document.getElementById("fit-add").replaceChildren(...[
+        [`${signedN(a.total)}`, `xG over Houston's ${fmt.n0(SF.slotMinutes)} striker minutes, if the slot had produced his ${a.per90.toFixed(2)} xG per 90 (${factorNote}) instead of ${SF.slot.per90.toFixed(2)}`],
+        [`${signedN(a.box)} · ${signedN(a.fwd)} · ${signedN(a.sp)}`, "of that from the box, from forward passes and from set pieces (the parts overlap)"],
+        [d.prev ? `${d.prev.fit}` : "–", d.prev ? `fit percentile last season, at ${d.prev.c} (${d.prev.l}, ${fmt.n0(d.prev.m)} minutes)` : "no qualifying season at centre forward last year in my data"],
+      ].map(([b, t]) => { const li = Viz.el("li"); li.append(Viz.el("b", null, b), Viz.el("span", null, t)); return li; }));
+    }
+    Viz.responsive(mapNode, (W) => { mapW = W; drawFit(); });
+    Viz.responsive(cardNode, (W) => { cardW = W; drawFit(); });
+    fitSel.addEventListener("change", drawFit);
+  }
+
 })();
