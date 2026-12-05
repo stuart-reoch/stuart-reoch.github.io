@@ -6,12 +6,13 @@
   <title>Under-23 Shortlists by Position | Stuart Reoch</title>
   <meta name="description" content="Interactive under-23 shortlists for eight positions across 16 leagues, each judged on two role-specific metrics with percentiles inside league-style clusters.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Under-23 shortlists by position">
+  <meta property="og:title" content="Which under-23s are worth a scout's time?">
   <meta property="og:description" content="Eight positions, two role-specific metrics each, percentiles within league-style clusters. Hover, filter and search every under-23 in 16 leagues.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
   <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page">
 
@@ -24,19 +25,20 @@
       <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
     </ul>
   </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
 <main>
   <div class="wrap">
     <div class="crumbs"><a href="../index.html#projects">Projects</a> / Under-23 shortlists by position</div>
-    <div class="page-hero">
+    <div class="page-hero" data-reveal>
       <div class="eyebrow">Project 1 · Impect event data · <span id="updated">updated 30 Nov 2026</span></div>
-      <h1><span id="h-short">94</span> under-23s clear the 70th percentile on both key metrics for their position</h1>
-      <p class="lead">Eight positions, from full backs to centre forwards, each judged on the two metrics that matter most for the role. Percentiles are taken inside
-        league-style clusters, so a USL League One full back is measured against full backs in leagues that play like his, not against MLS.
-        Pick a position and a cluster, hover any dot, or search for a player. For centre forwards and wingers, the finishing
-        views add how well each player converts his chances, with a goal-mouth map of where his shots went, and a
-        season-to-season test of whether finishing is a skill at all.</p>
+      <p class="question"><span class="num">01</span>Which under-23s are worth a scout's time?</p>
+      <h1><mark class="hl"><span id="h-short">94</span> under-23s</mark> reach the 70th percentile on both of their position's key numbers</h1>
+      <p class="lead">Each position gets the two numbers that matter most for it, and every percentile is taken against leagues
+        that play a similar way. So a USL League One full back is measured against full backs in leagues like his, rather than
+        against MLS. Pick a position and a league cluster, then hover any dot or search for a name. Forwards and wingers also get
+        finishing views, with a goal-mouth map of every shot and a test of whether finishing is a skill at all.</p>
       <div class="stats">
         <div class="stat"><b id="s-leagues">16</b><span>leagues, current season</span></div>
         <div class="stat"><b id="s-clusters">3</b><span>league-style clusters</span></div>
@@ -65,7 +67,7 @@
         <ul class="legend">
           <li><span class="dot" style="background:var(--s2)"></span><span id="short-legend">Shortlisted under-23 (both metrics at or above the 70th percentile)</span></li>
           <li><span class="dot" style="background:var(--s1)"></span>Other under-23</li>
-          <li><span class="dot" style="background:var(--ctx)"></span>Older players (set the percentiles, not named)</li>
+          <li><span class="dot" style="background:var(--ctx)"></span>Older players (they set the percentiles but aren't named)</li>
           <li><span class="zone-key" id="zone-key"></span><span id="zone-legend">Both metrics at or above the cluster's 70th percentile</span></li>
         </ul>
         <noscript><p class="note">The interactive chart needs JavaScript. The method and definitions below still apply.</p></noscript>
@@ -73,7 +75,7 @@
 
       <div class="chart-card">
         <h3 id="short-title">Shortlist</h3>
-        <p class="sub" id="short-sub">Every cluster, sorted by the weaker of the two percentiles, so balanced profiles rise to the top. Select a row to find the player on the chart.</p>
+        <p class="sub" id="short-sub">Every cluster, sorted by the weaker of the two percentiles so balanced profiles come first. Click a row to find him on the chart.</p>
         <div id="short-table"></div>
         <details class="table-view">
           <summary id="all-summary">All under-23s in this view</summary>
@@ -84,89 +86,110 @@
   </section>
 
   <section>
-    <div class="wrap prose">
-      <h2>What I'd recommend</h2>
-      <div class="callout">Use the shortlist as the first filter for video, not as a ranking. Start with shortlisted under-23s from
-        your own league's cluster: their numbers were earned against teams that play like the ones you face (for a USL Championship
-        club, that's cluster 1). Names from the other clusters deserve a live look before a decision, because their percentiles come
-        against different opposition. And check minutes before anything else: several shortlisted players have fewer than 500 this
-        season, where two good weeks can carry a profile. For forwards, buy the chances, not the finishing: getting into
-        good positions carries over from season to season, while scoring more than the chances were worth doesn't, so a
-        striker's hot finishing season shouldn't raise his price.</div>
+    <div class="wrap prose" data-reveal>
+      <h2>So what?</h2>
+      <div class="tell">
+        <span class="label">What I'd tell a club</span>
+        <p>Treat the shortlist as the players to watch first. It's a filter, and the video decides. Start with names from your own
+          league's cluster, because their numbers came against teams like the ones you play (for a USL Championship club, that's
+          cluster 1). Anyone from another cluster needs a live look before a decision.</p>
+        <p>Check minutes before anything else. A few shortlisted players have fewer than 500 this season, and in a sample that
+          small two good weeks can carry a profile.</p>
+        <p>With strikers, pay for the chances they get. Getting into good positions carries over from one season to the next.
+          Scoring more than those chances were worth doesn't, so a hot finishing season shouldn't push the price up.</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap prose">
-      <h2>How it works</h2>
-      <h3>The metrics</h3>
+    <div class="wrap prose" data-reveal>
+      <h2>How I did it</h2>
+      <h3>The two numbers for each position</h3>
       <ul>
-        <li><b>Full backs (RB, LB):</b> xT per 90 (threat added by passes, carries and receptions, excluding shots) and tackles won per 90.</li>
-        <li><b>Centre backs:</b> successful progressive passes per 90 and aerial duel win rate (players with at least 10 aerial duels).</li>
+        <li><b>Full backs (RB, LB):</b> xT per 90 (threat added by passes, carries and receptions, shots excluded) and tackles won per 90.</li>
+        <li><b>Centre backs:</b> successful progressive passes per 90 and aerial duel win rate (for players with at least 10 aerial duels).</li>
         <li><b>Defensive midfielders:</b> tackles won per 90 and passes completed per 90.</li>
         <li><b>Attacking midfielders:</b> xT per 90 and progressive passes into the final third per 90.</li>
         <li><b>Wingers (LW, RW):</b> one-v-one dribbles completed per 90 and non-penalty xG per 90.</li>
-        <li><b>Centre forwards:</b> xT per 90 (threat created through passes, carries and receptions, excluding shots) and
-          non-penalty xG per 90 (his own goal threat), so a striker has to both link play and get on the end of chances.</li>
+        <li><b>Centre forwards:</b> xT per 90 (threat created through passes, carries and receptions, shots excluded) and
+          non-penalty xG per 90 (his own goal threat). A striker has to link play and get on the end of chances.</li>
       </ul>
-      <h3>The finishing views (centre forwards and wingers)</h3>
-      <p>Two extra views for the shooting positions put non-penalty xG per 90 (does he get chances?) next to how well he
-        finishes them: the <b>chance he's an above-average finisher</b>, and the <b>finishing skill</b> estimate itself with its
-        80% range drawn as a bar. They are context, not a second shortlist: the highlighted players are the profile-view
-        shortlist, and the test below explains why. Everything is built from every individual non-penalty shot in the
-        position, using Impect's post-shot xG: the chance of scoring given where an on-target shot actually went. Shots that
-        miss the target or are blocked count as zero.</p>
-      <ul>
-        <li><b>Where goals were won or lost:</b> goals against an average shooter taking the same number of shots, split
-          four ways that add up exactly. <i>Shot selection</i> (the quality of his chances), <i>accuracy</i> (hitting the
-          target more or less often than expected for those chances, from a model fitted on all 112,000 shots),
-          <i>placement</i> (where his on-target shots went) and <i>keeper &amp; luck</i> (goals minus post-shot xG). The
-          tooltip shows this for the current season, as it happened.</li>
-        <li><b>Finishing skill:</b> accuracy and placement only (shot selection is already in npxG, and keeper &amp; luck is
-          left out). Each part is shrunk towards his league's average by how much of it carries over from one season to the
-          next, giving goals per 100 shots with an 80% range. Estimated for players with at least
-          <span id="min-shots">20</span> shots.</li>
-        <li><b>Chance he's an above-average finisher:</b> the probability that his true finishing skill is above his
-          league's average, given that estimate and how uncertain it is.</li>
-      </ul>
-      <h3>Does finishing carry over from one season to the next?</h3>
-      <p>I took the <span id="rep-n">828</span> players with at least <span id="rep-min">20</span> non-penalty shots in both
-        of the last two seasons (median <span id="rep-med">38</span> a season) and correlated each part of their shooting from
-        one season to the next. Zero means last season tells you nothing about this one; one means it tells you everything.</p>
-      <div id="repeat-table"></div>
-      <p class="muted">Correlation between seasons, with a 90% interval from resampling players.</p>
-      <p>Chance quality is a real, stable trait (<span id="rep-sel">0.69</span>): players who get good chances keep getting
-        them. Finishing on top of the chance is not (<span id="rep-fin">−0.00</span>). Only placement shows a faint signal,
-        and only for high-volume shooters (<span id="rep-plc40">0.12</span> at 40+ shots a season). Estimating skill within a
-        single season, the usual approach, also picks up role, team-mates and form, and here it overstated finishing about
-        fourfold: those estimates predicted the next season with a slope of <span id="rep-slope">0.24</span> (1 would be
-        right), and of the <span id="rep-likely">136</span> players they rated "likely above-average" last season,
-        <span id="rep-hit">59%</span> were above average again, against <span id="rep-others">51%</span> of everyone else.</p>
-      <p>So the skill estimates are now shrunk by what carries over between seasons. On that basis half of what you see is
-        real after about <span id="k-sel">10</span> shots for shot selection, about <span id="k-plc">1,100</span> for
-        placement and about <span id="k-acc">11,000</span> for accuracy, and finishing overall shows no measurable carry-over.
-        A striker takes 40 to 80 non-penalty shots a season, so nobody is shortlisted on finishing: forwards and wingers
-        are shortlisted on getting chances (npxG), which does repeat. Keeper &amp; luck carries over slightly (0.08), a hint
-        that post-shot xG misses part of what a finisher does, such as shot power, but it's still too small to scout on.</p>
       <p>A tackle won is a ground duel won while the opponent had the ball. A progressive pass is a completed pass that moves the
-        ball 10m or more towards goal (or into the box) and doesn't start in the team's own defensive 40%. Event-based counts only
-        include actions while the player was playing that position, divided by his minutes there.</p>
+        ball 10m or more towards goal (or into the box) and doesn't start in the team's own defensive 40%. Event counts only include
+        actions while the player was in that position, divided by his minutes there.</p>
       <h3>Who qualifies</h3>
       <p>Players need at least 40% of their team's minutes, the position as their main one, and 270 minutes there this season.
-        Percentiles are calculated against <em>all</em> qualifying players in the cluster, of any age, and only then filtered to
-        under-23s, so young players are measured against the full league, not just each other.</p>
+        Percentiles are worked out against <em>all</em> qualifying players in the cluster, whatever their age, and only then
+        filtered to under-23s. Young players are measured against the whole league, not just each other.</p>
       <h3>Why league clusters</h3>
-      <p>The 16 leagues are grouped by how they play and how strong they are (pressing, directness, passing volume and squad
-        strength), using K-means with the cluster count chosen by silhouette score. The clusters are recalculated with each data
-        refresh, so a league can move between them as its season develops.</p>
-      <h3>Reading it with care</h3>
+      <p>I group the 16 leagues by how they play and how strong they are (pressing, directness, passing volume and squad
+        strength), using K-means with the number of clusters picked by silhouette score. The clusters are recalculated every time
+        the data refreshes, so a league can move between them as its season goes on.</p>
+
+      <h3>The finishing views (forwards and wingers)</h3>
+      <p>Forwards and wingers get two extra charts. Both put non-penalty xG per 90 (does he get chances?) against how well he
+        finishes them. One shows the <b>chance he's an above-average finisher</b>, the other shows the <b>finishing skill</b>
+        estimate itself with an 80% range. They're there for context: the highlighted players are the same shortlist as the Profile
+        view, and the test below explains why. It's all built from every non-penalty shot in the position, using Impect's
+        post-shot xG, which values a shot by where it actually went. Misses and blocked shots count as zero.</p>
       <ul>
-        <li>This is the current season only. Early-season leagues (the European 26/27 seasons) rest on fewer matches.</li>
-        <li>Two metrics per position is a deliberately narrow first filter. It finds players worth watching; it doesn't rank them.</li>
-        <li>Older players appear as unlabelled grey dots: they shape the percentiles, but only under-23s are named.</li>
+        <li><b>Where goals were won or lost:</b> goals compared with an average shooter taking the same number of shots, split
+          four ways that add up exactly. <i>Shot selection</i> is the quality of his chances. <i>Accuracy</i> is hitting the target
+          more or less often than expected for those chances (from a model fitted on all 112,000 shots). <i>Placement</i> is
+          where his on-target shots went, and <i>keeper &amp; luck</i> is goals minus post-shot xG. The tooltip shows this for the
+          current season as it happened.</li>
+        <li><b>Finishing skill:</b> accuracy and placement only, since shot selection is already in npxG and keeper &amp; luck is
+          left out. Each part is shrunk towards his league's average by how much of it carries over from one season to the next,
+          giving goals per 100 shots with an 80% range. Players need at least <span id="min-shots">20</span> shots.</li>
+        <li><b>Chance he's an above-average finisher:</b> how likely it is that his true finishing skill is above his league's
+          average, given that estimate and how uncertain it is.</li>
       </ul>
-      <p class="muted">Data: event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. Only derived
-        per-90 values and percentiles appear here; the underlying data is not published.</p>
+
+      <h3>Is finishing a skill?</h3>
+      <p>I took the <span id="rep-n">828</span> players with at least <span id="rep-min">20</span> non-penalty shots in both
+        of the last two seasons (median <span id="rep-med">38</span> a season) and correlated each part of their shooting from
+        one season to the next. Zero means last season tells you nothing about this one. One means it tells you everything.</p>
+      <div id="repeat-table"></div>
+      <p class="muted">Correlation between seasons, with a 90% interval from resampling players.</p>
+      <p>Getting good chances is a real, stable trait (<span id="rep-sel">0.69</span>). Players who get them keep getting them.
+        Finishing on top of those chances isn't (<span id="rep-fin">−0.00</span>). Placement shows a faint signal, and only for
+        players who shoot a lot (<span id="rep-plc40">0.12</span> at 40+ shots a season).</p>
+      <p>The usual approach, estimating skill within a single season, also soaks up role, team-mates and form, and here it
+        overstated finishing about fourfold. Its estimates predicted the next season with a slope of
+        <span id="rep-slope">0.24</span>, where 1 would be right. Of the <span id="rep-likely">136</span> players it rated
+        "likely above-average" last season, <span id="rep-hit">59%</span> were above average again, against
+        <span id="rep-others">51%</span> of everyone else.</p>
+      <p>So I now shrink the skill estimates by what carries over between seasons. On that basis, half of what you see is real
+        after about <span id="k-sel">10</span> shots for shot selection, about <span id="k-plc">1,100</span> for placement and
+        about <span id="k-acc">11,000</span> for accuracy. Finishing overall shows no carry-over I can measure. A striker takes
+        40 to 80 non-penalty shots a season, which is why nobody is shortlisted on finishing and forwards are judged on getting
+        chances instead.</p>
+      <p>One curiosity: keeper &amp; luck carries over a little (0.08). That hints that post-shot xG misses part of what a
+        finisher does, shot power for example, but it's far too small to scout on.</p>
+
+      <h3>Worth keeping in mind</h3>
+      <ul>
+        <li>This is the current season only. The European 26/27 leagues are still early, so their numbers rest on fewer matches.</li>
+        <li>Two numbers per position is a deliberately narrow first filter. It finds players worth watching and doesn't try to rank them.</li>
+        <li>Older players are the unlabelled grey dots. They shape the percentiles, but only under-23s are named.</li>
+      </ul>
+      <p class="muted">Event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. Only derived per-90
+        values and percentiles appear here, and the underlying data isn't published.</p>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <a class="next-card" href="space-between-the-lines.html" data-reveal>
+        <div>
+          <p class="kicker">Up next · Project 2</p>
+          <h2>Who finds space between the lines?</h2>
+          <p class="big"><b>36%<small>vs</small>9%</b><span>of receptions between the lines came with 5m+ of space: Mac Allister and De Bruyne against Depay</span></p>
+          <span class="btn primary">Explore the receptions <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+        <img src="../img/p2-space-between-lines.png" alt="" loading="lazy">
+      </a>
+      <p class="next-contact">Want to talk about a player on this list, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
     </div>
   </section>
 </main>
@@ -178,5 +201,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="../assets/viz.js"></script>
 <script src="../assets/u23.js"></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

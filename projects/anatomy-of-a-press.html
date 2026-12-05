@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anatomy of a Press | Stuart Reoch</title>
-  <meta name="description" content="SkillCorner tracking and dynamic events for 20 A-League 2024/25 matches: which pressing chains win the ball back, and why press height matters more than volume.">
+  <meta name="description" content="SkillCorner tracking and dynamic events for 20 A-League 2024/25 matches: which pressing chains win the ball back, and why where you press matters more than how often.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Anatomy of a press: A-League 2024/25">
-  <meta property="og:description" content="1,567 pressing chains from SkillCorner broadcast tracking: where you press matters more than how often.">
+  <meta property="og:title" content="What actually makes a press win the ball?">
+  <meta property="og:description" content="1,567 pressing chains from SkillCorner broadcast tracking: where you press matters far more than how often.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
   <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page">
 
@@ -24,23 +25,25 @@
       <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
     </ul>
   </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
 <main>
   <div class="wrap">
     <div class="crumbs"><a href="../index.html#projects">Projects</a> / Anatomy of a press</div>
-    <div class="page-hero">
-      <div class="eyebrow">Project 4 · SkillCorner tracking and dynamic events · A-League 2024/25</div>
-      <h1>Where a team presses matters more than how often, or how many players join in</h1>
+    <div class="page-hero" data-reveal>
+      <div class="eyebrow">Project 4 · SkillCorner tracking · A-League 2024/25</div>
+      <p class="question"><span class="num">04</span>What actually makes a press win the ball?</p>
+      <h1><mark class="hl">Where you press</mark> matters far more than how often, or how many players you send</h1>
       <p class="lead">SkillCorner's broadcast tracking tags every pressing chain: two or more opposition possessions pressed within
-        four seconds of each other. Across 20 A-League matches, presses that start in the final third win the ball back far more
-        often than presses from deeper, while throwing more players at the ball barely changes the odds.</p>
-      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">View the code on GitHub</a></p>
+        four seconds of each other. Across 20 A-League matches, presses that started in the final third won the ball back far more
+        often than presses from deeper. Throwing extra players at the ball barely changed the odds.</p>
+      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">See the code on GitHub</a></p>
       <div class="stats">
         <div class="stat"><b id="s-chains">1,567</b><span>pressing chains in <span id="s-matches">20</span> matches</span></div>
-        <div class="stat"><b id="s-regain">32%</b><span>end with the ball won back (another <span id="s-disrupt">8%</span> knock it loose)</span></div>
-        <div class="stat"><b id="s-zone">37% vs 26%</b><span>regain rate starting in the final third vs in their own half</span></div>
-        <div class="stat"><b id="s-corr">r = 0.76</b><span>team press height vs regain rate, 13 teams</span></div>
+        <div class="stat"><b id="s-regain">32%</b><span>won the ball back (another <span id="s-disrupt">8%</span> knocked it loose)</span></div>
+        <div class="stat"><b id="s-zone">37% vs 26%</b><span>regain rate starting in the final third, against their own half</span></div>
+        <div class="stat"><b id="s-corr">r = 0.76</b><span>how high a team presses against its regain rate, 13 teams</span></div>
       </div>
     </div>
   </div>
@@ -68,7 +71,7 @@
         <div>
           <h3 id="steps-title">The chain, step by step</h3>
           <ol class="facts" id="steps" style="list-style:none"></ol>
-          <p class="note">Positions are SkillCorner's broadcast tracking; players off camera are estimated by their model.</p>
+          <p class="note">Positions come from SkillCorner's broadcast tracking. Players off camera are estimated by their model.</p>
         </div>
       </div>
     </div>
@@ -77,7 +80,8 @@
   <section>
     <div class="wrap">
       <h2>Where the press starts</h2>
-      <p class="sub">Share of pressing chains that won the ball back, by where the first engagement happened. The pressing team attacks left to right; each dot is where a chain started.</p>
+      <p class="sub">The share of pressing chains that won the ball back, by where the first engagement happened. The pressing team
+        attacks left to right, and each dot is where a chain started.</p>
       <div class="chart-card">
         <div class="viz" id="zones"></div>
         <ul class="legend">
@@ -90,12 +94,12 @@
       <div class="two-col even">
         <div class="chart-card">
           <h3>More players, no better odds</h3>
-          <p class="sub">Regain rate by how many different players engaged in the chain. The line marks all chains (32%).</p>
+          <p class="sub">Regain rate by how many different players engaged in the chain. The line is all chains (32%).</p>
           <div class="viz" id="by-players"></div>
         </div>
         <div class="chart-card">
-          <h3>High block vs medium block</h3>
-          <p class="sub">Regain rate by the pressing team's defensive phase when the chain began. The line marks all chains (32%).</p>
+          <h3>High block or medium block</h3>
+          <p class="sub">Regain rate by the pressing team's defensive phase when the chain began. The line is all chains (32%).</p>
           <div class="viz" id="by-phase"></div>
         </div>
       </div>
@@ -106,11 +110,11 @@
     <div class="wrap">
       <h2>Teams: height beats volume</h2>
       <p class="sub">Each team's median press starting point against its regain rate. Volume (chains per 100 opposition build-up,
-        create and direct phases) varies far less between teams, and tracks regain rate much more weakly (r = <span id="vol-corr">0.35</span>).</p>
+        create and direct phases) varies much less between teams, and tracks regain rate far more weakly (r = <span id="vol-corr">0.35</span>).</p>
       <div class="chart-card">
         <div class="viz" id="teams"></div>
-        <p class="note">Dot size = number of pressing chains. Teams appear in 1 to 7 of the 20 open-data matches, so treat
-          individual teams as indicative; the league-wide pattern rests on all 1,567 chains.</p>
+        <p class="note">Dot size is the number of pressing chains. Teams appear in 1 to 7 of the 20 open-data matches, so read a
+          single team as a hint. The league-wide pattern rests on all 1,567 chains.</p>
         <details class="table-view">
           <summary>Table view</summary>
           <div id="team-table"></div>
@@ -120,47 +124,69 @@
   </section>
 
   <section>
-    <div class="wrap prose">
-      <h2>What I'd recommend</h2>
-      <div class="callout">Press high or hold your shape. Set pressing triggers in the opponent's half, where more than a third of
-        presses win the ball back, and drop into a compact block rather than chasing in your own half, where only about one press in
-        four succeeds. Committing extra players doesn't change the odds, so coach the timing and distances of the first two or three
-        pressers instead. One caution: better teams may simply get to press higher, so test the idea against your own matches before
-        building a game model on it.</div>
+    <div class="wrap prose" data-reveal>
+      <h2>So what?</h2>
+      <div class="tell">
+        <span class="label">What I'd tell a club</span>
+        <p>Press high or hold your shape. Set the pressing triggers in the opponent's half, where more than a third of presses win
+          the ball back. In your own half only about one press in four works, so drop into a compact block there and stop chasing.</p>
+        <p>Sending extra players doesn't change the odds. Spend the coaching time on the timing and distances of the first two or
+          three pressers instead.</p>
+        <p>One caution: better teams may simply get to press higher. Test this against your own matches before you build a game
+          model around it.</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap prose">
-      <h2>Method and caveats</h2>
-      <h3>Definitions (SkillCorner)</h3>
+    <div class="wrap prose" data-reveal>
+      <h2>How I did it</h2>
+      <h3>SkillCorner's definitions</h3>
       <ul>
-        <li><b>On-ball engagement:</b> a defender moving towards the player in possession to pressure him. A counter press is any
-          engagement within 3 seconds of losing the ball; a recovery press is a defender running back towards the ball carrier.</li>
-        <li><b>Pressing chain:</b> at least two opposition player possessions, within 4 seconds of each other, that each receive a
-          pressing, counter-press or recovery-press engagement, while the opponent is building up, creating or playing direct.
-          A fast break (a 15m+ carry leaving fewer than 8 defenders ahead) breaks the chain.</li>
-        <li><b>Outcome:</b> a regain (the pressing team wins possession), a disruption (the ball is knocked loose) or neither.</li>
+        <li><b>On-ball engagement:</b> a defender moving towards the player on the ball to put him under pressure. It's a counter
+          press if it comes within 3 seconds of losing the ball, and a recovery press if the defender is running back towards the
+          ball carrier.</li>
+        <li><b>Pressing chain:</b> at least two opposition player possessions, within 4 seconds of each other, that each get a
+          pressing, counter-press or recovery-press engagement while the opponent is building up, creating or playing direct. A
+          fast break (a 15m+ carry that leaves fewer than 8 defenders ahead) ends the chain.</li>
+        <li><b>Outcome:</b> a regain (the pressing team wins the ball), a disruption (the ball gets knocked loose) or neither.</li>
       </ul>
-      <h3>My measures</h3>
+      <h3>What I added</h3>
       <ul>
         <li><b>Where it starts:</b> the position of the first engagement, in metres from the halfway line in the pressing team's
-          direction of play, so positive means in the opponent's half.</li>
-        <li><b>Team volume:</b> chains per 100 opposition build-up, create and direct phases (from SkillCorner's phases of play), so
-          teams that face more possession aren't flattered.</li>
+          direction of play. Positive means the opponent's half.</li>
+        <li><b>Team volume:</b> chains per 100 opposition build-up, create and direct phases (SkillCorner's phases of play), so a
+          team that faces a lot of possession doesn't look better than it is.</li>
       </ul>
-      <h3>What to keep in mind</h3>
+      <h3>Worth keeping in mind</h3>
       <ul>
-        <li>20 matches is a sample: enough for league-wide patterns, thin for individual teams (1 to 7 matches each).</li>
-        <li>Press height and regain rate are related, but this doesn't show cause: teams that press high may also be the better sides.</li>
-        <li>Broadcast tracking estimates players who are off camera; about 58% of player positions in the replayed match are directly detected.</li>
+        <li>20 matches is enough for league-wide patterns but thin for single teams, which appear in 1 to 7 matches each.</li>
+        <li>Press height and regain rate move together, but that doesn't prove one causes the other. Teams that press high may
+          also just be the better sides.</li>
+        <li>Broadcast tracking estimates players who are off camera. In the replayed match about 58% of player positions were
+          detected directly.</li>
       </ul>
-      <h3>Code</h3>
-      <p>Everything here can be rebuilt from public data. Analysis in Python (pandas):
+      <h3>The code</h3>
+      <p>You can rebuild all of this from public data. The analysis, including the tracking replay, is Python (pandas) in
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sc_press.py" rel="noopener">sc_press.py</a>,
-        including the tracking replay. Charts and replay in D3:
+        and the charts and replay are D3 in
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/press.js" rel="noopener">press.js</a>.
-        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">How to run it</a>.</p>
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">Here's how to run it</a>.</p>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <a class="next-card" href="u23-by-position.html" data-reveal>
+        <div>
+          <p class="kicker">Up next · Project 1</p>
+          <h2>Which under-23s are worth a scout's time?</h2>
+          <p class="big"><b>94</b><span>under-23s out of 3,566 qualifying players clear the bar for their position</span></p>
+          <span class="btn primary">Open the shortlist <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+        <img src="../img/p1-u23-shortlists.png" alt="" loading="lazy">
+      </a>
+      <p class="next-contact">Want to talk about pressing, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
     </div>
   </section>
 </main>
@@ -174,5 +200,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="../assets/viz.js"></script>
 <script src="../assets/press.js"></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

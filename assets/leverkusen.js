@@ -41,7 +41,7 @@
     const y = (i) => m.t + i * rh + rh / 2;
     node.replaceChildren();
     const svg = d3.select(node).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H)
-      .attr("role", "img").attr("aria-label", "Opponents bypassed per match, Leverkusen against each opponent");
+      .attr("role", "img").attr("aria-label", "Opponents taken out per match, Leverkusen against each opponent");
     const nt = narrow ? 3 : 8;
     svg.append("g").attr("class", "grid").attr("transform", `translate(0,${H - m.b})`)
       .call(d3.axisBottom(x).ticks(nt).tickSize(-(H - m.t - m.b)).tickFormat(""));
@@ -58,8 +58,8 @@
       .text((d) => narrow ? `${opp(d)} ${d.home ? "(H)" : "(A)"}` : `${dateFmt(d.date)} · ${opp(d)} ${d.home ? "(H)" : "(A)"} · ${result(d)}`);
     g.on("pointermove", (e, d) => Viz.showTip(e.clientX, e.clientY, `${d.home ? "Leverkusen" : d.opp} ${d.score} ${d.home ? d.opp : "Leverkusen"}`,
       dateFmt(d.date) + ", Bundesliga 2023/24", [
-        { value: fmt.n0(d.lev), label: "bypassed by Leverkusen", key: "var(--s1)" },
-        { value: fmt.n0(d.opp_b), label: `bypassed by ${d.opp}`, key: "var(--muted)" }]))
+        { value: fmt.n0(d.lev), label: "taken out by Leverkusen", key: "var(--s1)" },
+        { value: fmt.n0(d.opp_b), label: `taken out by ${d.opp}`, key: "var(--muted)" }]))
       .on("pointerleave", Viz.hideTip);
   }));
 
@@ -86,7 +86,7 @@
       .attr("stroke", "transparent").attr("stroke-width", 16)
       .on("pointermove", (ev, e) => Viz.showTip(ev.clientX, ev.clientY, `${e.a} ↔ ${e.b}`, null, [
         { value: e.passes.toFixed(1), label: "completed passes per match" },
-        { value: e.perPass.toFixed(2), label: "opponents bypassed per pass" }]))
+        { value: e.perPass.toFixed(2), label: "opponents taken out per pass" }]))
       .on("pointerleave", Viz.hideTip);
     const ng = svg.append("g").selectAll("g").data(nodes).join("g").attr("transform", (n) => `translate(${sx(n.x)},${sy(n.y)})`);
     ng.append("circle").attr("r", (n) => Math.max(9, rad(n.passes))).attr("fill", "var(--surface)").attr("stroke", "var(--s1)").attr("stroke-width", 2.5);
@@ -112,7 +112,7 @@
     const x = d3.scaleLinear().domain([0, d3.max(rows, (d) => d.own + d.oppHalf)]).nice().range([m.l, W - m.r]);
     node.replaceChildren();
     const svg = d3.select(node).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H)
-      .attr("role", "img").attr("aria-label", "Opponents bypassed per 90 by player");
+      .attr("role", "img").attr("aria-label", "Opponents taken out per 90 by player");
     svg.append("g").attr("class", "grid").attr("transform", `translate(0,${H - m.b})`)
       .call(d3.axisBottom(x).ticks(narrow ? 4 : 8).tickSize(-(H - m.t - m.b)).tickFormat(""));
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 4 : 8).tickSizeOuter(0));
@@ -129,7 +129,7 @@
       .attr("font-size", 12.5).attr("fill", "var(--ink)").text((d) => (narrow ? surname(d.n) : d.n));
     g.append("rect").attr("x", 0).attr("y", -(rh - bar) / 2).attr("width", W).attr("height", rh).attr("fill", "transparent")
       .on("pointermove", (e, d) => Viz.showTip(e.clientX, e.clientY, d.n, `${fmt.n0(d.m)} minutes · ${d.passes.toFixed(1)} completed passes per 90`, [
-        { value: d.own.toFixed(1), label: "bypassed per 90 from his own half", key: "var(--s1)" },
+        { value: d.own.toFixed(1), label: "taken out per 90 from his own half", key: "var(--s1)" },
         { value: d.oppHalf.toFixed(1), label: "from the opponent's half", key: "var(--s2)" }]))
       .on("pointerleave", Viz.hideTip);
   }));
@@ -175,7 +175,7 @@
         .attr("x1", (b) => sx(b[1])).attr("y1", (b) => sy(b[2])).attr("x2", (b) => sx(b[3])).attr("y2", (b) => sy(b[4]))
         .attr("stroke", "transparent").attr("stroke-width", 10)
         .on("pointermove", (e, b) => Viz.showTip(e.clientX, e.clientY, name, null, [
-          { value: String(b[5]), label: "opponents bypassed" },
+          { value: String(b[5]), label: "opponents taken out" },
           { value: `${Math.round(Math.hypot(b[3] - b[1], b[4] - b[2]) * 0.9144)} m`, label: "pass length" }]))
         .on("pointerleave", Viz.hideTip);
     }

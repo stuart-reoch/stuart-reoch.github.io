@@ -190,7 +190,7 @@
       if (P.ySkill) rows.push({ value: d.py + "%", label: "chance he's an above-average finisher" });
       rows.push({ value: d.a.toFixed(1), label: `years old · ${fmt.n0(d.m)} minutes` });
       if (d.sh != null) rows.push({ value: String(d.sh), label: `non-penalty shots · ${Math.round(d.ot)}% on target` });
-      rows.push(isFin(P) ? { value: d.s ? "Shortlisted" : "Not shortlisted", label: "(profile view)" }
+      rows.push(isFin(P) ? { value: d.s ? "Shortlisted" : "Not shortlisted", label: "(Profile view)" }
         : { value: d.s ? "Shortlisted" : `Weaker metric: ${fmt.ord(Math.min(d.px, d.py))} pct`, label: "" });
       const sd = shotData(d);
       let extra = null;
@@ -307,18 +307,18 @@
           : `The chance he finishes better than his league's average, from accuracy and placement shrunk by how much of` +
             ` them carries over from one season to the next.`) +
           ` Finishing barely carries over (see below), so these estimates stay close to average and nobody is shortlisted on` +
-          ` them: highlighted players are the shortlist from the profile view, shown here for context.`);
+          ` them. The highlighted players are the shortlist from the Profile view, shown here for context.`);
     document.getElementById("zone-key").className = P.ySkill ? "range-key" : P.yAbs ? "line-key" : "zone-key";
     document.getElementById("zone-legend").textContent = P.ySkill
       ? "80% range of his finishing skill"
       : P.yAbs ? `Lines: the cluster's ${data.threshold}th percentile for npxG, and 50% (as likely below average as above)`
       : `Both metrics at or above the cluster's ${data.threshold}th percentile`;
     document.getElementById("short-legend").textContent = fin
-      ? "Shortlisted under-23 (from the profile view)"
+      ? "Shortlisted under-23 (from the Profile view)"
       : `Shortlisted under-23 (both metrics at or above the ${data.threshold}th percentile)`;
     document.getElementById("short-sub").textContent = fin
-      ? `The profile-view shortlist (players with ${data.minShots}+ shots), with finishing context, in the same order. Select a row to find the player on the chart.`
-      : "Every cluster, sorted by the weaker of the two percentiles, so balanced profiles rise to the top. Select a row to find the player on the chart.";
+      ? `The same shortlist as the Profile view (players with ${data.minShots}+ shots), in the same order, with finishing context. Click a row to find him on the chart.`
+      : "Every cluster, sorted by the weaker of the two percentiles so balanced profiles come first. Click a row to find him on the chart.";
 
     list.replaceChildren(...P.players.slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) => {
       const o = document.createElement("option"); o.value = label(d); return o;

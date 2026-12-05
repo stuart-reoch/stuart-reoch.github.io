@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
   <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page">
 
@@ -24,23 +25,25 @@
       <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
     </ul>
   </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
 <main>
   <div class="wrap">
     <div class="crumbs"><a href="../index.html#projects">Projects</a> / Space between the lines</div>
-    <div class="page-hero">
+    <div class="page-hero" data-reveal>
       <div class="eyebrow">Project 2 · StatsBomb 360 open data · Euro 2024 and World Cup 2022</div>
-      <h1>Depay, Pedri and Musiala got on the ball between the lines most often. Mac Allister and De Bruyne found the most space there.</h1>
+      <p class="question"><span class="num">02</span>Who finds space between the lines?</p>
+      <h1>Depay, Pedri and Musiala got the ball there most often. <mark class="hl">Mac Allister and De Bruyne found the most room.</mark></h1>
       <p class="lead">Event data tells you a player received the ball. StatsBomb's 360 freeze frames also show where every visible
-        opponent stood at that moment, which separates a reception between the opposition's midfield and defence, with room to
-        turn, from one with a defender on his back. (Most often: players with 500+ minutes. Most space: players with 30+ receptions
-        between the lines.)</p>
-      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">View the code on GitHub</a></p>
+        opponent was standing at that moment, so you can tell a reception between midfield and defence with time to turn from one
+        with a defender on his back. I classified every reception at both tournaments. (Most often: players with 500+ minutes. Most
+        room: players with 30+ receptions between the lines.)</p>
+      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">See the code on GitHub</a></p>
       <div class="stats">
         <div class="stat"><b id="s-matches">115</b><span>matches</span></div>
         <div class="stat"><b id="s-rec">101,658</b><span>completed receptions</span></div>
-        <div class="stat"><b id="s-bl">6,045</b><span>between the lines</span></div>
+        <div class="stat"><b id="s-bl">6,045</b><span>of them between the lines</span></div>
         <div class="stat"><b id="s-players">187</b><span>players with 270+ minutes in midfield or attack</span></div>
       </div>
     </div>
@@ -48,7 +51,7 @@
 
   <section>
     <div class="wrap">
-      <h2>How a reception is classified</h2>
+      <h2>How a reception gets classified</h2>
       <p class="sub">One real freeze frame, drawn exactly as StatsBomb recorded it.</p>
       <div class="chart-card two-col">
         <div>
@@ -65,10 +68,10 @@
         </div>
         <div>
           <ul class="facts" id="ex-facts"></ul>
-          <div class="callout">A reception counts as <b>between the lines</b> when, among the visible outfield opponents, at least
-            <b id="r-behind">4</b> are behind the receiver and <b id="r-ahead">3 to 6</b> are still goal-side, the receiver is inside
-            the width of those goal-side opponents, and the ball is received between his own third and the opponent's box.
-            It is <b>in space</b> when the nearest opponent is at least <b id="r-space">5</b> metres away.</div>
+          <div class="callout">A reception counts as <b>between the lines</b> when, of the visible outfield opponents, at least
+            <b id="r-behind">4</b> are behind the receiver and <b id="r-ahead">3 to 6</b> are still goal-side. He also has to be
+            inside the width of those goal-side opponents, and somewhere between his own third and the opponent's box.
+            It's <b>in space</b> when the nearest opponent is at least <b id="r-space">5</b> metres away.</div>
         </div>
       </div>
     </div>
@@ -76,8 +79,8 @@
 
   <section>
     <div class="wrap">
-      <h2>Volume against space</h2>
-      <p class="sub">How often each player received between the lines, and how much room he had when he did. Select a player to see where his receptions were.</p>
+      <h2>How often, and with how much room</h2>
+      <p class="sub">How often each player got the ball between the lines, and how much room he had when he did. Pick a player to see where his receptions were.</p>
       <div class="chart-card">
         <div class="controls">
           <div><span class="control-label">Role</span><span id="role-seg"></span></div>
@@ -89,15 +92,15 @@
         </div>
         <div class="viz" id="scatter"></div>
         <ul class="legend" id="scatter-legend"></ul>
-        <p class="note">Dot size = number of receptions between the lines. Players with fewer than 10 are left off the chart, because
-          their share in space is mostly noise, but they're in the table below; faded dots have 10 to 19. Lines mark the medians of
-          all 187 players.</p>
+        <p class="note">Dot size is the number of receptions between the lines. Players with fewer than 10 aren't on the chart,
+          because their share in space is mostly noise, but you'll find them in the table. Faded dots have 10 to 19. The lines are
+          the medians of all 187 players.</p>
       </div>
 
       <div class="chart-card two-col">
         <div>
           <h3 id="map-title">Where he received it</h3>
-          <p class="sub">Every reception between the lines, his team attacking left to right.</p>
+          <p class="sub">Every reception between the lines, with his team attacking left to right.</p>
           <div class="viz" id="map"></div>
           <ul class="legend">
             <li><span class="dot" style="background:var(--s2)"></span>In space (nearest opponent 5m+ away)</li>
@@ -110,59 +113,78 @@
 
       <div class="chart-card">
         <h3>Table view</h3>
-        <p class="sub">Every player in the current role filter, sorted by receptions between the lines per 90. Select a row to show his map.</p>
+        <p class="sub">Everyone in the current role filter, sorted by receptions between the lines per 90. Click a row to see his map.</p>
         <div id="table"></div>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap prose">
-      <h2>What I'd recommend</h2>
-      <div class="callout">When recruiting a No. 10 or an interior midfielder, screen on both numbers, not just volume. Plenty of players
-        get on the ball between the lines; far fewer have time when they do. Depay received there more often than anyone but had 5m
-        of space only 9% of the time, while Mac Allister and De Bruyne found it 36% of the time. That second number points to
-        movement and timing, the rarer skill and the one worth paying for. For coaching staff, the same pair of numbers works as a
-        match KPI: count your receptions between the lines, and how many came with room to turn.</div>
+    <div class="wrap prose" data-reveal>
+      <h2>So what?</h2>
+      <div class="tell">
+        <span class="label">What I'd tell a club</span>
+        <p>When you recruit a No. 10 or an interior midfielder, look at both numbers. Plenty of players get on the ball between the
+          lines, and far fewer have time when they do. Depay received there more often than anyone but had 5m of space only 9% of
+          the time. Mac Allister and De Bruyne had it 36% of the time.</p>
+        <p>That second number comes from movement and timing. It's the rarer skill, and the one worth paying for.</p>
+        <p>Coaches can use the same pair as a match KPI: how many receptions you had between the lines, and how many of them came
+          with room to turn.</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap prose">
-      <h2>Method and caveats</h2>
-      <h3>Data</h3>
-      <p>All 115 matches of Euro 2024 and the 2022 World Cup from StatsBomb's open data: events, lineups and 360 freeze frames.
-        Every completed ball receipt is matched with its freeze frame, which has a frame for about 91% of them. Distances are in
-        StatsBomb's 120 x 80 yard pitch units, converted to metres.</p>
+    <div class="wrap prose" data-reveal>
+      <h2>How I did it</h2>
+      <h3>The data</h3>
+      <p>All 115 matches from Euro 2024 and the 2022 World Cup in StatsBomb's open data: events, lineups and 360 freeze frames.
+        I match every completed ball receipt with its freeze frame, and about 91% of them have one. Distances start in StatsBomb's
+        120 x 80 yard pitch units and are converted to metres.</p>
       <h3>Definitions</h3>
       <ul>
-        <li><b>Behind and goal-side:</b> visible outfield opponents nearer the receiver's own goal, or nearer the goal he attacks.
-          Goalkeepers are left out of the line counts.</li>
-        <li><b>Between the lines:</b> at least four opponents taken out (the front line and some of the midfield) with three to six
-          still goal-side (the back line, perhaps a screening midfielder), inside the width of those goal-side opponents so wide
-          receptions on the touchline don't count, and between the receiver's own third and the opponent's box.</li>
-        <li><b>In space:</b> nearest visible opponent at least 5m away. <b>Moved forward:</b> in the same spell on the ball, a carry or
-          completed pass that gained 10m+ towards goal, or a shot.</li>
+        <li><b>Behind and goal-side:</b> visible outfield opponents nearer the receiver's own goal, or nearer the goal he's
+          attacking. Goalkeepers don't count towards the lines.</li>
+        <li><b>Between the lines:</b> at least four opponents taken out (the front line and some of the midfield) with three to
+          six still goal-side (the back line, maybe a screening midfielder). The receiver has to be inside the width of those
+          goal-side opponents, so touchline receptions don't count, and between his own third and the opponent's box.</li>
+        <li><b>In space:</b> the nearest visible opponent is at least 5m away. <b>Moved forward:</b> in the same spell on the
+          ball, a carry or completed pass that gained 10m+ towards goal, or a shot.</li>
         <li><b>Minutes</b> come from StatsBomb lineups, period by period, and only count time in midfield or attacking positions.</li>
       </ul>
-      <h3>What to keep in mind</h3>
+      <h3>Worth keeping in mind</h3>
       <ul>
-        <li><b>Freeze frames show what the broadcast camera saw.</b> Opponents off screen can't be counted, so frames with fewer than
-          eight visible outfield opponents are not judged at all.</li>
-        <li><b>About 6% of freeze frames are stored mirrored</b> relative to their event (the ball at one end, the players at the
-          other). I detect these from the position of the player on the ball and flip them back before measuring anything.</li>
-        <li><b>Tournament samples are small:</b> many players have three or four matches. This is a way of seeing a skill, not a
-          verdict on a player.</li>
-        <li><b>No possession adjustment.</b> Receptions between the lines barely track team possession (correlation
-          <span id="r-corr">0.17</span>), so scaling them by possession would over-reward players from low-possession sides.</li>
+        <li><b>Freeze frames show what the broadcast camera saw.</b> Opponents off screen can't be counted, so I don't judge
+          frames with fewer than eight visible outfield opponents at all.</li>
+        <li><b>About 6% of freeze frames are stored mirrored</b> relative to their event, with the ball at one end and the players
+          at the other. I spot these from the position of the player on the ball and flip them back before measuring anything.</li>
+        <li><b>Tournament samples are small.</b> Many players have three or four matches, so treat this as a way of seeing a
+          skill. It isn't a verdict on anyone.</li>
+        <li><b>There's no possession adjustment.</b> Receptions between the lines barely track team possession (correlation
+          <span id="r-corr">0.17</span>), so scaling by possession would over-reward players from low-possession sides.</li>
       </ul>
-      <h3>Code</h3>
-      <p>Everything here can be rebuilt from public data. Analysis in Python (pandas, NumPy):
-        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sb_space.py" rel="noopener">sb_space.py</a>
-        and the StatsBomb loader
+      <h3>The code</h3>
+      <p>You can rebuild all of this from public data. The analysis is Python (pandas, NumPy) in
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sb_space.py" rel="noopener">sb_space.py</a>,
+        with the StatsBomb loader in
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/statsbomb.py" rel="noopener">statsbomb.py</a>.
-        Charts in D3: <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/space.js" rel="noopener">space.js</a>.
-        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">How to run it</a>.</p>
+        The charts are D3 in <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/space.js" rel="noopener">space.js</a>.
+        <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">Here's how to run it</a>.</p>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <a class="next-card" href="leverkusen-build-up.html" data-reveal>
+        <div>
+          <p class="kicker">Up next · Project 3</p>
+          <h2>How did Leverkusen pass through the press?</h2>
+          <p class="big"><b>711<small>vs</small>378</b><span>opponents taken out per match, Leverkusen against their opponents</span></p>
+          <span class="btn primary">See the build-up <span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+        <img src="../img/p3-leverkusen-network.png" alt="" loading="lazy">
+      </a>
+      <p class="next-contact">Want to talk about midfielders, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
     </div>
   </section>
 </main>
@@ -177,5 +199,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="../assets/viz.js"></script>
 <script src="../assets/space.js"></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
