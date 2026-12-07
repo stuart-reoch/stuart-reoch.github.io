@@ -18,6 +18,12 @@
   const teamName = (id) => (D.table.find((t) => t.id === +id) || {}).n || id;
   const shortTeam = (n) => n.replace("Los Angeles FC", "LAFC").replace("Los Angeles Galaxy", "LA Galaxy").replace(/ FC$| SC$|^FC /, "");
   const dateFmt = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const GAMES = D.games || [];
+  const gameLabel = (g) => `${dateFmt(g.d)} · ${g.h ? "vs" : "at"} ${g.o.replace(/ FC$| SC$/, "")} ${g.gf}–${g.ga}${g.po ? " (playoffs)" : ""}`;
+  function fillGames(sel) {
+    [[-1, `All ${GAMES.length} matches`]].concat(GAMES.map((g, i) => [i, gameLabel(g)]))
+      .forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); });
+  }
 
   // ---------------------------------------------------------------- headline numbers
   const cfSlot = D.slots.find((s) => s.pos === "CF");
@@ -168,18 +174,27 @@
   });
 
   // ---------------------------------------------------------------- 5. chain explorer
-  const C = D.chains, chainState = { origin: "all", player: -1, show: "goals", focus: null };
+  const C = D.chains, chainState = { game: -1, origin: "all", player: -1, show: "goals", focus: null };
   const pName = (i) => C.players[i];
   const involved = (c, p) => c.s.some((s) => s[5] === p);
   Viz.segmented(document.getElementById("origin-seg"), [["all", "All"]].concat(D.origins.labels.map((l) => [l, l.replace("Won in ", "")])),
     "all", (v) => { chainState.origin = v; chainState.focus = null; drawChains(); }, "How the chain started");
-  Viz.segmented(document.getElementById("show-seg"), [["goals", "Goals"], ["big", "xG 0.2+"], ["all", "All"]], "goals",
+  const showSeg = Viz.segmented(document.getElementById("show-seg"), [["goals", "Goals"], ["big", "xG 0.2+"], ["all", "All"]], "goals",
     (v) => { chainState.show = v; chainState.focus = null; drawChains(); }, "Which chains");
   const psel = document.getElementById("player-select");
   const counts = C.players.map((_, i) => C.list.filter((c) => involved(c, i)).length);
   [[-1, "Everyone"]].concat(C.players.map((n, i) => [i, n]).filter(([i]) => counts[i] >= 5).sort((a, b) => counts[b[0]] - counts[a[0]]))
     .forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = v < 0 ? t : `${t} (${counts[v]})`; psel.appendChild(o); });
   psel.addEventListener("change", () => { chainState.player = +psel.value; chainState.focus = null; drawChains(); });
+  const gsel = document.getElementById("chain-game");
+  if (gsel) {
+    fillGames(gsel);
+    gsel.addEventListener("change", () => {
+      chainState.game = +gsel.value; chainState.focus = null;
+      if (chainState.game >= 0 && chainState.show !== "all") { chainState.show = "all"; showSeg.set("all"); }   // one match: show every chain
+      drawChains();
+    });
+  }
   const chainNode = document.getElementById("chains");
   const ACT = { p: "pass", c: "carry", s: "shot", w: "wins the ball" };
   function showSteps(c) {
@@ -201,7 +216,8 @@
     }));
   }
   function filtered() {
-    return C.list.filter((c) => (chainState.origin === "all" || c.origin === chainState.origin)
+    return C.list.filter((c) => (chainState.game < 0 || c.m === chainState.game)
+      && (chainState.origin === "all" || c.origin === chainState.origin)
       && (chainState.player < 0 || involved(c, chainState.player))
       && (chainState.show === "all" || (chainState.show === "goals" ? c.g > 0 : c.xg >= 0.2)));
   }
@@ -214,7 +230,9 @@
         .attr("role", "img").attr("aria-label", "Houston's xG chains drawn on a pitch, attacking left to right");
       Viz.pitchM(svg, sx, sy);
       const list = filtered().slice().sort((a, b) => a.xg - b.xg);
-      setText("chain-count", `${list.length} chain${list.length === 1 ? "" : "s"}, ${d3.sum(list, (c) => c.xg).toFixed(1)} xG, ${d3.sum(list, (c) => c.g)} goals. Houston attack left to right.`);
+      const g = GAMES[chainState.game];
+      setText("chain-count", (g ? `${gameLabel(g)}: ` : "") + `${list.length} chain${list.length === 1 ? "" : "s"}, ` +
+        `${d3.sum(list, (c) => c.xg).toFixed(g ? 2 : 1)} xG, ${d3.sum(list, (c) => c.g)} goal${d3.sum(list, (c) => c.g) === 1 ? "" : "s"}. Houston attack left to right.`);
       const faint = list.length > 120 ? 0.16 : list.length > 40 ? 0.3 : 0.55;
       const layer = svg.append("g");
       const drawOne = (g, c, strong) => {
@@ -453,17 +471,24 @@
   if (CM && smNode) {
     document.getElementById("shotmap-legend").replaceChildren(...SVC_GROUPS.map(([lab, c]) => {
       const li = Viz.el("li"); const dot = Viz.el("span", "dot"); dot.style.background = c; li.append(dot, document.createTextNode(lab)); return li; }));
-    Viz.responsive(smNode, (W) => {
+    const ssel = document.getElementById("shot-game");
+    let shotGame = -1, drawShots = () => {};
+    if (ssel) { fillGames(ssel); ssel.addEventListener("change", () => { shotGame = +ssel.value; drawShots(); }); }
+    Viz.responsive(smNode, (W) => { drawShots = () => {
       const { svg, sx, sy, k } = halfPitch(smNode, W);
       const groupOf = (i) => SVC_GROUPS.find((g) => g[2].includes(i));
-      const shots = CM.shots.slice().sort((a, b) => b[2] - a[2]);
+      const shots = CM.shots.filter((d) => shotGame < 0 || d[6] === shotGame).sort((a, b) => b[2] - a[2]);
+      const g = GAMES[shotGame];
+      setText("shot-count", (g ? `${gameLabel(g)}: ` : "") + `${shots.length} non-penalty shots, ${d3.sum(shots, (d) => d[2]).toFixed(g ? 2 : 1)} xG, ` +
+        `${d3.sum(shots, (d) => d[4])} goal${d3.sum(shots, (d) => d[4]) === 1 ? "" : "s"}.`);
       hover(svg.append("g").selectAll("circle").data(shots).join("circle")
         .attr("cx", (d) => sx(d[0])).attr("cy", (d) => sy(d[1])).attr("r", (d) => shotR(d[2], k))
         .attr("fill", (d) => groupOf(d[3])[1]).attr("fill-opacity", 0.75)
         .attr("stroke", (d) => (d[4] ? "var(--ink)" : "var(--surface)")).attr("stroke-width", (d) => (d[4] ? 2 : 0.8)),
         (e, d) => Viz.showTip(e.clientX, e.clientY, d[4] ? "Goal" : "Shot", D.chanceMap.services[d[3]].label,
-          [{ value: d[2].toFixed(2), label: "xG" }, { value: d[5] ? "Centre forward" : "Another position", label: "taken by" }]));
-    });
+          [{ value: d[2].toFixed(2), label: "xG" }, { value: d[5] ? "Centre forward" : "Another position", label: "taken by" }]
+            .concat(shotGame < 0 && GAMES[d[6]] ? [{ value: "", label: gameLabel(GAMES[d[6]]) }] : [])));
+    }; drawShots(); });
     const svc = Object.fromEntries(CM.services.map((r) => [r.label, r]));
     const goalmouth = CM.zones.find((z) => z.label === "Goalmouth");
     const facts = [

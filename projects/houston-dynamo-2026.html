@@ -105,8 +105,10 @@
         <div>
           <h3>Every chain, drawn</h3>
           <p class="sub">Solid lines are passes, dashed lines are carries, and the dot at the end of each chain is the shot, sized
-            by its xG (orange if it went in). Filter the chains, then hover a shot to follow the move that led to it.</p>
+            by its xG (orange if it went in). Filter the chains or pick a single match, then hover a shot to follow the move
+            that led to it.</p>
           <div class="controls">
+            <div><label class="control-label" for="chain-game">Match</label><select id="chain-game"></select></div>
             <div><span class="control-label">Started</span><span id="origin-seg"></span></div>
             <div><label class="control-label" for="player-select">Involving</label><select id="player-select"></select></div>
             <div><span class="control-label">Show</span><span id="show-seg"></span></div>
@@ -152,9 +154,12 @@
       <div class="chart-card two-col">
         <div>
           <h3>Every Houston shot</h3>
-          <p class="sub">Coloured by how it was set up, sized by xG, with goals ringed. Houston attack left to right.</p>
+          <p class="sub">Coloured by how it was set up, sized by xG, with goals ringed. Houston attack left to right. Pick a match
+            to see just that game.</p>
+          <div class="controls"><div><label class="control-label" for="shot-game">Match</label><select id="shot-game"></select></div></div>
           <div class="viz" id="shotmap"></div>
           <ul class="legend" id="shotmap-legend"></ul>
+          <p class="note" id="shot-count"></p>
         </div>
         <ul class="facts" id="system-facts"></ul>
       </div>
