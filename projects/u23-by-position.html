@@ -34,7 +34,7 @@
     <a class="back" href="../index.html#projects">All work</a>
     <div class="page-hero">
       <p class="question">Which under-23s are worth a scout's time?</p>
-      <h1><span id="h-short">94</span> under-23s reach the 70th percentile on both of their position's key numbers</h1>
+      <h1><span id="h-short">98</span> under-23s reach the 70th percentile on both of their position's key numbers</h1>
       <p class="lead">Each position gets the two numbers that matter most for it, and every percentile is taken against leagues
         that play a similar way. So a USL League One full back is measured against full backs in leagues like his, rather than
         against MLS. Pick a position and a league cluster, then hover any dot or search for a name. Forwards and wingers also get
@@ -43,8 +43,8 @@
       <div class="stats">
         <div class="stat"><b id="s-leagues">16</b><span>leagues, current season</span></div>
         <div class="stat"><b id="s-clusters">3</b><span>league-style clusters</span></div>
-        <div class="stat"><b id="s-qual">3,566</b><span>qualifying players</span></div>
-        <div class="stat"><b id="s-short">94</b><span>shortlisted under-23s</span></div>
+        <div class="stat"><b id="s-qual">3,611</b><span>qualifying players</span></div>
+        <div class="stat"><b id="s-short">98</b><span>shortlisted under-23s</span></div>
       </div>
     </div>
   </div>
@@ -104,25 +104,24 @@
   <section id="finishing">
     <div class="wrap"><div class="prose">
       <h2>Is finishing a skill?</h2>
-      <p>I took the <span id="rep-n">828</span> players with at least <span id="rep-min">20</span> non-penalty shots in both
+      <p>I took the <span id="rep-n">864</span> players with at least <span id="rep-min">20</span> non-penalty shots in both
         of the last two seasons (median <span id="rep-med">38</span> a season) and correlated each part of their shooting from
         one season to the next. Zero means last season tells you nothing about this one. One means it tells you everything.</p>
       <div id="repeat-table"></div>
       <p class="muted">Correlation between seasons, with a 90% interval from resampling players.</p>
       <p>Getting good chances is a real, stable trait (<span id="rep-sel">0.69</span>). Players who get them keep getting them.
-        Finishing on top of those chances isn't (<span id="rep-fin">−0.00</span>). Placement shows a faint signal, and only for
-        players who shoot a lot (<span id="rep-plc40">0.12</span> at 40+ shots a season).</p>
+        Finishing on top of those chances isn't (<span id="rep-fin">−0.00</span>). Placement shows a hint of a signal among players who shoot a lot (<span id="rep-plc40">0.10</span> at 40+ shots a season), but not a clear one.</p>
       <p>The usual approach, estimating skill within a single season, also soaks up role, team-mates and form, and here it
         overstated finishing about fourfold. Its estimates predicted the next season with a slope of
         <span id="rep-slope">0.24</span>, where 1 would be right. Of the <span id="rep-likely">136</span> players it rated
         "likely above-average" last season, <span id="rep-hit">59%</span> were above average again, against
         <span id="rep-others">51%</span> of everyone else.</p>
       <p>So I now shrink the skill estimates by what carries over between seasons. On that basis, half of what you see is real
-        after about <span id="k-sel">10</span> shots for shot selection, about <span id="k-plc">1,100</span> for placement and
-        about <span id="k-acc">11,000</span> for accuracy. Finishing overall shows no carry-over I can measure. A striker takes
+        after about <span id="k-sel">10</span> shots for shot selection, about <span id="k-plc">710</span> for placement and
+        about <span id="k-acc">2,100</span> for accuracy. Finishing overall shows no carry-over I can measure. A striker takes
         40 to 80 non-penalty shots a season, which is why nobody is shortlisted on finishing and forwards are judged on getting
         chances instead.</p>
-      <p>One curiosity: keeper &amp; luck carries over a little (0.08). That hints that post-shot xG misses part of what a
+      <p>One curiosity: keeper &amp; luck carries over a little (0.06). That hints that post-shot xG misses part of what a
         finisher does, shot power for example, but it's far too small to scout on.</p>
     </div></div>
   </section>
@@ -162,7 +161,7 @@
       <ul>
         <li><b>Where goals were won or lost:</b> goals compared with an average shooter taking the same number of shots, split
           four ways that add up exactly. <i>Shot selection</i> is the quality of his chances. <i>Accuracy</i> is hitting the target
-          more or less often than expected for those chances (from a model fitted on all 112,000 shots). <i>Placement</i> is
+          more or less often than expected for those chances (from a model fitted on all 118,000 shots). <i>Placement</i> is
           where his on-target shots went, and <i>keeper &amp; luck</i> is goals minus post-shot xG. The tooltip shows this for the
           current season as it happened.</li>
         <li><b>Finishing skill:</b> accuracy and placement only, since shot selection is already in npxG and keeper &amp; luck is
