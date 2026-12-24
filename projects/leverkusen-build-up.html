@@ -10,34 +10,34 @@
   <meta property="og:description" content="Opponents taken out of the game by every Leverkusen pass in their unbeaten Bundesliga season, from StatsBomb 360 data.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page">
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Stuart Reoch</a>
-    <ul>
-      <li><a href="../index.html#projects">Work</a></li>
-      <li class="hide-sm"><a href="../index.html#about">About</a></li>
-      <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
-    </ul>
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
   </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
-    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Leverkusen through the press</div>
-    <div class="page-hero" data-reveal>
-      <div class="eyebrow">Project 3 · StatsBomb 360 open data · Bundesliga 2023/24</div>
-      <p class="question"><span class="num">03</span>How did Leverkusen pass through the press?</p>
-      <h1>Unbeaten Leverkusen took <mark class="hl"><span id="h-lev">711</span> opponents out of the game</mark> a match with their passes, nearly twice as many as the teams they played</h1>
+    <a class="back" href="../index.html#projects">All work</a>
+    <div class="page-hero">
+      <p class="question">How did Leverkusen pass through the press?</p>
+      <h1>Unbeaten Leverkusen took <span id="h-lev">711</span> opponents out of the game a match with their passes, nearly twice as many as the teams they played</h1>
       <p class="lead">Pass for pass, they were no more incisive than their opponents. The difference was how much of the ball they
         had, and that they kept playing forward through teams with it. Xhaka in midfield and the back three were the engine.</p>
-      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">See the code on GitHub</a></p>
+      <p class="source">StatsBomb 360 open data, Bundesliga 2023/24</p>
       <div class="stats">
         <div class="stat"><b id="s-byp">711 vs 378</b><span>opponents taken out per match, Leverkusen against their opponents</span></div>
         <div class="stat"><b id="s-three">121 vs 65</b><span>passes per match that took out 3+ opponents</span></div>
@@ -46,6 +46,20 @@
       </div>
     </div>
   </div>
+
+  <section id="advice">
+    <div class="wrap">
+      <div class="advice">
+      <h2>What I'd tell a club</h2>
+      <p>Judge a possession side's build-up by how many opponents it takes out per match. How ambitious single passes look tells
+        you much less: Leverkusen were no more incisive per pass than their opponents. They just kept the ball and kept breaking
+        lines with it.</p>
+      <p>If you want to play this way, recruit for the first pass. That means centre backs and a deep midfielder who can take
+        players out from their own half. Tapsoba, Tah and Xhaka each took out 40+ opponents per 90 from there, and passes out to
+        the right wing-back were among the most incisive in the team.</p>
+      </div>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -109,24 +123,10 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>So what?</h2>
-      <div class="tell">
-        <span class="label">What I'd tell a club</span>
-        <p>Judge a possession side's build-up by how many opponents it takes out per match. How ambitious single passes look tells
-          you much less: Leverkusen were no more incisive per pass than their opponents. They just kept the ball and kept breaking
-          lines with it.</p>
-        <p>If you want to play this way, recruit for the first pass. That means centre backs and a deep midfielder who can take
-          players out from their own half. Tapsoba, Tah and Xhaka each took out 40+ opponents per 90 from there, and passes out to
-          the right wing-back were among the most incisive in the team.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>How I did it</h2>
+  <section id="method">
+    <div class="wrap">
+      <details class="method prose">
+        <summary>Method, definitions and limits</summary>
       <h3>Opponents taken out</h3>
       <p>For every completed open-play pass with a 360 freeze frame, I count the visible outfield opponents standing between the
         passer and where the pass ended, in the direction of attack. It's a freeze-frame take on "packing": a pass that takes five
@@ -155,21 +155,16 @@
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/statsbomb.py" rel="noopener">statsbomb.py</a>.
         The charts are D3 in <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/leverkusen.js" rel="noopener">leverkusen.js</a>.
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">Here's how to run it</a>.</p>
+      </details>
     </div>
   </section>
 
   <section class="next">
     <div class="wrap">
-      <a class="next-card" href="anatomy-of-a-press.html" data-reveal>
-        <div>
-          <p class="kicker">Up next · Project 4</p>
-          <h2>What actually makes a press win the ball?</h2>
-          <p class="big"><b>37%<small>vs</small>26%</b><span>of presses won it back when they started in the final third, against the team's own half</span></p>
-          <span class="btn primary">Replay the press <span class="arrow" aria-hidden="true">→</span></span>
-        </div>
-        <img src="../img/p4-press-zones.png" alt="" loading="lazy">
+      <a class="next-card" href="anatomy-of-a-press.html">
+        <img src="../img/press.svg" width="720" height="480" alt="" loading="lazy">
+        <div><p class="src">Next project</p><h2>What actually makes a press win the ball?</h2></div>
       </a>
-      <p class="next-contact">Want to talk about build-up play, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
     </div>
   </section>
 </main>
@@ -177,7 +172,7 @@
 <footer>
   <div class="wrap">
     Data: StatsBomb open data. Free for research and analysis under the StatsBomb open-data licence.
-    <div class="credit"><img src="../img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22"><a href="../index.html">Back to all projects</a></div>
+    <img src="../img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22">
   </div>
 </footer>
 

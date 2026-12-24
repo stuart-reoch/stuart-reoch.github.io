@@ -16,6 +16,9 @@
     view: views[hash.get("view")] ? hash.get("view") : "profile",
     selected: null,
   };
+  // a link from the homepage pitch names the player: open his cluster with him selected
+  const linked = hash.get("player") && byKey[state.pos].players.find((d) => String(d.id) === hash.get("player"));
+  if (linked) { state.selected = linked; state.cluster = linked.k; }
   const current = () => (views[state.view] && views[state.view][state.pos]) || byKey[state.pos];
 
   // ---- headline numbers from the data, so they stay right after each refresh
@@ -351,4 +354,5 @@
     redraw();
   }
   update();
+  if (linked) document.getElementById("controls").scrollIntoView();
 })();

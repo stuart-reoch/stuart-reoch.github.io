@@ -4,256 +4,132 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stuart Reoch | Football scout and analyst</title>
-  <meta name="description" content="First Team Scout at Phoenix Rising FC who builds his own recruitment models. Interactive projects on Impect event data, StatsBomb 360 and SkillCorner tracking.">
+  <meta name="description" content="First Team Scout at Phoenix Rising FC who builds his own recruitment models. Interactive projects on event, 360 and tracking data.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://stuart-reoch.github.io/">
   <meta property="og:title" content="Stuart Reoch | Football scout and analyst">
-  <meta property="og:description" content="First Team Scout at Phoenix Rising FC. Five interactive projects on event, 360 and tracking data.">
+  <meta property="og:description" content="First Team Scout at Phoenix Rising FC. Interactive projects on event, 360 and tracking data.">
   <meta property="og:image" content="https://stuart-reoch.github.io/img/p4-press-zones.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="home">
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Stuart Reoch</a>
-    <ul>
-      <li><a href="#projects">Work</a></li>
-      <li class="hide-sm"><a href="#about">About</a></li>
-      <li><a class="nav-cta" href="#contact">Get in touch</a></li>
-    </ul>
+    <a class="brand" href="#main">Stuart Reoch</a>
+    <nav aria-label="Main">
+      <a href="#projects">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
-<main id="top">
+<main id="main">
   <section class="hero">
     <div class="wrap hero-grid">
-      <div class="hero-copy" data-reveal>
-        <p class="status"><span class="pulse" aria-hidden="true"></span><span><b>Open to new roles</b> · USA and UK</span></p>
-        <h1>I'm a football scout who <mark class="hl">builds his own models.</mark></h1>
-        <p class="lead">I watch players for <b>Phoenix Rising FC</b>, and my models decide who I watch first. This season they screened
-          <b>3,566 players</b> across 16 leagues and flagged <b>94 under&#8209;23s</b> worth an evening of video.</p>
+      <div>
+        <h1>I'm a football scout who builds his own models.</h1>
+        <p class="lead">I'm First Team Scout at Phoenix Rising FC. Data helps me decide who to watch. Video decides who I recommend.</p>
         <div class="btns">
-          <a class="btn primary" href="projects/u23-by-position.html">Open the shortlist <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="#projects">See all five projects</a>
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
         </div>
+        <p class="avail">Open to scouting and analysis roles in the USA and UK</p>
       </div>
-      <figure class="hero-pitch" data-reveal style="--d: .12s">
+      <figure class="hero-pitch">
         <div class="pitch-card">
-          <canvas id="pitch" role="img" aria-label="A pitch with a dot for every qualifying player this season, grouped by position. The shortlisted under-23s are highlighted in orange."></canvas>
+          <canvas id="pitch" role="img" aria-label="A pitch with a dot for every player screened this season, placed by position. Shortlisted under-23s are orange."></canvas>
           <div class="pitch-tip" id="pitch-tip" hidden></div>
         </div>
-        <figcaption>
-          <span><i class="key grey"></i><b id="hp-total">3,566</b> qualifying players</span>
-          <span><i class="key orange"></i><b id="hp-short">94</b> shortlisted under-23s</span>
-          <span class="hint"><span>Hover</span>&nbsp;an orange dot</span>
-        </figcaption>
+        <figcaption>This season I've screened <span data-n="total">3,566</span> players in <span data-n="leagues">16</span> leagues.
+          The <span data-n="short">94</span> in orange are shortlisted under&#8209;23s. Select one to see who he is.</figcaption>
       </figure>
     </div>
   </section>
 
-  <div class="strip">
-    <div class="wrap">
-      <ul>
-        <li><b>Phoenix Rising FC</b>First Team Scout</li>
-        <li><b>LCS</b>AI Solutions Lead</li>
-        <li><b>Amazon</b>BI Engineer, nearly 4 years</li>
-        <li><b>1st place</b>Global AI Hackathon</li>
-        <li><b>The FA</b>Talent ID Level 1</li>
-      </ul>
-    </div>
-  </div>
-
   <section id="projects">
     <div class="wrap">
-      <header class="section-head" data-reveal>
-        <p class="kicker">Selected work</p>
-        <h2>Five football questions, answered with <mark class="hl">data you can play with</mark></h2>
-        <p class="sub">Hover, filter, search and replay. The three open-data projects come with their code, so you can check my working.</p>
-      </header>
+      <h2>Selected work</h2>
 
-      <article class="project" data-reveal>
-        <a class="shot" href="projects/u23-by-position.html" tabindex="-1"><img src="img/p1-u23-shortlists.png" alt="Scatter of xT per 90 against tackles won per 90 for right backs in one league cluster, with shortlisted under-23s highlighted in the zone where both metrics are at or above the 70th percentile" loading="lazy"></a>
-        <div class="body">
-          <p class="meta"><span class="num">01</span><span>Impect event data · 16 leagues · all eight outfield positions</span></p>
-          <h3><a href="projects/u23-by-position.html">Which under-23s are worth a scout's time?</a></h3>
-          <p class="big"><b>94</b><span>under-23s out of 3,566 qualifying players clear the bar for their position</span></p>
-          <p>Each position gets the two numbers that matter most for it, and every percentile is taken against leagues that play a
-            similar style. A USL League One full back gets compared with full backs in leagues like his, not with MLS.</p>
-          <p class="spoiler"><b>Also inside:</b> is finishing a skill? I followed 828 players with 20+ shots in both seasons.
-            Beating your xG one year told me nothing about the next (r&nbsp;≈&nbsp;0), while getting good chances carried straight over (r&nbsp;=&nbsp;0.69).</p>
-          <p class="advice"><span class="label">What I'd tell a club</span>Start the video work with shortlisted players from your
-            own league's cluster. And for strikers, pay for the chances they get, not for a hot finishing season.</p>
-          <details class="how">
-            <summary>How it works</summary>
-            <p>I cluster the 16 leagues by how they play and how strong they are (PPDA, directness, passing volume, squad strength),
-              then rank every player inside his cluster. Players need 40% of their team's minutes in the position. Under-23s have to
-              reach the 70th percentile on both of their position's metrics, and the shortlist is sorted by the weaker one, so
-              balanced profiles come first.</p>
-            <p>For forwards and wingers, 112,000 non-penalty shots are split into shot selection, accuracy, placement and keeper
-              &amp; luck, then tested season to season.</p>
-          </details>
-          <p class="actions"><a class="btn primary" href="projects/u23-by-position.html">Play with the shortlist <span class="arrow" aria-hidden="true">→</span></a></p>
+      <a class="feature" href="projects/houston-dynamo-2026.html">
+        <img src="img/houston.svg" width="720" height="480" alt="Passing moves that led to Houston Dynamo goals, drawn on a pitch">
+        <div>
+          <p class="src">Season review, MLS 2026</p>
+          <h3>What do Houston Dynamo need to fix?</h3>
+          <p>They finished 10th on points and 23rd on expected points. The review traces the gap to the striker position and a passive
+            press, then names the players who would fit.</p>
+          <span class="go">Read the review</span>
         </div>
-      </article>
+      </a>
 
-      <article class="project" data-reveal>
-        <a class="shot" href="projects/space-between-the-lines.html" tabindex="-1"><img src="img/p2-space-between-lines.png" alt="Scatter of receptions between the lines per 90 against share received in space for midfielders and forwards at Euro 2024 and the 2022 World Cup" loading="lazy"></a>
-        <div class="body">
-          <p class="meta"><span class="num">02</span><span>StatsBomb 360 · Euro 2024 and World Cup 2022</span></p>
-          <h3><a href="projects/space-between-the-lines.html">Who finds space between the lines?</a></h3>
-          <p class="big"><b>36%<small>vs</small>9%</b><span>of receptions between the lines came with 5m+ of space: Mac Allister and De Bruyne against Depay</span></p>
-          <p>Event data tells you a player received the ball. 360 freeze frames show where every visible opponent was when he did,
-            so I used them to classify 101,658 receptions from 115 matches.</p>
-          <p class="advice"><span class="label">What I'd tell a club</span>When you recruit a No. 10, screen on space as well as
-            volume. Plenty of players get the ball between the lines. Far fewer get it with room to turn.</p>
-          <details class="how">
-            <summary>How it works</summary>
-            <p>A reception counts as between the lines when at least four opponents are behind the receiver and three to six are
-              still goal-side, inside the width of those defenders. "In space" means the nearest opponent is 5m or more away.
-              Frames with too few visible opponents aren't judged, and mirrored frames are found and corrected first.</p>
-          </details>
-          <p class="actions">
-            <a class="btn primary" href="projects/space-between-the-lines.html">Explore the receptions <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn ghost small" href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sb_space.py" rel="noopener">Code</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="project" data-reveal>
-        <a class="shot" href="projects/leverkusen-build-up.html" tabindex="-1"><img src="img/p3-leverkusen-network.png" alt="Leverkusen 2023/24 pass network by position on a pitch, lines coloured by opponents bypassed per pass" loading="lazy"></a>
-        <div class="body">
-          <p class="meta"><span class="num">03</span><span>StatsBomb 360 · Bundesliga 2023/24</span></p>
-          <h3><a href="projects/leverkusen-build-up.html">How did Leverkusen pass through the press?</a></h3>
-          <p class="big"><b>711<small>vs</small>378</b><span>opponents taken out per match, Leverkusen against their opponents. Per pass it was level.</span></p>
-          <p>The unbeaten champions, measured by how many opponents each pass took out of the game, from the freeze frame at the
-            moment of the pass. 31 matches with 360 data, both teams.</p>
-          <p class="advice"><span class="label">What I'd tell a club</span>Judge a possession side's build-up per match, not per
-            pass. For that game model, recruit centre backs and a deep midfielder who break lines from their own half. Tapsoba, Tah
-            and Xhaka each took out 40+ opponents per 90 from there.</p>
-          <details class="how">
-            <summary>How it works</summary>
-            <p>Opponents taken out by every completed open-play pass (1.37 per pass for Leverkusen, 1.35 for their opponents), plus a
-              pass network by position and a map of every line-breaking pass from their own half. The difference was volume and
-              persistence, led by Xhaka and the back three.</p>
-          </details>
-          <p class="actions">
-            <a class="btn primary" href="projects/leverkusen-build-up.html">See the build-up <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn ghost small" href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sb_leverkusen.py" rel="noopener">Code</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="project" data-reveal>
-        <a class="shot" href="projects/anatomy-of-a-press.html" tabindex="-1"><img src="img/p4-press-zones.png" alt="Pitch split into four zones showing the share of pressing chains that won the ball back, from 14% in a team's own third to 37% in the final third, with every chain's starting point as a dot" loading="lazy"></a>
-        <div class="body">
-          <p class="meta"><span class="num">04</span><span>SkillCorner tracking · A-League 2024/25</span></p>
-          <h3><a href="projects/anatomy-of-a-press.html">What actually makes a press win the ball?</a></h3>
-          <p class="big"><b>37%<small>vs</small>26%</b><span>of presses won it back when they started in the final third, against the team's own half</span></p>
-          <p>Broadcast tracking from 20 A-League matches: 1,567 pressing chains, where each one started, who joined in and whether
-            it worked. One of them is replayed frame by frame.</p>
-          <p class="advice"><span class="label">What I'd tell a club</span>Press high or hold your shape. Set the triggers in the
-            opponent's half and coach the first two pressers. Adding a fifth barely changes the odds.</p>
-          <details class="how">
-            <summary>How it works</summary>
-            <p>A pressing chain is two or more opposition possessions pressed within four seconds. Regain rates are split by starting
-              zone, players involved and defensive block, and team volume is normalised by the opponent's build-up phases. Across 13
-              teams, how high a team pressed tracked its regain rate (r = 0.76) far more closely than how often it pressed.</p>
-          </details>
-          <p class="actions">
-            <a class="btn primary" href="projects/anatomy-of-a-press.html">Replay the press <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn ghost small" href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/sc_press.py" rel="noopener">Code</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="project" data-reveal>
-        <a class="shot" href="projects/houston-dynamo-2026.html" tabindex="-1"><img src="img/p5-houston-chains.png" alt="Every move that led to a Houston Dynamo goal in 2026 drawn on a pitch: passes and carries in blue, the shots as orange dots sized by their xG" loading="lazy"></a>
-        <div class="body">
-          <p class="meta"><span class="num">05</span><span>Impect event data · MLS 2026 · a full season review</span></p>
-          <h3><a href="projects/houston-dynamo-2026.html">What do Houston Dynamo need to fix?</a></h3>
-          <p class="big"><b>10th<small>vs</small>23rd</b><span>Houston's place in the table, against their place on expected points</span></p>
-          <p>A whole season taken apart: results against the chances, how they play next to the other 29 MLS teams, every move
-            that ended in a shot, the pass network, and what each position produced compared with the rest of the league.</p>
-          <p class="spoiler"><b>The short version:</b> the striker slot produced the fewest expected goals in MLS, and with one of
-            the league's most passive presses, almost nothing came from winning the ball in midfield.</p>
-          <p class="advice"><span class="label">What I'd tell the club</span>Sign a striker who gets into scoring positions,
-            rebuild left back, plan for life after Héctor Herrera, and press more in midfield. The review names the players I'd
-            look at for each.</p>
-          <details class="how">
-            <summary>How it works</summary>
-            <p>Expected points come from the xG of every shot in every match. Production by position adds up everything a team got
-              from each position, per 90 minutes, and ranks it against the other 29 teams. xG chains follow every possession that
-              ended in a shot. Targets come from 16 leagues, ranked inside league clusters as in the under-23 project.</p>
-          </details>
-          <p class="actions"><a class="btn primary" href="projects/houston-dynamo-2026.html">Read the review <span class="arrow" aria-hidden="true">→</span></a></p>
-        </div>
-      </article>
+      <div class="cards">
+        <a class="card" href="projects/u23-by-position.html">
+          <img src="img/shortlist.svg" width="720" height="480" alt="Scatter of players with shortlisted under-23s in the top corner" loading="lazy">
+          <p class="src">Recruitment, 16 leagues</p>
+          <h3>Which under-23s are worth a scout's time?</h3>
+          <p><span data-n="short">94</span> of <span data-n="total">3,566</span> players make the shortlist, each judged against leagues that play a similar way.</p>
+        </a>
+        <a class="card" href="projects/space-between-the-lines.html">
+          <img src="img/space.svg" width="720" height="480" alt="A freeze frame of Kevin De Bruyne receiving between the lines" loading="lazy">
+          <p class="src">Player analysis, Euro 2024 and World Cup 2022</p>
+          <h3>Who finds space between the lines?</h3>
+          <p>Depay got the ball there most often, but in space only 9% of the time. Mac Allister and De Bruyne managed 36%.</p>
+        </a>
+        <a class="card" href="projects/leverkusen-build-up.html">
+          <img src="img/leverkusen.svg" width="720" height="480" alt="Bayer Leverkusen's pass network by position" loading="lazy">
+          <p class="src">Team analysis, Bundesliga 2023/24</p>
+          <h3>How did Leverkusen pass through the press?</h3>
+          <p>Their passes took out 711 opponents a match, against 378 for the teams they faced. Per pass, it was level.</p>
+        </a>
+        <a class="card" href="projects/anatomy-of-a-press.html">
+          <img src="img/press.svg" width="720" height="480" alt="Where pressing chains started, with the ones that won the ball in orange" loading="lazy">
+          <p class="src">Tactical analysis, A-League 2024/25</p>
+          <h3>What actually makes a press win the ball?</h3>
+          <p>37% of presses that start in the final third win it back, against 26% in a team's own half. Extra pressers barely help.</p>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section id="about" class="about">
+  <section id="about">
     <div class="wrap about-grid">
-      <div class="about-copy" data-reveal>
-        <p class="kicker">About</p>
-        <h2>The scouting report on me</h2>
-        <p class="first">I've been First Team Scout at Phoenix Rising FC since April 2025. Day to day that means video: players across
-          global markets on Wyscout, how they'd fit our game model, and a report that ends with a clear call.</p>
-        <p>The rest is data. I built the club's recruitment analytics on Impect event data across 16 leagues, so every player is
-          judged against the style and strength of the league he plays in. When event data runs out of answers, I use StatsBomb 360
-          freeze frames and SkillCorner tracking: the space a player gets the ball in, how many opponents a pass takes out, where a
-          press actually wins it back.</p>
-        <p>Away from football, I spent nearly four years at Amazon as a Business Intelligence Engineer. I built forecasting models
-          with XGBoost and LightGBM that made capacity predictions 24% more accurate, and AI agents that spotted trends in
-          operational data and sent the daily report to Slack. That agent work won 1st place at a Global AI Hackathon. I'm now AI
-          Solutions Lead at LCS, where I built the AI function from scratch.</p>
-      </div>
-      <aside class="report" data-reveal style="--d: .1s" aria-label="Scouting report">
-        <div class="report-head">
-          <span class="report-tag">Scouting report</span>
-          <span class="report-name">Stuart Reoch</span>
-          <span class="report-role">Scout and analyst</span>
-        </div>
-        <dl>
-          <dt>Club</dt><dd>Phoenix Rising FC, First Team Scout</dd>
-          <dt>Also</dt><dd>LCS, AI Solutions Lead</dd>
-          <dt>Formerly</dt><dd>Amazon, Business Intelligence Engineer</dd>
-          <dt>Data</dt><dd>Impect, StatsBomb 360, SkillCorner, Wyscout</dd>
-          <dt>Toolkit</dt><dd>Python, SQL, XGBoost, LightGBM, Snowflake, AWS, LLM agents</dd>
-          <dt>Badges</dt><dd>FA Talent Identification Level 1</dd>
-          <dt>Work permit</dt><dd>USA and UK</dd>
+      <h2>About</h2>
+      <div class="about-copy">
+        <p>I've been First Team Scout at Phoenix Rising FC since April 2025. I watch players across global markets on Wyscout, judge how
+          they'd fit our game model, and write reports that end with a clear recommendation.</p>
+        <p>I also built the club's recruitment analytics, so every player is judged against the style and strength of the league he plays
+          in. I check the data before I trust it, and I say when a sample is too small to call.</p>
+        <p>Away from football, I spent nearly four years at Amazon as a Business Intelligence Engineer, where my forecasting models made
+          capacity predictions 24% more accurate and my AI agent work won 1st place at a Global AI Hackathon. I'm now also AI Solutions
+          Lead at LCS, where I built the AI function from scratch.</p>
+        <dl class="cv">
+          <dt>Now</dt><dd>First Team Scout, Phoenix Rising FC<br>AI Solutions Lead, LCS</dd>
+          <dt>Before</dt><dd>Business Intelligence Engineer, Amazon</dd>
+          <dt>Football data</dt><dd>Impect, StatsBomb 360, SkillCorner tracking, Wyscout</dd>
+          <dt>Technical</dt><dd>Python, SQL, machine learning, LLM agents, Snowflake, AWS</dd>
+          <dt>Certified</dt><dd>FA Talent Identification Level 1</dd>
+          <dt>Right to work</dt><dd>USA and UK</dd>
         </dl>
-        <h3>Strengths</h3>
-        <ul class="strengths">
-          <li>Watches the players he flags. The data builds the list and the video makes the call.</li>
-          <li>Ends every analysis with a decision, written in football language. Every <a href="#projects">project above</a> has one.</li>
-          <li>Checks the data before trusting it. Caught withdrawn matches inflating per-90 numbers in a provider's feed, and
-            <a href="projects/space-between-the-lines.html">StatsBomb freeze frames stored back to front</a>.</li>
-          <li>Automates the dull parts, so the shortlist refreshes itself and scouts get more time for video.</li>
-        </ul>
-        <p class="verdict"><span class="label">Would suit</span>A recruitment department that wants the shortlist and the video report coming from the same desk.</p>
-        <span class="stamp" aria-hidden="true">Sign</span>
-      </aside>
+      </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
-    <div class="wrap" data-reveal>
-      <p class="kicker">Contact</p>
-      <h2>Hiring a scout who codes? Let's talk.</h2>
-      <p class="sub">I'm open to scouting, recruitment analyst and data science roles, and eligible to work in the USA and the UK.
-        Shortlists, player reports, opposition analysis, dashboards, automated watch lists: ask me about any of them.</p>
-      <div class="btns">
-        <a class="btn primary" href="mailto:stuart.reoch34@gmail.com">stuart.reoch34@gmail.com</a>
-        <button class="btn" type="button" data-copy="stuart.reoch34@gmail.com">Copy email</button>
-        <a class="btn" href="https://www.linkedin.com/in/stuartreoch">LinkedIn</a>
-        <a class="btn" href="https://github.com/stuart-reoch">GitHub</a>
+    <div class="wrap about-grid">
+      <h2>Contact</h2>
+      <div>
+        <p class="lead">I'm open to scouting, recruitment analysis and data science roles. If you'd like to talk about a role, a player or
+          any of the work here, email me.</p>
+        <p class="mail"><a href="mailto:stuart.reoch34@gmail.com">stuart.reoch34@gmail.com</a>
+          <button class="btn small" type="button" data-copy="stuart.reoch34@gmail.com">Copy</button></p>
+        <p class="links"><a href="https://www.linkedin.com/in/stuartreoch">LinkedIn</a><a href="https://github.com/stuart-reoch">GitHub</a></p>
       </div>
     </div>
   </section>
@@ -261,9 +137,10 @@
 
 <footer>
   <div class="wrap">
-    Project 1 uses event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>; the underlying raw data is not published.
-    Projects 2 and 3 use StatsBomb open data, and project 4 uses <a href="https://github.com/SkillCorner/opendata" rel="noopener">SkillCorner open data</a>.
-    <div class="credit"><img src="img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22"><span>© 2026 Stuart Reoch</span></div>
+    <p>Event data for the Houston and under-23 projects is provided by <a href="https://www.impect.com" rel="noopener">Impect</a>, and the raw data isn't published.
+      The other projects use StatsBomb and <a href="https://github.com/SkillCorner/opendata" rel="noopener">SkillCorner</a> open data, with
+      <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">code on GitHub</a>.</p>
+    <img src="img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22">
   </div>
 </footer>
 

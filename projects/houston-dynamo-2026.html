@@ -10,35 +10,36 @@
   <meta property="og:description" content="10th on points, 23rd on expected points: Houston Dynamo's 2026 season in event data, and who I'd look at to fix it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body class="page">
+<body class="page has-toc">
+
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Stuart Reoch</a>
-    <ul>
-      <li><a href="../index.html#projects">Work</a></li>
-      <li class="hide-sm"><a href="../index.html#about">About</a></li>
-      <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
-    </ul>
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
   </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
-    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Houston Dynamo 2026</div>
-    <div class="page-hero" data-reveal>
-      <div class="eyebrow">Project 5 · Impect event data · MLS 2026 · <span id="updated">updated 5 Dec 2026</span></div>
-      <p class="question"><span class="num">05</span>What do Houston Dynamo need to fix?</p>
-      <h1>Houston finished <span id="h-pos">10th</span>. <mark class="hl">Their chances said <span id="h-xpos">23rd</span>.</mark></h1>
+    <a class="back" href="../index.html#projects">All work</a>
+    <div class="page-hero">
+      <p class="question">What do Houston Dynamo need to fix?</p>
+      <h1>Houston finished <span id="h-pos">10th</span>.<br>Their chances said <span id="h-xpos">23rd</span>.</h1>
       <p class="lead">MLS's fourth-best defence and goalkeeping that saved more than the shots were worth carried a team whose attack
         created less than almost anyone's. The striker slot produced the fewest expected goals in the league, open play ranked
         28th, and with one of the most passive presses in MLS, almost nothing came from winning the ball in midfield. Here's the
         season in data, and the players I'd look at to fix it.</p>
+      <p class="source">Impect event data, MLS 2026, <span id="updated">updated 5 Dec 2026</span></p>
       <div class="stats">
         <div class="stat"><b id="s-pts">51</b><span id="s-pts-l">points, 10th of 30</span></div>
         <div class="stat"><b id="s-xpts">41.9</b><span id="s-xpts-l">expected points, 23rd</span></div>
@@ -48,7 +49,44 @@
     </div>
   </div>
 
-  <section>
+  <nav class="toc" aria-label="On this page"><div class="wrap">
+    <a href="#advice">Summary</a>
+    <a href="#results-s">Results</a>
+    <a href="#style-s">Style</a>
+    <a href="#chances">Chances</a>
+    <a href="#create">Creation</a>
+    <a href="#passing">Passing</a>
+    <a href="#positions">Positions</a>
+    <a href="#striker">Striker fit</a>
+    <a href="#targets-s">Targets</a>
+    <a href="#method">Method</a>
+  </div></nav>
+
+  <section id="advice">
+    <div class="wrap">
+      <div class="advice points">
+      <h2>What I'd tell Houston</h2>
+      <p><b>Sign a striker who finishes Houston's moves.</b> The striker slot produced the fewest expected goals per 90 in
+        MLS, and almost nothing came from the goalmouth. Houston's best route is forward passes out of midfield, so the striker
+        should be someone who gets on the end of them, attacks set pieces and links with the left side, not a target man for
+        crosses Houston rarely play. Getting chances carries over from one season to the next and finishing on top of them
+        doesn't (see my <a href="u23-by-position.html#finishing">finishing test</a>), so pay for the chances. The fit shortlist below
+          names the strikers who do it, and which of them did it last season too.</p>
+      <p><b>Rebuild left back.</b> It ranked 23rd for threat and 29th for tackles won. Enzo-Noël Dodé, 19, scores at the top
+        of both and fits the U22 Initiative age bracket. Jamar Ricketts is the in-league option.</p>
+      <p><b>Plan for life after Héctor Herrera.</b> At 36 he's still one of MLS's best passing midfielders, but Houston's
+        midfield won the ball less often than almost anyone's. Yannick Bright and Rafael Bustamante win it and keep it.</p>
+      <p><b>Press in midfield.</b> Possessions won in the middle third produced fewer expected goals for Houston than for any
+        other MLS team. Across the league, teams that press more get more from midfield regains, even allowing for squad
+        strength. That one is for the coaching staff.</p>
+      <p><b>Plan for the table to tighten.</b> Houston took 9 more points than their chances were worth, one of the biggest
+        gaps in MLS. Results that far ahead of the chances rarely last, so I'd plan as if the team's real level was nearer 42
+        points than 51.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="results-s">
     <div class="wrap">
       <h2>Ahead of their chances</h2>
       <p class="sub">Points against expected points for all 30 MLS teams in the regular season. Expected points come from the xG
@@ -74,7 +112,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="style-s">
     <div class="wrap">
       <h2>How they play</h2>
       <p class="sub">Where Houston sit among the 30 MLS teams on each part of style. The teams that played most like them were
@@ -88,7 +126,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="chances">
     <div class="wrap">
       <h2>Where the chances came from</h2>
       <p class="sub">Every Houston possession that ended in a shot (an xG chain), grouped by how it started, against the median MLS
@@ -105,7 +143,7 @@
         <div>
           <h3>Every chain, drawn</h3>
           <p class="sub">Solid lines are passes, dashed lines are carries, and the dot at the end of each chain is the shot, sized
-            by its xG (orange if it went in). Filter the chains or pick a single match, then hover a shot to follow the move
+            by its xG (orange if it went in). Filter the chains or pick a single match, then select a shot to follow the move
             that led to it.</p>
           <div class="controls">
             <div><label class="control-label" for="chain-game">Match</label><select id="chain-game"></select></div>
@@ -117,7 +155,7 @@
           <p class="note" id="chain-count"></p>
         </div>
         <div>
-          <h3 id="steps-title">Hover a shot</h3>
+          <h3 id="steps-title">Select a shot</h3>
           <p class="sub" id="steps-sub">The move behind it will appear here, step by step.</p>
           <ol class="facts steps" id="chain-steps" style="list-style:none"></ol>
         </div>
@@ -134,7 +172,7 @@
   </section>
 
 
-  <section>
+  <section id="create">
     <div class="wrap">
       <h2>How Houston create</h2>
       <p class="sub">Every Houston non-penalty shot, by the pass that set it up and where it was taken, against the median MLS
@@ -166,7 +204,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="passing">
     <div class="wrap">
       <h2>How the ball moves</h2>
       <p class="sub">Houston's season pass network by position. Each circle sits at the median spot of that position's passes, and
@@ -197,7 +235,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="positions">
     <div class="wrap">
       <h2>Production by position</h2>
       <p class="sub">Everything Houston got from each position, all players and minutes combined, per 90 minutes there, against
@@ -214,7 +252,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="striker">
     <div class="wrap">
       <h2>A striker who fits</h2>
       <p class="sub" id="fit-intro">Houston's best route is forward passes out of midfield. They lean on set pieces, run their
@@ -254,13 +292,13 @@
     </div>
   </section>
 
-  <section>
+  <section id="targets-s">
     <div class="wrap">
       <h2>Who I'd look at</h2>
       <p class="sub">For every slot where Houston sit in MLS's bottom fifth on at least one number, the players who score best on
         both, ranked inside their league cluster. MLS shares a cluster with <span id="cluster-peers"></span>, so "same level" means
         leagues of similar strength and style. "Step up" players are excellent in a weaker cluster.</p>
-      <div class="callout data-note" data-reveal><b>A note on the data.</b> I only have access to event data for 16 leagues:
+      <div class="callout data-note"><b>A note on the data.</b> I only have access to event data for 16 leagues:
         <span id="league-list">MLS, USL Championship, MLS Next Pro, USL League One and twelve leagues in Europe and South America</span>.
         That covers MLS and several markets MLS clubs buy from, but not all of them. There's no Liga MX, no Brazilian or Argentine
         top flight and no European first division, so these lists are the best options inside the leagues I can see, not the
@@ -285,34 +323,10 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>So what?</h2>
-      <div class="tell">
-        <span class="label">What I'd tell Houston</span>
-        <p><b>Sign a striker who finishes Houston's moves.</b> The striker slot produced the fewest expected goals per 90 in
-          MLS, and almost nothing came from the goalmouth. Houston's best route is forward passes out of midfield, so the striker
-          should be someone who gets on the end of them, attacks set pieces and links with the left side, not a target man for
-          crosses Houston rarely play. Getting chances carries over from one season to the next and finishing on top of them
-          doesn't (see my <a href="u23-by-position.html">finishing test</a>), so pay for the chances. The fit shortlist above
-          names the strikers who do it, and which of them did it last season too.</p>
-        <p><b>Rebuild left back.</b> It ranked 23rd for threat and 29th for tackles won. Enzo-Noël Dodé, 19, scores at the top
-          of both and fits the U22 Initiative age bracket. Jamar Ricketts is the in-league option.</p>
-        <p><b>Plan for life after Héctor Herrera.</b> At 36 he's still one of MLS's best passing midfielders, but Houston's
-          midfield won the ball less often than almost anyone's. Yannick Bright and Rafael Bustamante win it and keep it.</p>
-        <p><b>Press in midfield.</b> Possessions won in the middle third produced fewer expected goals for Houston than for any
-          other MLS team. Across the league, teams that press more get more from midfield regains, even allowing for squad
-          strength. That one is for the coaching staff.</p>
-        <p><b>Plan for the table to tighten.</b> Houston took 9 more points than their chances were worth, one of the biggest
-          gaps in MLS. Results that far ahead of the chances rarely last, so I'd plan as if the team's real level was nearer 42
-          points than 51.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>How I did it</h2>
+  <section id="method">
+    <div class="wrap">
+      <details class="method prose">
+        <summary>Method, definitions and limits</summary>
       <h3>Results</h3>
       <ul>
         <li><b>Expected points:</b> in every regular-season match, each shot is treated as a separate chance of scoring at its
@@ -345,27 +359,22 @@
       </ul>
       <p class="muted">Event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. Only derived values
         (rates, ranks, percentiles and chain geometry) appear here, and the underlying data isn't published.</p>
+      </details>
     </div>
   </section>
 
   <section class="next">
     <div class="wrap">
-      <a class="next-card" href="u23-by-position.html" data-reveal>
-        <div>
-          <p class="kicker">Up next · Project 1</p>
-          <h2>Which under-23s are worth a scout's time?</h2>
-          <p class="big"><b>94</b><span>under-23s out of 3,566 qualifying players clear the bar for their position</span></p>
-          <span class="btn primary">Open the shortlist <span class="arrow" aria-hidden="true">→</span></span>
-        </div>
-        <img src="../img/p1-u23-shortlists.png" alt="" loading="lazy">
+      <a class="next-card" href="u23-by-position.html">
+        <img src="../img/shortlist.svg" width="720" height="480" alt="" loading="lazy">
+        <div><p class="src">Next project</p><h2>Which under-23s are worth a scout's time?</h2></div>
       </a>
-      <p class="next-contact">Want to talk about Houston, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Built by Stuart Reoch with Python (pandas) and D3. Event data provided by Impect. <a href="../index.html">Back to all projects</a></div>
+  <div class="wrap">Built by Stuart Reoch with Python (pandas) and D3. Event data provided by Impect.</div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>

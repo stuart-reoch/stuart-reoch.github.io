@@ -10,35 +10,36 @@
   <meta property="og:description" content="Eight positions, two role-specific metrics each, percentiles within league-style clusters. Hover, filter and search every under-23 in 16 leagues.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page">
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Stuart Reoch</a>
-    <ul>
-      <li><a href="../index.html#projects">Work</a></li>
-      <li class="hide-sm"><a href="../index.html#about">About</a></li>
-      <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
-    </ul>
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
   </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
-    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Under-23 shortlists by position</div>
-    <div class="page-hero" data-reveal>
-      <div class="eyebrow">Project 1 · Impect event data · <span id="updated">updated 30 Nov 2026</span></div>
-      <p class="question"><span class="num">01</span>Which under-23s are worth a scout's time?</p>
-      <h1><mark class="hl"><span id="h-short">94</span> under-23s</mark> reach the 70th percentile on both of their position's key numbers</h1>
+    <a class="back" href="../index.html#projects">All work</a>
+    <div class="page-hero">
+      <p class="question">Which under-23s are worth a scout's time?</p>
+      <h1><span id="h-short">94</span> under-23s reach the 70th percentile on both of their position's key numbers</h1>
       <p class="lead">Each position gets the two numbers that matter most for it, and every percentile is taken against leagues
         that play a similar way. So a USL League One full back is measured against full backs in leagues like his, rather than
         against MLS. Pick a position and a league cluster, then hover any dot or search for a name. Forwards and wingers also get
         finishing views, with a goal-mouth map of every shot and a test of whether finishing is a skill at all.</p>
+      <p class="source">Impect event data, <span id="updated">updated 30 Nov 2026</span></p>
       <div class="stats">
         <div class="stat"><b id="s-leagues">16</b><span>leagues, current season</span></div>
         <div class="stat"><b id="s-clusters">3</b><span>league-style clusters</span></div>
@@ -47,6 +48,21 @@
       </div>
     </div>
   </div>
+
+  <section id="advice">
+    <div class="wrap">
+      <div class="advice">
+      <h2>What I'd tell a club</h2>
+      <p>Treat the shortlist as the players to watch first. It's a filter, and the video decides. Start with names from your own
+        league's cluster, because their numbers came against teams like the ones you play (for a USL Championship club, that's
+        cluster 1). Anyone from another cluster needs a live look before a decision.</p>
+      <p>Check minutes before anything else. A few shortlisted players have fewer than 500 this season, and in a sample that
+        small two good weeks can carry a profile.</p>
+      <p>With strikers, pay for the chances they get. Getting into good positions carries over from one season to the next.
+        Scoring more than those chances were worth doesn't, so a hot finishing season shouldn't push the price up.</p>
+      </div>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -85,25 +101,36 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>So what?</h2>
-      <div class="tell">
-        <span class="label">What I'd tell a club</span>
-        <p>Treat the shortlist as the players to watch first. It's a filter, and the video decides. Start with names from your own
-          league's cluster, because their numbers came against teams like the ones you play (for a USL Championship club, that's
-          cluster 1). Anyone from another cluster needs a live look before a decision.</p>
-        <p>Check minutes before anything else. A few shortlisted players have fewer than 500 this season, and in a sample that
-          small two good weeks can carry a profile.</p>
-        <p>With strikers, pay for the chances they get. Getting into good positions carries over from one season to the next.
-          Scoring more than those chances were worth doesn't, so a hot finishing season shouldn't push the price up.</p>
-      </div>
-    </div>
+  <section id="finishing">
+    <div class="wrap"><div class="prose">
+      <h2>Is finishing a skill?</h2>
+      <p>I took the <span id="rep-n">828</span> players with at least <span id="rep-min">20</span> non-penalty shots in both
+        of the last two seasons (median <span id="rep-med">38</span> a season) and correlated each part of their shooting from
+        one season to the next. Zero means last season tells you nothing about this one. One means it tells you everything.</p>
+      <div id="repeat-table"></div>
+      <p class="muted">Correlation between seasons, with a 90% interval from resampling players.</p>
+      <p>Getting good chances is a real, stable trait (<span id="rep-sel">0.69</span>). Players who get them keep getting them.
+        Finishing on top of those chances isn't (<span id="rep-fin">−0.00</span>). Placement shows a faint signal, and only for
+        players who shoot a lot (<span id="rep-plc40">0.12</span> at 40+ shots a season).</p>
+      <p>The usual approach, estimating skill within a single season, also soaks up role, team-mates and form, and here it
+        overstated finishing about fourfold. Its estimates predicted the next season with a slope of
+        <span id="rep-slope">0.24</span>, where 1 would be right. Of the <span id="rep-likely">136</span> players it rated
+        "likely above-average" last season, <span id="rep-hit">59%</span> were above average again, against
+        <span id="rep-others">51%</span> of everyone else.</p>
+      <p>So I now shrink the skill estimates by what carries over between seasons. On that basis, half of what you see is real
+        after about <span id="k-sel">10</span> shots for shot selection, about <span id="k-plc">1,100</span> for placement and
+        about <span id="k-acc">11,000</span> for accuracy. Finishing overall shows no carry-over I can measure. A striker takes
+        40 to 80 non-penalty shots a season, which is why nobody is shortlisted on finishing and forwards are judged on getting
+        chances instead.</p>
+      <p>One curiosity: keeper &amp; luck carries over a little (0.08). That hints that post-shot xG misses part of what a
+        finisher does, shot power for example, but it's far too small to scout on.</p>
+    </div></div>
   </section>
 
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>How I did it</h2>
+  <section id="method">
+    <div class="wrap">
+      <details class="method prose">
+        <summary>Method, definitions and limits</summary>
       <h3>The two numbers for each position</h3>
       <ul>
         <li><b>Full backs (RB, LB):</b> xT per 90 (threat added by passes, carries and receptions, shots excluded) and tackles won per 90.</li>
@@ -130,7 +157,7 @@
       <p>Forwards and wingers get two extra charts. Both put non-penalty xG per 90 (does he get chances?) against how well he
         finishes them. One shows the <b>chance he's an above-average finisher</b>, the other shows the <b>finishing skill</b>
         estimate itself with an 80% range. They're there for context: the highlighted players are the same shortlist as the Profile
-        view, and the test below explains why. It's all built from every non-penalty shot in the position, using Impect's
+        view, and the finishing test on this page explains why. It's all built from every non-penalty shot in the position, using Impect's
         post-shot xG, which values a shot by where it actually went. Misses and blocked shots count as zero.</p>
       <ul>
         <li><b>Where goals were won or lost:</b> goals compared with an average shooter taking the same number of shots, split
@@ -145,28 +172,6 @@
           average, given that estimate and how uncertain it is.</li>
       </ul>
 
-      <h3>Is finishing a skill?</h3>
-      <p>I took the <span id="rep-n">828</span> players with at least <span id="rep-min">20</span> non-penalty shots in both
-        of the last two seasons (median <span id="rep-med">38</span> a season) and correlated each part of their shooting from
-        one season to the next. Zero means last season tells you nothing about this one. One means it tells you everything.</p>
-      <div id="repeat-table"></div>
-      <p class="muted">Correlation between seasons, with a 90% interval from resampling players.</p>
-      <p>Getting good chances is a real, stable trait (<span id="rep-sel">0.69</span>). Players who get them keep getting them.
-        Finishing on top of those chances isn't (<span id="rep-fin">−0.00</span>). Placement shows a faint signal, and only for
-        players who shoot a lot (<span id="rep-plc40">0.12</span> at 40+ shots a season).</p>
-      <p>The usual approach, estimating skill within a single season, also soaks up role, team-mates and form, and here it
-        overstated finishing about fourfold. Its estimates predicted the next season with a slope of
-        <span id="rep-slope">0.24</span>, where 1 would be right. Of the <span id="rep-likely">136</span> players it rated
-        "likely above-average" last season, <span id="rep-hit">59%</span> were above average again, against
-        <span id="rep-others">51%</span> of everyone else.</p>
-      <p>So I now shrink the skill estimates by what carries over between seasons. On that basis, half of what you see is real
-        after about <span id="k-sel">10</span> shots for shot selection, about <span id="k-plc">1,100</span> for placement and
-        about <span id="k-acc">11,000</span> for accuracy. Finishing overall shows no carry-over I can measure. A striker takes
-        40 to 80 non-penalty shots a season, which is why nobody is shortlisted on finishing and forwards are judged on getting
-        chances instead.</p>
-      <p>One curiosity: keeper &amp; luck carries over a little (0.08). That hints that post-shot xG misses part of what a
-        finisher does, shot power for example, but it's far too small to scout on.</p>
-
       <h3>Worth keeping in mind</h3>
       <ul>
         <li>This is the current season only. The European 26/27 leagues are still early, so their numbers rest on fewer matches.</li>
@@ -175,27 +180,22 @@
       </ul>
       <p class="muted">Event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. Only derived per-90
         values and percentiles appear here, and the underlying data isn't published.</p>
+      </details>
     </div>
   </section>
 
   <section class="next">
     <div class="wrap">
-      <a class="next-card" href="space-between-the-lines.html" data-reveal>
-        <div>
-          <p class="kicker">Up next · Project 2</p>
-          <h2>Who finds space between the lines?</h2>
-          <p class="big"><b>36%<small>vs</small>9%</b><span>of receptions between the lines came with 5m+ of space: Mac Allister and De Bruyne against Depay</span></p>
-          <span class="btn primary">Explore the receptions <span class="arrow" aria-hidden="true">→</span></span>
-        </div>
-        <img src="../img/p2-space-between-lines.png" alt="" loading="lazy">
+      <a class="next-card" href="space-between-the-lines.html">
+        <img src="../img/space.svg" width="720" height="480" alt="" loading="lazy">
+        <div><p class="src">Next project</p><h2>Who finds space between the lines?</h2></div>
       </a>
-      <p class="next-contact">Want to talk about a player on this list, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Built by Stuart Reoch with Python (pandas, scikit-learn) and D3. <a href="../index.html">Back to all projects</a></div>
+  <div class="wrap">Built by Stuart Reoch with Python (pandas, scikit-learn) and D3.</div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>

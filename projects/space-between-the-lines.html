@@ -10,36 +10,36 @@
   <meta property="og:description" content="101,658 receptions from Euro 2024 and the 2022 World Cup, classified with StatsBomb 360 freeze frames.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page">
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Stuart Reoch</a>
-    <ul>
-      <li><a href="../index.html#projects">Work</a></li>
-      <li class="hide-sm"><a href="../index.html#about">About</a></li>
-      <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
-    </ul>
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
   </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
-    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Space between the lines</div>
-    <div class="page-hero" data-reveal>
-      <div class="eyebrow">Project 2 · StatsBomb 360 open data · Euro 2024 and World Cup 2022</div>
-      <p class="question"><span class="num">02</span>Who finds space between the lines?</p>
-      <h1>Depay, Pedri and Musiala got the ball there most often. <mark class="hl">Mac Allister and De Bruyne found the most room.</mark></h1>
+    <a class="back" href="../index.html#projects">All work</a>
+    <div class="page-hero">
+      <p class="question">Who finds space between the lines?</p>
+      <h1>Depay, Pedri and Musiala got the ball there most often. Mac Allister and De Bruyne found the most room.</h1>
       <p class="lead">Event data tells you a player received the ball. StatsBomb's 360 freeze frames also show where every visible
         opponent was standing at that moment, so you can tell a reception between midfield and defence with time to turn from one
         with a defender on his back. I classified every reception at both tournaments. (Most often: players with 500+ minutes. Most
         room: players with 30+ receptions between the lines.)</p>
-      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">See the code on GitHub</a></p>
+      <p class="source">StatsBomb 360 open data, Euro 2024 and World Cup 2022</p>
       <div class="stats">
         <div class="stat"><b id="s-matches">115</b><span>matches</span></div>
         <div class="stat"><b id="s-rec">101,658</b><span>completed receptions</span></div>
@@ -48,6 +48,20 @@
       </div>
     </div>
   </div>
+
+  <section id="advice">
+    <div class="wrap">
+      <div class="advice">
+      <h2>What I'd tell a club</h2>
+      <p>When you recruit a No. 10 or an interior midfielder, look at both numbers. Plenty of players get on the ball between the
+        lines, and far fewer have time when they do. Depay received there more often than anyone but had 5m of space only 9% of
+        the time. Mac Allister and De Bruyne had it 36% of the time.</p>
+      <p>That second number comes from movement and timing. It's the rarer skill, and the one worth paying for.</p>
+      <p>Coaches can use the same pair as a match KPI: how many receptions you had between the lines, and how many of them came
+        with room to turn.</p>
+      </div>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -119,24 +133,10 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>So what?</h2>
-      <div class="tell">
-        <span class="label">What I'd tell a club</span>
-        <p>When you recruit a No. 10 or an interior midfielder, look at both numbers. Plenty of players get on the ball between the
-          lines, and far fewer have time when they do. Depay received there more often than anyone but had 5m of space only 9% of
-          the time. Mac Allister and De Bruyne had it 36% of the time.</p>
-        <p>That second number comes from movement and timing. It's the rarer skill, and the one worth paying for.</p>
-        <p>Coaches can use the same pair as a match KPI: how many receptions you had between the lines, and how many of them came
-          with room to turn.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>How I did it</h2>
+  <section id="method">
+    <div class="wrap">
+      <details class="method prose">
+        <summary>Method, definitions and limits</summary>
       <h3>The data</h3>
       <p>All 115 matches from Euro 2024 and the 2022 World Cup in StatsBomb's open data: events, lineups and 360 freeze frames.
         I match every completed ball receipt with its freeze frame, and about 91% of them have one. Distances start in StatsBomb's
@@ -170,21 +170,16 @@
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/code/opendata/statsbomb.py" rel="noopener">statsbomb.py</a>.
         The charts are D3 in <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/space.js" rel="noopener">space.js</a>.
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">Here's how to run it</a>.</p>
+      </details>
     </div>
   </section>
 
   <section class="next">
     <div class="wrap">
-      <a class="next-card" href="leverkusen-build-up.html" data-reveal>
-        <div>
-          <p class="kicker">Up next · Project 3</p>
-          <h2>How did Leverkusen pass through the press?</h2>
-          <p class="big"><b>711<small>vs</small>378</b><span>opponents taken out per match, Leverkusen against their opponents</span></p>
-          <span class="btn primary">See the build-up <span class="arrow" aria-hidden="true">→</span></span>
-        </div>
-        <img src="../img/p3-leverkusen-network.png" alt="" loading="lazy">
+      <a class="next-card" href="leverkusen-build-up.html">
+        <img src="../img/leverkusen.svg" width="720" height="480" alt="" loading="lazy">
+        <div><p class="src">Next project</p><h2>How did Leverkusen pass through the press?</h2></div>
       </a>
-      <p class="next-contact">Want to talk about midfielders, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
     </div>
   </section>
 </main>
@@ -192,7 +187,7 @@
 <footer>
   <div class="wrap">
     Data: StatsBomb open data. Free for research and analysis under the StatsBomb open-data licence.
-    <div class="credit"><img src="../img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22"><a href="../index.html">Back to all projects</a></div>
+    <img src="../img/statsbomb-logo.png" alt="StatsBomb" width="138" height="22">
   </div>
 </footer>
 

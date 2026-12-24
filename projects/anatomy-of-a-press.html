@@ -10,35 +10,35 @@
   <meta property="og:description" content="1,567 pressing chains from SkillCorner broadcast tracking: where you press matters far more than how often.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page">
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Stuart Reoch</a>
-    <ul>
-      <li><a href="../index.html#projects">Work</a></li>
-      <li class="hide-sm"><a href="../index.html#about">About</a></li>
-      <li><a class="nav-cta" href="../index.html#contact">Get in touch</a></li>
-    </ul>
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
   </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
-    <div class="crumbs"><a href="../index.html#projects">Projects</a> / Anatomy of a press</div>
-    <div class="page-hero" data-reveal>
-      <div class="eyebrow">Project 4 · SkillCorner tracking · A-League 2024/25</div>
-      <p class="question"><span class="num">04</span>What actually makes a press win the ball?</p>
-      <h1><mark class="hl">Where you press</mark> matters far more than how often, or how many players you send</h1>
+    <a class="back" href="../index.html#projects">All work</a>
+    <div class="page-hero">
+      <p class="question">What actually makes a press win the ball?</p>
+      <h1>Where you press matters far more than how often, or how many players you send</h1>
       <p class="lead">SkillCorner's broadcast tracking tags every pressing chain: two or more opposition possessions pressed within
         four seconds of each other. Across 20 A-League matches, presses that started in the final third won the ball back far more
         often than presses from deeper. Throwing extra players at the ball barely changed the odds.</p>
-      <p class="more"><a class="btn" href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">See the code on GitHub</a></p>
+      <p class="source">SkillCorner tracking, A-League 2024/25</p>
       <div class="stats">
         <div class="stat"><b id="s-chains">1,567</b><span>pressing chains in <span id="s-matches">20</span> matches</span></div>
         <div class="stat"><b id="s-regain">32%</b><span>won the ball back (another <span id="s-disrupt">8%</span> knocked it loose)</span></div>
@@ -47,6 +47,20 @@
       </div>
     </div>
   </div>
+
+  <section id="advice">
+    <div class="wrap">
+      <div class="advice">
+      <h2>What I'd tell a club</h2>
+      <p>Press high or hold your shape. Set the pressing triggers in the opponent's half, where more than a third of presses win
+        the ball back. In your own half only about one press in four works, so drop into a compact block there and stop chasing.</p>
+      <p>Sending extra players doesn't change the odds. Spend the coaching time on the timing and distances of the first two or
+        three pressers instead.</p>
+      <p>One caution: better teams may simply get to press higher. Test this against your own matches before you build a game
+        model around it.</p>
+      </div>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -123,24 +137,10 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>So what?</h2>
-      <div class="tell">
-        <span class="label">What I'd tell a club</span>
-        <p>Press high or hold your shape. Set the pressing triggers in the opponent's half, where more than a third of presses win
-          the ball back. In your own half only about one press in four works, so drop into a compact block there and stop chasing.</p>
-        <p>Sending extra players doesn't change the odds. Spend the coaching time on the timing and distances of the first two or
-          three pressers instead.</p>
-        <p>One caution: better teams may simply get to press higher. Test this against your own matches before you build a game
-          model around it.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap prose" data-reveal>
-      <h2>How I did it</h2>
+  <section id="method">
+    <div class="wrap">
+      <details class="method prose">
+        <summary>Method, definitions and limits</summary>
       <h3>SkillCorner's definitions</h3>
       <ul>
         <li><b>On-ball engagement:</b> a defender moving towards the player on the ball to put him under pressure. It's a counter
@@ -172,28 +172,23 @@
         and the charts and replay are D3 in
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/blob/main/assets/press.js" rel="noopener">press.js</a>.
         <a href="https://github.com/stuart-reoch/stuart-reoch.github.io/tree/main/code" rel="noopener">Here's how to run it</a>.</p>
+      </details>
     </div>
   </section>
 
   <section class="next">
     <div class="wrap">
-      <a class="next-card" href="houston-dynamo-2026.html" data-reveal>
-        <div>
-          <p class="kicker">Up next · Project 5</p>
-          <h2>What do Houston Dynamo need to fix?</h2>
-          <p class="big"><b>10th<small>vs</small>23rd</b><span>Houston's place in the table, against their place on expected points</span></p>
-          <span class="btn primary">Read the review <span class="arrow" aria-hidden="true">→</span></span>
-        </div>
-        <img src="../img/p5-houston-chains.png" alt="" loading="lazy">
+      <a class="next-card" href="houston-dynamo-2026.html">
+        <img src="../img/houston.svg" width="720" height="480" alt="" loading="lazy">
+        <div><p class="src">Next project</p><h2>What do Houston Dynamo need to fix?</h2></div>
       </a>
-      <p class="next-contact">Want to talk about pressing, or anything else here? <a href="../index.html#contact">Get in touch</a>.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">Data: <a href="https://github.com/SkillCorner/opendata" rel="noopener">SkillCorner open data</a> (MIT licence), A-League 2024/25.
-    <div class="credit"><a href="../index.html">Back to all projects</a></div>
+    
   </div>
 </footer>
 

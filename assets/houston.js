@@ -177,7 +177,7 @@
   const C = D.chains, chainState = { game: -1, origin: "all", player: -1, show: "goals", focus: null };
   const pName = (i) => C.players[i];
   const involved = (c, p) => c.s.some((s) => s[5] === p);
-  Viz.segmented(document.getElementById("origin-seg"), [["all", "All"]].concat(D.origins.labels.map((l) => [l, l.replace("Won in ", "")])),
+  Viz.segmented(document.getElementById("origin-seg"), [["all", "All"]].concat(D.origins.labels.map((l) => [l, l.replace(/^Won in (.)/, (_, c) => c.toUpperCase())])),
     "all", (v) => { chainState.origin = v; chainState.focus = null; drawChains(); }, "How the chain started");
   const showSeg = Viz.segmented(document.getElementById("show-seg"), [["goals", "Goals"], ["big", "xG 0.2+"], ["all", "All"]], "goals",
     (v) => { chainState.show = v; chainState.focus = null; drawChains(); }, "Which chains");
@@ -199,7 +199,7 @@
   const ACT = { p: "pass", c: "carry", s: "shot", w: "wins the ball" };
   function showSteps(c) {
     const list = document.getElementById("chain-steps");
-    if (!c) { setText("steps-title", "Hover a shot"); setText("steps-sub", "The move behind it will appear here, step by step."); list.replaceChildren(); return; }
+    if (!c) { setText("steps-title", "Select a shot"); setText("steps-sub", "The move behind it will appear here, step by step."); list.replaceChildren(); return; }
     setText("steps-title", `${c.h ? "vs" : "at"} ${c.o}, ${dateFmt(c.d)}`);
     setText("steps-sub", `${c.origin} · ${c.xg.toFixed(2)} xG${c.g ? " · goal" : ""}`);
     const items = [];
