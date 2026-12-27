@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same team, three games | Stuart Reoch</title>
+  <meta name="description" content="Game model and game state analysis for all 30 MLS teams: how each one plays losing, level and winning, where it wins and loses the ball, and what its throw-ins are worth.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Same team, three games">
+  <meta property="og:description" content="How every MLS team plays when it's losing, level and winning, with a trap map and throw-in analysis. Pick a team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page has-toc switchable">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All work</a>
+    <div class="page-hero">
+      <p class="question">Game model and game state, MLS 2026</p>
+      <h1>Same team, three games</h1>
+      <p class="lead">Every team plays one game when it's losing, another when it's level and a third when it's ahead. Pick an MLS
+        club to see whether its plan survives the scoreline, where it wins and loses the ball, and what its throw-ins are worth.</p>
+      <p class="source">Impect event data, <span id="updated">MLS 2026</span></p>
+      <div class="picker">
+        <label for="team">Team</label>
+        <select id="team" autocomplete="off"></select>
+      </div>
+      <p class="load-error" id="load-error" role="alert" hidden></p>
+      <noscript><p>The team picker and charts need JavaScript.</p></noscript>
+      <h2 class="verdict" id="headline" aria-live="polite"></h2>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+
+  <nav class="toc with-pick" aria-label="On this page"><div class="wrap">
+    <div class="toc-links">
+      <a href="#advice">Summary</a>
+      <a href="#state-s">Game state</a>
+      <a href="#trap-s">Trap map</a>
+      <a href="#pressed">Under pressure</a>
+      <a href="#throws-s">Throw-ins</a>
+      <a href="#method">Method</a>
+    </div>
+    <select id="team-bar" aria-label="Team" autocomplete="off" hidden></select>
+  </div></nav>
+
+  <section id="advice">
+    <div class="wrap">
+      <div class="advice points">
+        <h2>What I'd work on with <span data-team></span></h2>
+        <div id="points"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="state-s">
+    <div class="wrap">
+      <h2>How they change with the score</h2>
+      <p class="sub">Each line is an MLS team. Most press less and sit deeper once they're ahead. The question is how much of the plan is
+        left when they do. <span class="mouse">Click any line to switch to that team.</span></p>
+      <div class="chart-card">
+        <div class="controls"><div><span class="control-label">Show</span><span id="state-seg"></span></div></div>
+        <h3 id="state-title"></h3>
+        <p class="sub" id="state-sub"></p>
+        <div class="viz" id="state"></div>
+        <ul class="legend">
+          <li><span class="line" style="background:var(--s2)"></span><span data-team></span></li>
+          <li><span class="line" style="background:var(--ink)"></span>Median MLS team</li>
+          <li><span class="line" style="background:var(--ctx)"></span>Other MLS teams</li>
+        </ul>
+        <p class="note" id="state-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="trap-s">
+    <div class="wrap">
+      <h2>The trap map</h2>
+      <p class="sub">Every time the ball changed hands without a stoppage. See where <span data-team></span> give it away, or where they take
+        it, and which ones turned into a chance within 15 seconds.</p>
+      <div class="chart-card two-col">
+        <div>
+          <div class="controls"><div><span class="control-label">Show</span><span id="trap-seg"></span></div></div>
+          <h3 id="trap-title"></h3>
+          <p class="sub" id="trap-sub"></p>
+          <div class="viz" id="trap"></div>
+          <ul class="legend">
+            <li><span class="bar" style="background:var(--s2);opacity:.45"></span>More than the median MLS team</li>
+            <li><span class="bar" style="background:var(--s1);opacity:.45"></span>Fewer</li>
+            <li><span class="dot" style="background:var(--ink)"></span>Led to a chance, sized by xG</li>
+            <li><span class="dot" style="background:var(--s2)"></span>Led to a goal</li>
+          </ul>
+        </div>
+        <ul class="facts" id="trap-facts"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="pressed">
+    <div class="wrap">
+      <h2>Who to press</h2>
+      <p class="sub">How often each player's time on the ball ends with the opponent winning it live, with and without pressure. The
+        percentile compares players with others in the same position across MLS, so a high number marks a better target than most.</p>
+      <div class="chart-card">
+        <div id="press-table"></div>
+        <p class="note">Players with 150 or more spells on the ball under pressure for this team. <span class="wide">Losses that cost a chance are
+          rare, so one bad moment can carry the xG column.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="throws-s">
+    <div class="wrap">
+      <h2>The forgotten restart</h2>
+      <p class="sub"><span data-team></span> take about <span id="throw-total"></span> throw-ins a match. For every MLS team, it's the most
+        common restart there is. Each line is one throw. "Kept" means they still had the ball 7 seconds later, or had already got a shot away.</p>
+      <div class="chart-card two-col">
+        <div>
+          <div class="controls"><div><span class="control-label">Taken from</span><span id="throw-seg"></span></div></div>
+          <h3 id="throw-title"></h3>
+          <p class="sub" id="throw-sub"></p>
+          <div class="viz" id="throws"></div>
+          <ul class="legend">
+            <li><span class="line" style="background:var(--s1)"></span>Kept</li>
+            <li><span class="line" style="background:var(--s2)"></span>Lost</li>
+          </ul>
+        </div>
+        <ul class="facts" id="throw-facts"></ul>
+      </div>
+      <div class="chart-card">
+        <h3>Which way they throw it</h3>
+        <p class="sub">How often each kind of throw is kept. Across the league, back is safe and up the line is close to a coin toss or worse.</p>
+        <div id="throw-table"></div>
+        <p class="note" id="throw-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <details class="method prose">
+        <summary>Method, definitions and limits</summary>
+      <h3>How the points are chosen</h3>
+      <p>Every team gets the same test. A point appears only when the team ranks near the top or bottom of MLS on the measure behind it, and
+        within each topic the most unusual one wins, after allowing for how well that measure repeats. The wording follows from the numbers,
+        so treat each point as a place to start on video, not a finished plan.</p>
+      <h3>Game state</h3>
+      <p>I rebuilt the score at every moment from the goals in the event data and split each match into time spent losing, level and winning.
+        Only time with equal numbers on the pitch counts, because a team a man down sits deep whatever its plan. Pressing is PPDA: passes the
+        opponent makes in their own 60% of the pitch for every defensive action against them. How high a team defends is the average distance of its
+        tackles, interceptions and fouls from its own goal. xG excludes penalties.</p>
+      <h3>Trap map</h3>
+      <p>A ball counts as lost when the opponent's next possession starts without a stoppage. It's placed where the player who gave it away
+        was standing. Clearances, goal kicks and set-piece deliveries are left out. The chance it led to is the non-penalty xG from
+        that possession within 15 seconds.</p>
+      <h3>Under pressure</h3>
+      <p>Impect scores the pressure on a player from 0 to 100 at every action. A spell on the ball counts as pressed when it reaches 50.</p>
+      <h3>Throw-ins</h3>
+      <p>Back and up the line mean the ball travelled more than 4m towards the thrower's own goal or the opponent's. Anything else is square.</p>
+      <h3>How far to trust it</h3>
+      <ul>
+        <li>I split each team's season into two random halves, 30 times over, and checked whether the halves agreed. Pressing, winning the ball
+          high up and keeping throw-ins repeat well, with full-season reliability of about 0.8 to 0.9, where 1 is perfect. Losses in a team's own third, what a
+          loss costs and the chances a team creates when it's ahead come out nearer 0.4 to 0.6, so hold those more loosely.</li>
+        <li>Points dropped from winning positions didn't repeat between halves at all. They're shown as a fact, and none of the advice
+          rests on them.</li>
+        <li>Player losses under pressure sit at about 0.5. They're a reason to watch someone, not a verdict.</li>
+        <li>Some teams spent little time ahead or behind. The chart says so when that applies.</li>
+        <li>Fast throws are kept more often partly because a fast throw only happens when someone is free. Throwing quicker won't bring the
+          whole gap.</li>
+        <li>Every match counts, playoffs included, except for points dropped, which use the regular season.</li>
+        <li>Event data shows what happened on the ball. It can't show who was out of position off it.</li>
+      </ul>
+      <p class="muted">Event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. Only derived values appear here, and the
+        underlying data isn't published.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <a class="next-card" href="u23-by-position.html">
+        <img src="../img/shortlist.svg" width="720" height="480" alt="" loading="lazy">
+        <div><p class="src">Next project</p><h2>Which under-23s are worth a scout's time?</h2></div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Stuart Reoch with Python (pandas) and D3. Event data provided by Impect.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="../assets/game-model.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
