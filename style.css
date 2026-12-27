@@ -91,6 +91,7 @@ img { max-width: 100%; height: auto; display: block; }
 .feature { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 72px; }
 .feature h3 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 14px; }
 .feature p:not(.src) { margin: 0 0 18px; color: var(--muted); }
+@media (min-width: 761px) { .feature.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } .feature.flip img { order: 2; } }
 .go { font-weight: 600; color: var(--accent); }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 60px 40px; }
 .card .src { margin-top: 18px; }
