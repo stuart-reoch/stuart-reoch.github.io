@@ -10,6 +10,9 @@ so its pipeline isn't published.)
 | [3. Leverkusen: passing through the press](https://stuart-reoch.github.io/projects/leverkusen-build-up.html) | Were Leverkusen's passes more incisive, or just more frequent? | [`sb_leverkusen.py`](opendata/sb_leverkusen.py) |
 | [4. Anatomy of a press](https://stuart-reoch.github.io/projects/anatomy-of-a-press.html) | What makes a press win the ball back? | [`sc_press.py`](opendata/sc_press.py) |
 
+The homepage opening comes from [`sb_goals.py`](opendata/sb_goals.py), which turns the events before six famous goals into
+the ball's path; [`assets/opening.js`](../assets/opening.js) draws it.
+
 Shared pieces: [`statsbomb.py`](opendata/statsbomb.py) loads StatsBomb events, 360 freeze frames and lineups;
 [`download.py`](opendata/download.py) fetches the raw data; [`export.py`](opendata/export.py) builds the JSON each
 page reads. The charts themselves are D3, in the site's [`assets/`](../assets) folder.
@@ -21,7 +24,7 @@ From this `code/` folder:
 ```bash
 pip install -r requirements.txt
 python -m opendata.download            # StatsBomb (~1.6 GB) and SkillCorner (~120 MB) into ./data
-python -m opendata.export out/         # writes space_between_lines.json, leverkusen.json, pressing.json
+python -m opendata.export out/         # writes goals.json, space_between_lines.json, leverkusen.json, pressing.json
 ```
 
 Set `OPEN_DATA_DIR` to keep the data somewhere else. The first export builds cached tables under
@@ -47,7 +50,7 @@ Set `OPEN_DATA_DIR` to keep the data somewhere else. The first export builds cac
 ## Data and credit
 
 - [StatsBomb open data](https://github.com/statsbomb/open-data): Euro 2024, World Cup 2022, Bundesliga 2023/24
-  (Leverkusen). Free for research; credit StatsBomb when publishing.
+  (Leverkusen), and the six matches in the homepage opening. Free for research; credit StatsBomb when publishing.
 - [SkillCorner open data](https://github.com/SkillCorner/opendata): A-League 2024/25 broadcast tracking and dynamic
   events (MIT licence); credit SkillCorner.
 

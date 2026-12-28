@@ -1,6 +1,6 @@
 """Build the JSON files the interactive project pages read.
 
-    python -m opendata.export OUT_DIR [space] [leverkusen] [press] [--refresh]
+    python -m opendata.export OUT_DIR [goals] [space] [leverkusen] [press] [--refresh]
 
 --refresh recomputes the cached StatsBomb tables (receptions take ~3 minutes, Leverkusen ~1).
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import sb_leverkusen as lv, sb_space as sp, sc_press as scp, statsbomb as sb
+from . import sb_goals, sb_leverkusen as lv, sb_space as sp, sc_press as scp, statsbomb as sb
 
 
 def _r(v, nd=3):
@@ -23,6 +23,12 @@ def write(out_dir: Path, name: str, obj) -> None:
     path = out_dir / name
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{path}: {path.stat().st_size / 1024:.0f} KB")
+
+
+# ------------------------------------------------------------ the homepage opening: six goals
+
+def export_goals(out_dir: Path) -> None:
+    write(out_dir, "goals.json", sb_goals.goals())
 
 
 # ------------------------------------------------------------ project 2: space between the lines
@@ -175,7 +181,9 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
         sys.exit(__doc__)
-    out, which, refresh = Path(args[0]), set(args[1:]) or {"space", "leverkusen", "press"}, "--refresh" in sys.argv
+    out, which, refresh = Path(args[0]), set(args[1:]) or {"goals", "space", "leverkusen", "press"}, "--refresh" in sys.argv
+    if "goals" in which:
+        export_goals(out)
     if "space" in which:
         export_space(out, refresh)
     if "leverkusen" in which:
