@@ -89,7 +89,7 @@
           svg.style("cursor", best === me ? null : "pointer");
           Viz.showTip(e.clientX, e.clientY, team.get(+best).n, v.title, ["losing", "level", "winning"].map((t, j) => ({ value: v.f(d.teams[best][j]), label: t })));
         }).on("pointerleave", reset)
-          .on("click", (e) => { if (e.pointerType !== "touch" && best && best !== me) { const id = +best; reset(); show(id); } });
+          .on("click", (e) => { if (!Viz.isTouch() && best && best !== me) { const id = +best; reset(); show(id); } });
       };
       drawState();
     });

@@ -39,7 +39,38 @@
     tip.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
   }
   function hideTip() { tip.style.opacity = 0; }
-  window.addEventListener("scroll", hideTip, { passive: true });
+
+  // ---------- touch: a tap shows what hovering shows ----------
+  // A touch ends with pointerleave, which clears the chart again, so the hover is replayed once the finger lifts.
+  // It stays until the next tap or a scroll. Small dots are hard to hit, so the points around the tap are tried too.
+  let touch = false, held = [], heldAt = 0;
+  const NEARBY = [[0, 0]].concat(...[3, 6, 9, 12, 15].map((r) => d3.range(r * 2).map((i) => [r * Math.cos(i * Math.PI / r), r * Math.sin(i * Math.PI / r)])));   // nearest first, about 3px apart
+  function release() {
+    held.forEach((n) => n.dispatchEvent(new PointerEvent("pointerleave")));
+    held = [];
+    hideTip();
+  }
+  function replayHover(x0, y0) {
+    release();
+    for (const [dx, dy] of NEARBY) {
+      const at = { clientX: x0 + dx, clientY: y0 + dy }, node = document.elementFromPoint(at.clientX, at.clientY);
+      if (!node || !node.closest("svg")) continue;
+      node.dispatchEvent(new PointerEvent("pointermove", { ...at, bubbles: true }));
+      if (tip.style.opacity !== "1") continue;
+      // enter and leave don't bubble, so send them to everything between the shape and its chart
+      for (let n = node; n; n = n.localName === "svg" ? null : n.parentElement) held.push(n);
+      held.forEach((n) => n.dispatchEvent(new PointerEvent("pointerenter", at)));
+      heldAt = window.scrollY;
+      return;
+    }
+  }
+  document.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch"; }, true);
+  document.addEventListener("pointerup", (e) => {
+    if (e.pointerType !== "touch") return;
+    if (e.target.closest("svg")) setTimeout(replayHover, 0, e.clientX, e.clientY); else release();
+  });
+  // a scroll event can arrive late, just after a tap, so a tapped chart only lets go once the page has moved
+  window.addEventListener("scroll", () => { if (!held.length || Math.abs(window.scrollY - heldAt) > 8) release(); }, { passive: true });
 
   // ---------- tokens ----------
   const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -193,5 +224,5 @@
     container.replaceChildren(wrap);
   }
 
-  window.Viz = { showTip, hideTip, token, segmented, responsive, placeLabels, pitch, pitchScales, pitchM, pitchScalesM, fmt, table, el };
+  window.Viz = { showTip, hideTip, isTouch: () => touch, token, segmented, responsive, placeLabels, pitch, pitchScales, pitchM, pitchScalesM, fmt, table, el };
 })();

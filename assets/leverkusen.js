@@ -154,7 +154,7 @@
     document.getElementById("map-title").textContent = `${name}: line-breaking passes from their own half`;
     document.getElementById("map-sub").textContent =
       `${passes.length} completed passes from inside their own half that took out 3+ opponents, ` +
-      `${(d3.mean(passes, (b) => b[5]) || 0).toFixed(1)} on average. Hover a pass for details.`;
+      `${(d3.mean(passes, (b) => b[5]) || 0).toFixed(1)} on average. Hover or tap a pass for details.`;
     const { sx, sy, height } = Viz.pitchScales(W || node.clientWidth, 0, 120);
     const Wd = W || node.clientWidth;
     node.replaceChildren();

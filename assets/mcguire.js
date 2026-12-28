@@ -305,16 +305,4 @@
     { label: "Spell", value: (r) => r.label }, { label: "Striker", value: (r) => r.n }, { label: "Minutes", num: true, value: (r) => fmt.n0(r.min) }, { label: "Goals", num: true, value: (r) => fmt.n0(r.goals) },
     { label: "Above expected", num: true, value: (r) => (r.over == null ? "–" : signed(r.over)) }, { label: "xG per 90", num: true, value: (r) => n2(r.xg) }, { label: "Shots per 90", num: true, value: (r) => n2(r.shots) },
     { label: "Received in box per 90", num: true, value: (r) => n2(r.recbox) }, { label: "Metres past halfway", num: true, value: (r) => n1(r.recx) }, { label: "Progressive carries per 90", num: true, value: (r) => n2(r.prog) }], rows, { selected: (r) => r.me });
-
-  // ================= phones: a tap shows what hovering shows =================
-  let tapped = null;
-  const clear = () => { if (tapped) tapped.dispatchEvent(new PointerEvent("pointerleave")); tapped = null; Viz.hideTip(); };
-  document.addEventListener("click", (e) => {
-    if (e.pointerType !== "touch") return;
-    clear();
-    if (!e.target.closest(".viz svg")) return;
-    tapped = e.target;
-    tapped.dispatchEvent(new PointerEvent("pointermove", { clientX: e.clientX, clientY: e.clientY, bubbles: true }));
-  });
-  window.addEventListener("scroll", () => tapped && clear(), { passive: true });
 })();
