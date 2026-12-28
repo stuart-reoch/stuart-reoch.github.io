@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duncan McGuire | Stuart Reoch</title>
+  <meta name="description" content="Duncan McGuire scored 23 MLS goals in 2023 and 2024, and 7 in 2025 and 2026. This traces the drop to minutes, finishing and chances, and compares him with the strikers he played alongside.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Where did Duncan McGuire's goals go?">
+  <meta property="og:description" content="From 23 goals in two seasons to 7 in the next two. What was luck, what was injury and what was the club.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page has-toc">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Stuart Reoch</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All work</a>
+    <div class="page-hero">
+      <p class="question">Where did Duncan McGuire's goals go?</p>
+      <h1>In 2023 he outscored his chances. In 2026 he hardly gets any.</h1>
+      <p class="lead">As an Orlando City rookie, McGuire scored 13 goals from chances worth about six. Nobody in MLS beat their chances by
+        more. He has scored 17 in the three seasons since. Injuries and a lost place took some of the goals, his finishing came
+        back to normal, and since he joined Houston Dynamo in July the ball has rarely reached him in the box.</p>
+      <p class="source">Impect event data, MLS 2023 to 2026, <span id="updated">updated 27 Dec 2026</span></p>
+      <div class="stats">
+        <div class="stat"><b id="s-over">+7.1</b><span>goals above expected in 2023, the most in MLS</span></div>
+        <div class="stat"><b id="s-since">+2.3</b><span>goals above expected in the three seasons since, combined</span></div>
+        <div class="stat"><b id="s-shots">1.9 to 0.6</b><span>shots per 90, Orlando 2025–26 to Houston</span></div>
+        <div class="stat"><b id="s-box">1.2</b><span id="s-box-l">times per 90 he gets the ball in the box, the lowest of 68 MLS strikers</span></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="On this page"><div class="wrap">
+    <a href="#advice">Summary</a>
+    <a href="#split-s">The drop</a>
+    <a href="#finishing">Finishing</a>
+    <a href="#minutes">Minutes</a>
+    <a href="#chances">Chances</a>
+    <a href="#where">On the ball</a>
+    <a href="#mates-s">Team-mates</a>
+    <a href="#method">Method</a>
+  </div></nav>
+
+  <section id="advice">
+    <div class="wrap">
+      <div class="advice points">
+        <h2>What I'd tell Houston</h2>
+        <p><b>Don't wait for 2023 to come back.</b> Beating your chances by seven goals isn't something strikers repeat. Across
+          his Orlando years he averaged 0.33 expected goals per 90, about the same as a typical MLS striker, and that's the number to plan
+          around.</p>
+        <p><b>Fix the service before judging the striker.</b> All of Houston's strikers are below the MLS average for expected goals. The ones besides
+          McGuire averaged 0.22 per 90, against 0.36 for the ones he played with at Orlando. That gap covers roughly three-quarters of
+          his own drop.</p>
+        <p><b>Get him the ball in the box.</b> He still takes about one shot for every two times he receives it there, not far off his
+          Orlando rate. He's just receiving it there less than half as often.</p>
+        <p><b>Don't ask him to carry it there himself.</b> He has always carried the ball less than most MLS strikers, so when he
+          receives it deep, someone else has to take it forward.</p>
+        <p><b>Use video for the rest.</b> Ezequiel Ponce received the ball just as deep in the same team, but got it in the box twice as
+          often. The data can't say whether McGuire isn't making those runs or isn't being found, and that's what I'd watch for first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="split-s">
+    <div class="wrap">
+      <h2>Where 16 goals went</h2>
+      <p class="sub">He scored 23 goals in 2023 and 2024, and 7 in 2025 and 2026. About half the drop is playing less. The rest is
+        scoring less often when he did play.</p>
+      <div class="chart-card">
+        <div class="viz" id="split"></div>
+        <p class="note">Minutes are valued at his 2023–24 scoring rate. Finishing is the change in goals above expected, and chances is the
+          change in expected goals, both over the minutes he played in 2025 and 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="finishing">
+    <div class="wrap">
+      <h2>The finishing came back to earth</h2>
+      <p class="sub">Expected goals (xG) is what an average finisher would score from the same chances. McGuire's goals pulled away from it in
+        2023 and have run alongside it ever since.</p>
+      <div class="chart-card">
+        <h3>Goals against expected goals</h3>
+        <p class="sub">Running totals over the minutes he has played. The figure under each year is how far he finished above
+          expected that season. <span class="mouse">Hover or tap for the total at any point.</span></p>
+        <div class="viz" id="cum"></div>
+        <ul class="legend">
+          <li><span class="line" style="background:var(--s2)"></span>Goals</li>
+          <li><span class="line" style="background:var(--s1)"></span>Expected goals</li>
+        </ul>
+        <p class="note" id="placement"></p>
+      </div>
+      <div class="chart-card two-col">
+        <div>
+          <h3>Does hot finishing last?</h3>
+          <p class="sub">Every MLS player with 20 or more shots in back-to-back seasons since 2023. If finishing carried over, the dots
+            would climb from bottom left to top right. They don't.</p>
+          <div class="viz" id="pairs"></div>
+          <ul class="legend">
+            <li><span class="dot" style="background:var(--s2)"></span>McGuire</li>
+            <li><span class="dot" style="background:var(--ctx)"></span>Other MLS players (not named)</li>
+          </ul>
+        </div>
+        <ul class="facts" id="pair-facts"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="minutes">
+    <div class="wrap">
+      <h2>He played less</h2>
+      <p class="sub">In 2024 he started 17 of his 19 matches before the Olympics and one of 13 after them, as Ramiro Enrique took
+        his place. Then came surgery on one shoulder in December 2024 and on the other in June 2025.</p>
+      <div class="chart-card">
+        <h3>Every match, by minutes played</h3>
+        <p class="sub">One bar per match for his club. A short grey tick means he didn't play.</p>
+        <div class="viz" id="games"></div>
+        <ul class="legend">
+          <li><span class="bar" style="background:var(--s1)"></span>Started for Orlando</li>
+          <li><span class="bar" style="background:var(--s2)"></span>Started for Houston</li>
+          <li><span class="bar" style="background:var(--muted);opacity:.45"></span>Faded: came on as a substitute</li>
+          <li><span class="dot" style="background:var(--ink);width:7px;height:7px"></span>Scored</li>
+        </ul>
+        <p class="note" id="sub-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="chances">
+    <div class="wrap">
+      <h2>Then the chances stopped</h2>
+      <p class="sub" id="chances-sub">His chances at Houston are as good as before, but he gets less than a third as many.</p>
+      <div class="chart-card">
+        <h3>Every shot since 2023</h3>
+        <p class="sub">In order, spaced by minutes played, so injuries leave no gap. Taller means a better chance.</p>
+        <div class="viz" id="shots"></div>
+        <ul class="legend">
+          <li><span class="dot" style="background:var(--s2)"></span>Goal</li>
+          <li><span class="hollow"></span>No goal</li>
+        </ul>
+      </div>
+      <div class="chart-card">
+        <div class="minis" id="chance-bars"></div>
+        <p class="note">A big chance is a shot worth 0.3 expected goals or more. The Houston chance quality comes from only six shots, so
+          treat it as a hint.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="where">
+    <div class="wrap">
+      <h2>Where he gets the ball</h2>
+      <p class="sub" id="where-sub">His average receiving position has dropped from 19 metres past halfway to 8.</p>
+      <div class="chart-card">
+        <h3>Passes received per 90 minutes</h3>
+        <p class="sub">By area of the pitch, attacking upwards. Stronger blue means more, and the orange line is his average position.</p>
+        <div class="controls pitch-pick" id="pitch-pick"></div>
+        <div class="viz" id="zones"></div>
+      </div>
+      <div class="chart-card">
+        <h3>What he does with it: carries</h3>
+        <p class="sub">He has never carried the ball much, and moving to Houston hasn't changed that. Progressive carries and carries into
+          the box did drop, but before he moved. Dashed lines are the MLS striker average.</p>
+        <div class="minis" id="carry-bars"></div>
+        <p class="note">A progressive carry gains 10 metres or more towards goal, or takes the ball into the box, and starts outside the
+          team's own defensive 40%. All figures are per 90 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mates-s">
+    <div class="wrap">
+      <h2>Is it him or the team?</h2>
+      <p class="sub">Mostly the team. The best test is the other strikers at each club, who relied on the same service. In 2023–24
+        McGuire's chances were worth slightly more than theirs on average. At Houston every striker is below the MLS average, and he's below the others too.</p>
+      <div class="chart-card">
+        <div class="controls"><div><span class="control-label">Compare</span><span id="metric-seg"></span></div></div>
+        <h3 id="mates-title">Expected goals per 90</h3>
+        <p class="sub" id="mates-note"></p>
+        <div class="viz" id="mates"></div>
+        <ul class="legend">
+          <li><span class="dot" style="background:var(--s2)"></span>McGuire</li>
+          <li><span class="dot" style="background:var(--s1)"></span>Other strikers at the club</li>
+          <li><span class="line-key" style="border-top:2px dashed var(--muted)"></span>MLS striker average</li>
+        </ul>
+        <details class="table-view"><summary>See the numbers as a table</summary><div id="mates-table"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <details class="method prose">
+        <summary>Method, definitions and limits</summary>
+        <h3>What's counted</h3>
+        <ul>
+          <li><b>Matches:</b> MLS regular season and playoffs, 2023 to 2026. Other competitions aren't included. McGuire took no
+            penalties, and I leave out everyone else's.</li>
+          <li><b>His spells:</b> Orlando 2023–24, Orlando 2025–26 (until he left on 10 July 2026) and Houston 2026. His numbers cover every
+            minute he played, at least 95% of them at centre forward in each spell.</li>
+          <li><b>Starts:</b> I count a start when his first touch came in the opening 15 minutes.</li>
+          <li><b>Team-mates:</b> only their minutes at centre forward, with at least <span id="m-mates">270</span> of them, from the start of
+            the season until McGuire left the club. For Houston that's all of 2026, which gives the strikers he joined a fair sample.
+            The "others" average includes every other player used there, whatever his minutes.</li>
+          <li><b>MLS strikers:</b> the ranking uses players with <span id="m-pool">600</span>+ minutes at centre forward in 2026.</li>
+          <li><b>Carries:</b> measured from where each one starts and ends, so the definition is the same in all four seasons.</li>
+        </ul>
+        <h3>Splitting the drop</h3>
+        <p>The order matters a little. I first take the minutes he lost at his old scoring rate, then divide the fall in his rate between
+          finishing (goals minus expected goals) and chances (expected goals). Doing it in another order moves some goals between the bars
+          without changing the picture.</p>
+        <h3>Worth keeping in mind</h3>
+        <ul>
+          <li>910 minutes at Houston is a small sample. The falls in shots and in touches in the box are too large to be chance. The size
+            of the fall in expected goals is less certain.</li>
+          <li>Team-mates aren't a perfect control. Some are wingers or playmakers filling in, and they faced different opponents.</li>
+          <li>Event data records what happened on the ball. It can't see runs that weren't found.</li>
+        </ul>
+        <p class="muted">Background: the clubs' own announcements of his
+          <a href="https://orlandocitysc.com/news/orlando-city-sc-forward-duncan-mcguire-named-to-u-s-roster-for-2024-paris-olympics" rel="noopener">Olympic call-up</a>,
+          <a href="https://www.orlandocitysc.com/news/orlando-city-sc-forward-duncan-mcguire-undergoes-successful-shoulder-surgery" rel="noopener">first</a> and
+          <a href="https://www.orlandocitysc.com/news/orlando-city-sc-forward-duncan-mcguire-undergoes-successful-shoulder-surgery-2" rel="noopener">second</a> operations and
+          <a href="https://www.houstondynamofc.com/news/houston-dynamo-fc-acquire-prolific-forward-duncan-mcguire-from-orlando-city-sc" rel="noopener">move to Houston</a>.
+          Event data provided by <a href="https://www.impect.com" rel="noopener">Impect</a>. Only derived values appear here, and the
+          underlying data isn't published.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <a class="next-card" href="game-model.html?team=houston">
+        <img src="../img/game-model.svg" width="720" height="480" alt="" loading="lazy">
+        <div><p class="src">Next project</p><h2>Same team, three games</h2></div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Stuart Reoch with Python (pandas) and D3. Event data provided by Impect.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="../assets/mcguire.js"></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
